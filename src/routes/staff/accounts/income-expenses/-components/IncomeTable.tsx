@@ -50,11 +50,10 @@ export default function IncomeTable() {
     if (
       !editingItem.id ||
       !editingItem.categoryId ||
-      !editingItem.date ||
       !Number.isFinite(Number(editAmount)) ||
       Number(editAmount) <= 0
     ) {
-      toast.error("Enter a positive amount, date, and category.");
+      toast.error("Enter a positive amount and category.");
       return;
     }
 
@@ -63,7 +62,7 @@ export default function IncomeTable() {
         id: editingItem.id,
         amount: Number(editAmount),
         categoryId: editingItem.categoryId,
-        date: editingItem.date,
+        // date: editingItem.date,
         source: editingItem.source,
         description: editingItem.description,
         status: editingItem.status,
@@ -248,7 +247,7 @@ export default function IncomeTable() {
             onChange={(e) =>
               setEditingItem((prev) => ({ ...prev, date: e.target.value }))
             }
-            required
+            disabled
           />
           <SimpleInput
             label="Payer / Source"

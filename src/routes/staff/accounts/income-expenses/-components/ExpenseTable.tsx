@@ -50,11 +50,10 @@ export default function ExpenseTable() {
     if (
       !editingItem.id ||
       !editingItem.categoryId ||
-      !editingItem.date ||
       !Number.isFinite(Number(editAmount)) ||
       Number(editAmount) <= 0
     ) {
-      toast.error("Enter a positive amount, date, and category.");
+      toast.error("Enter a positive amount and category.");
       return;
     }
 
@@ -63,7 +62,7 @@ export default function ExpenseTable() {
         id: editingItem.id,
         amount: Number(editAmount),
         categoryId: editingItem.categoryId,
-        date: editingItem.date.slice(0, 10),
+        // date: editingItem.date?.slice(0, 10),
         paidTo: editingItem.paidTo,
         description: editingItem.description,
         status: editingItem.status,
@@ -243,7 +242,7 @@ export default function ExpenseTable() {
             onChange={(e) =>
               setEditingItem((prev) => ({ ...prev, date: e.target.value }))
             }
-            required
+            disabled
           />
           <SimpleInput
             label="Vendor / Payee"

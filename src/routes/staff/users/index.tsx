@@ -80,7 +80,7 @@ function EditStaffForm({
         id: staff.id,
         firstName: values.firstName.trim(),
         lastName: values.lastName.trim(),
-        email: values.email.trim(),
+        // email: values.email.trim(),
         phoneNumber: values.phoneNumber,
         ...(values.roleId ? { roleId: values.roleId } : {}),
         status: values.status,
@@ -140,12 +140,9 @@ function EditStaffForm({
           label="Email address"
           type="email"
           autoComplete="email"
+          disabled
           {...methods.register("email", {
-            required: "Email is required",
-            pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "Enter a valid email address",
-            },
+            disabled: true,
           })}
         />
         <Controller
