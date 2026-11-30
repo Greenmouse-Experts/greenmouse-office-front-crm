@@ -81,7 +81,7 @@ export interface IncomeQueryParams {
 
 export type CreateIncomeInput = Pick<
   IncomeRecord,
-  "amount" | "categoryId" | "source" | "description" | "status"
+  "amount" | "categoryId" | "source" | "description" | "status" | "date"
 >;
 
 export const useIncomeRecords = (params?: IncomeQueryParams) => {
