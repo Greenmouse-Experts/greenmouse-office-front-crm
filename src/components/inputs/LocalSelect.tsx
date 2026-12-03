@@ -1,12 +1,19 @@
 import { forwardRef } from "react";
 import type { SelectHTMLAttributes } from "react";
 
-interface LocalSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+export interface LocalSelectOption {
+  label: string;
+  value: string | number;
+  disabled?: boolean;
+}
+
+export interface LocalSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
+  options?: readonly LocalSelectOption[];
 }
 
 const LocalSelect = forwardRef<HTMLSelectElement, LocalSelectProps>(
-  ({ children, className, label, ...props }, ref) => {
+  ({ children, className, label, options, ...props }, ref) => {
     return (
       <div className="w-full flex-1 ">
         {label && (
@@ -20,6 +27,15 @@ const LocalSelect = forwardRef<HTMLSelectElement, LocalSelectProps>(
           {...props}
         >
           {children}
+          {options?.map((option) => (
+            <option
+              key={String(option.value)}
+              value={option.value}
+              disabled={option.disabled}
+            >
+              {option.label}
+            </option>
+          ))}
         </select>
       </div>
     );

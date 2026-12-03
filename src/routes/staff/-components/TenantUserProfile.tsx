@@ -7,24 +7,29 @@ import logoutApi from "@/client/logout";
 export default function TenantUserProfile() {
   const [profile] = useProfile();
   const { logout } = useLogout(logoutApi);
-  const name = [profile?.firstName, profile?.lastName].filter(Boolean).join(" ") || "Your account";
+  const name =
+    [profile?.firstName, profile?.lastName].filter(Boolean).join(" ") ||
+    "Your account";
   const role = profile?.role?.name || profile?.userType || "Staff";
 
   return (
     <div className="flex items-center border-l pl-4 ml-2 border-current/30">
       <div className="mr-2 md:flex flex-col text-sm text-right hidden font-semibold">
-        <span className="truncate max-w-[150px]">
-          {name}
-        </span>
-        <span className="text-base-content/70 text-xs capitalize">
-          {role}
-        </span>
+        <span className="truncate max-w-[150px]">{name}</span>
+        <span className="text-base-content/70 text-xs capitalize">{role}</span>
       </div>
       <div className="dropdown dropdown-end">
         <div className="flex gap-2 items-center">
-          <button className="btn btn-circle size-8 ring ring-primary/20 p-0 overflow-hidden" aria-label="Account menu">
+          <button
+            className="btn btn-circle size-8 ring ring-primary/20 p-0 overflow-hidden"
+            aria-label="Account menu"
+          >
             {profile?.profilePic ? (
-              <img src={profile.profilePic} className="size-full object-cover" alt={name} />
+              <img
+                src={profile.profilePic}
+                className="size-full object-cover"
+                alt={name}
+              />
             ) : (
               <UserCircle className="size-6" aria-hidden="true" />
             )}
@@ -33,9 +38,7 @@ export default function TenantUserProfile() {
         <ul className="dropdown-content rounded-box bg-base-100 shadow-xl border border-base-200 min-w-[200px] w-auto menu m-1 p-2 gap-1 z-50">
           <li className="px-4 py-2 border-b border-base-200 mb-1">
             <div className="flex flex-col gap-0.5 overflow-hidden">
-              <span className="text-sm font-semibold truncate">
-                {name}
-              </span>
+              <span className="text-sm font-semibold truncate">{name}</span>
               <span className="text-xs opacity-60 truncate">
                 {profile?.email}
               </span>

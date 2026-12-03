@@ -1,6 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import apiClient from "./simpleApi";
-import { get_user_value, get_profile_value, set_user_value, set_profile_value } from "@/store/authStore";
+import { extract_message } from "@/helpers/errors";
+import { setProfileFavicon } from "@/utils/favicon";
+import {
+  get_profile_value,
+  get_user_value,
+  set_profile_value,
+  set_user_value,
+} from "@/store/authStore";
 
 // ==================== TENANT PROFILE & ONBOARDING ====================
 
@@ -10,7 +17,26 @@ export interface TenantProfile {
   companyName: string;
   userType: "tenant" | string;
   isOnboarded: boolean;
+  phoneNumber?: string;
+  companyWebsite?: string;
+  companyAddress?: string;
+  companyCity?: string;
+  companyState?: string;
+  companyCountry?: string;
 }
+
+export type TenantProfileUpdate = Partial<
+  Pick<
+    TenantProfile,
+    | "companyName"
+    | "phoneNumber"
+    | "companyWebsite"
+    | "companyAddress"
+    | "companyCity"
+    | "companyState"
+    | "companyCountry"
+  >
+>;
 
 export interface TenantOnboardingData {
   id?: string;
@@ -56,18 +82,59 @@ export const useTenantMe = () => {
   return useQuery<TenantProfile>({
     queryKey: ["tenant", "me"],
     queryFn: async () => {
-      const { data } = await apiClient.get<TenantProfile>("/auth/me");
+      const { data } = await apiClient.get<TenantProfile>("/tenant/auth/me");
       return data;
     },
   });
 };
 
-export const useTenantOnboarding = () => {
+export const useUpdateTenantProfile = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (updates: TenantProfileUpdate) => {
+      const { data } = await apiClient.patch<
+        TenantProfile | { data: TenantProfile }
+      >("/tenant/auth/profile", updates);
+      return "data" in data ? data.data : data;
+    },
+    onSuccess: (profile, updates) => {
+      queryClient.setQueryData<TenantProfile>(["tenant", "me"], (previous) =>
+        previous ? { ...previous, ...updates, ...profile } : profile,
+      );
+      const name = updates.companyName || profile.companyName;
+      if (name) {
+        const storedProfile = get_profile_value();
+        if (storedProfile)
+          set_profile_value({ ...storedProfile, companyName: name });
+      }
+      const user = get_user_value();
+      if (user) {
+        set_user_value({
+          ...user,
+          user: {
+            ...user.user,
+            ...(name ? { companyName: name } : {}),
+            ...(updates.phoneNumber !== undefined
+              ? { phoneNumber: updates.phoneNumber }
+              : {}),
+          },
+        });
+      }
+      queryClient.invalidateQueries({ queryKey: ["tenant", "me"] });
+      queryClient.invalidateQueries({ queryKey: ["tenant", "onboarding"] });
+    },
+  });
+};
+
+export const useTenantOnboarding = (enabled = true) => {
   return useQuery<TenantOnboardingData>({
     queryKey: ["tenant", "onboarding"],
+    enabled,
     queryFn: async () => {
       const { data } = await apiClient.get<any>("/tenant/onboarding");
-      return data?.data ?? data;
+      const onboarding = data?.data ?? data;
+      setProfileFavicon(onboarding?.logo);
+      return onboarding;
     },
   });
 };
@@ -82,7 +149,12 @@ export const useSaveTenantOnboarding = () => {
       );
       return data?.data ?? data;
     },
-    onSuccess: () => {
+    onSuccess: (_, updates) => {
+      if ("logo" in updates) setProfileFavicon(updates.logo);
+      queryClient.setQueryData<TenantOnboardingData>(
+        ["tenant", "onboarding"],
+        (previous) => (previous ? { ...previous, ...updates } : previous),
+      );
       queryClient.invalidateQueries({ queryKey: ["tenant", "onboarding"] });
       queryClient.invalidateQueries({ queryKey: ["tenant", "me"] });
     },
@@ -117,14 +189,18 @@ export const useTenantChangeEmail = () => {
   });
 };
 
-export const useTenantLoginActivity = (params?: {
-  page?: number;
-  limit?: number;
-}) => {
+export const useTenantLoginActivity = (
+  params?: {
+    page?: number;
+    limit?: number;
+  },
+  enabled = true,
+) => {
   return useQuery<LoginActivity[]>({
     queryKey: ["tenant", "login-activity", params],
+    enabled,
     queryFn: async () => {
-      const { data } = await apiClient.get<any>("/company/login-activity", {
+      const { data } = await apiClient.get<any>("/tenant/login-activity", {
         params,
       });
       if (Array.isArray(data)) return data;
@@ -139,7 +215,7 @@ export const useTenantLatestLoginActivity = () => {
     queryKey: ["tenant", "login-activity", "latest"],
     queryFn: async () => {
       const { data } = await apiClient.get<any>(
-        "/company/login-activity/latest"
+        "/tenant/login-activity/latest",
       );
       return data?.data ?? data ?? null;
     },
@@ -154,16 +230,12 @@ export interface DashboardStats {
   pendingOrders: number;
   totalCustomers: number;
   totalProducts: number;
-  totalServices: number;
-  totalCustomersChange: number;
-  totalProductsChange: number;
-  totalServicesChange: number;
-  pendingOrdersChange: number;
-  totalInvoicesChange: number;
-  totalIncome: number;
-  totalIncomeChange: number;
-  totalExpenses: number;
-  totalExpensesChange: number;
+  totalIncome?: number;
+  incomeChange?: number;
+  totalExpenses?: number;
+  expenseChange?: number;
+  customerChange?: number;
+  invoiceChange?: number;
 }
 
 export interface DashboardBalance {
@@ -276,46 +348,114 @@ export interface StaffMember {
 }
 
 export interface StaffProfile {
-  id: string;
+  id?: string;
+  sub?: string;
   email: string;
-  firstName: string;
-  lastName: string;
-  phoneNumber?: string | null;
+  firstName?: string;
+  lastName?: string;
+  phoneNumber?: string;
   profilePic?: string | null;
-  role?: StaffMember["role"];
+  userType?: string;
+  status?: string;
+  tenantId?: string;
+  roleId?: string;
+  role?: {
+    id?: string;
+    name?: string;
+    description?: string;
+    permissions?: string[];
+  };
+  permissions?: string[];
+  companyName?: string;
+  tenant?: {
+    id?: string;
+    companyName?: string;
+    logo?: string | null;
+  };
+  [key: string]: any;
 }
 
-export type UpdateStaffProfilePayload = Pick<StaffProfile, "firstName" | "lastName"> &
-  Partial<Pick<StaffProfile, "phoneNumber" | "profilePic">>;
+export type StaffProfileUpdate = Partial<
+  Pick<StaffProfile, "firstName" | "lastName" | "phoneNumber" | "profilePic">
+>;
 
-export const useStaffProfile = () =>
-  useQuery<StaffProfile>({
-    queryKey: ["staff", "profile"],
+export const useStaffMe = (enabled = true) => {
+  return useQuery<StaffProfile>({
+    queryKey: ["staff", "me"],
+    enabled,
     queryFn: async () => {
-      const { data } = await apiClient.get<any>("/staffs/profile");
-      return data?.data ?? data;
+      const { data } = await apiClient.get<
+        StaffProfile | { data: StaffProfile }
+      >("/staff/auth/me");
+      return "data" in data && data.data ? data.data : (data as StaffProfile);
+    },
+    retry: (failureCount, error: any) => {
+      const status = error?.response?.status;
+      if (status === 401 || status === 403 || status === 404) return false;
+      return failureCount < 2;
     },
   });
+};
+
+export interface ChangeStaffPasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
+}
+
+export const useChangeStaffPassword = () => {
+  return useMutation({
+    mutationFn: async (payload: ChangeStaffPasswordPayload) => {
+      try {
+        const { data } = await apiClient.post<any>(
+          "/staff/auth/change-password",
+          payload,
+        );
+        return data?.data ?? data;
+      } catch (error) {
+        throw new Error(extract_message(error));
+      }
+    },
+  });
+};
 
 export const useUpdateStaffProfile = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (profile: UpdateStaffProfilePayload) => {
-      const { data } = await apiClient.patch<any>("/staffs/profile", profile);
-      return data?.data ?? data;
+    mutationFn: async ({
+      id,
+      ...updates
+    }: StaffProfileUpdate & { id: string }) => {
+      const { data } = await apiClient.patch<
+        StaffProfile | { data: StaffProfile }
+      >(`/staffs/${id}`, updates);
+      return "data" in data && data.data ? data.data : (data as StaffProfile);
     },
-    onSuccess: (_, profile) => {
-      queryClient.setQueryData<StaffProfile>(["staff", "profile"], (current) =>
-        current ? { ...current, ...profile } : current,
+    onSuccess: (profile, { id: _id, ...updates }) => {
+      queryClient.setQueryData<StaffProfile>(["staff", "me"], (previous) =>
+        previous ? { ...previous, ...updates, ...profile } : profile,
       );
-      void queryClient.invalidateQueries({ queryKey: ["staff", "profile"] });
-      const auth = get_user_value();
-      if (auth) {
-        const storedProfile = { ...profile, phoneNumber: profile.phoneNumber ?? "" };
-        set_user_value({ ...auth, user: { ...auth.user, ...storedProfile } });
-        const currentProfile = get_profile_value();
-        set_profile_value({ ...(currentProfile ?? auth.user), ...storedProfile });
+      const user = get_user_value();
+      if (user) {
+        set_user_value({
+          ...user,
+          user: {
+            ...user.user,
+            ...(updates.firstName !== undefined
+              ? { firstName: updates.firstName }
+              : {}),
+            ...(updates.lastName !== undefined
+              ? { lastName: updates.lastName }
+              : {}),
+            ...(updates.phoneNumber !== undefined
+              ? { phoneNumber: updates.phoneNumber }
+              : {}),
+          },
+        });
       }
+      queryClient.invalidateQueries({ queryKey: ["staff", "me"] });
+      queryClient.invalidateQueries({ queryKey: ["tenant", "staffs"] });
+      queryClient.invalidateQueries({ queryKey: ["staffs"] });
     },
   });
 };
@@ -378,8 +518,7 @@ export const useUpdateStaff = () => {
       const { data } = await apiClient.patch<any>(`/staffs/${id}`, staff);
       return data?.data || data;
     },
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["tenant", "staff", variables.id] });
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tenant", "staffs"] });
       queryClient.invalidateQueries({ queryKey: ["staffs"] });
     },
@@ -568,9 +707,33 @@ export const useTenantDeleteRole = useDeleteRole;
 
 // ==================== TENANT SUBSCRIPTION HOOKS & TYPES ====================
 
+export interface TenantSubscriptionPlan {
+  id: string;
+  name: string;
+  description?: string;
+  price?: number;
+  priceMonthly?: number;
+  priceYearly?: number;
+  trialDays?: number;
+  maxStaff?: number;
+  maxContacts?: number;
+  maxProducts?: number;
+  maxServices?: number;
+  maxInvoicesPerMonth?: number;
+  maxFinancialRecordsPerMonth?: number;
+  maxOrdersPerMonth?: number;
+  maxCategories?: number;
+  maxLeads?: number;
+  maxCompanies?: number;
+  maxQuotes?: number;
+  features?: string[];
+  isCustomPrice?: boolean;
+}
+
 export interface TenantCurrentSubscription {
   id?: string;
   planId?: string;
+  subscriptionPlanId?: string;
   planName?: string;
   status?: string;
   subscriptionStatus?: string;
@@ -579,17 +742,8 @@ export interface TenantCurrentSubscription {
   currentPeriodStart?: string;
   currentPeriodEnd?: string;
   cancelAtPeriodEnd?: boolean;
-  plan?: {
-    id: string;
-    name: string;
-    description?: string;
-    price?: number;
-    priceMonthly?: number;
-    priceYearly?: number;
-    billingCycle?: string;
-    features?: string[];
-    [key: string]: any;
-  };
+  plan?: TenantSubscriptionPlan;
+  subscriptionPlan?: TenantSubscriptionPlan;
   [key: string]: any;
 }
 
@@ -604,12 +758,14 @@ export const useTenantSubscriptionCurrent = () => {
 };
 
 export const useTenantSubscriptionPlans = () => {
-  return useQuery<any[]>({
+  return useQuery<TenantSubscriptionPlan[]>({
     queryKey: ["tenant", "subscription", "plans"],
     queryFn: async () => {
       const { data } = await apiClient.get<any>("/tenant/subscription/plans");
       if (Array.isArray(data)) return data;
       if (Array.isArray(data?.data)) return data.data;
+      if (Array.isArray(data?.data?.data)) return data.data.data;
+      if (Array.isArray(data?.data?.plans)) return data.data.plans;
       return [];
     },
   });
