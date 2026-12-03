@@ -71,7 +71,7 @@ function RouteComponent() {
         nav({ to: "/auth/register/on-boarding" });
         return;
       }
-      nav({ to: "/staff" });
+      nav({ to: "/tenant" });
     },
     onError: (err: any) => {
       const message =
