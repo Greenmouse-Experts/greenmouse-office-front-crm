@@ -1,5 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import apiClient, { type ApiResponse } from "./simpleApi";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import apiClient from "./simpleApi";
 
 export interface Notification {
   id: string;
@@ -11,6 +11,12 @@ export interface Notification {
   data?: any;
 }
 
+export interface NotificationPage {
+  notifications: Notification[];
+  total: number;
+  hasMore: boolean;
+}
+
 export interface NotificationsQueryParams {
   limit?: number;
   cursor?: string | null;
@@ -19,38 +25,85 @@ export interface NotificationsQueryParams {
 }
 
 export const getNotifications = async (
-  params?: NotificationsQueryParams,
-): Promise<
-  ApiResponse<{
-    notifications: Notification[];
-    hasMore: boolean;
-    nextCursor: string | null;
-    total: number;
-  }>
-> => {
-  const resp = await apiClient.get("/notifications", {
-    params: {
-      limit: params?.limit ?? 20,
-      cursor: params?.cursor ?? undefined,
-      page: params?.page ?? undefined,
-    },
+  params: {
+    page?: number;
+    limit?: number;
+  } = {},
+): Promise<NotificationPage> => {
+  const { data } = await apiClient.get("/notifications", {
+    params: { page: params.page ?? 1, limit: params.limit ?? 20 },
   });
-  return resp.data;
+  const result = data?.data ?? data;
+  const notifications = Array.isArray(result)
+    ? result
+    : Array.isArray(result?.notifications)
+      ? result.notifications
+      : Array.isArray(result?.data)
+        ? result.data
+        : [];
+  const pagination = result?.pagination ?? data?.pagination;
+  const total = Number(
+    pagination?.total ?? result?.total ?? notifications.length,
+  );
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 20;
+  return {
+    notifications,
+    total,
+    hasMore:
+      typeof pagination?.hasMore === "boolean"
+        ? pagination.hasMore
+        : pagination?.total !== undefined || result?.total !== undefined
+          ? page * limit < total
+          : notifications.length === limit,
+  };
+};
+
+export const getUnreadNotifications = async (
+  page = 1,
+  limit = 20,
+): Promise<NotificationPage> => {
+  const unread: Notification[] = [];
+  const seen = new Set<string>();
+  let currentPage = 1;
+
+  while (true) {
+    const batch = await getNotifications({ page: currentPage, limit: 20 });
+    let newItems = 0;
+    for (const notification of batch.notifications) {
+      if (seen.has(notification.id)) continue;
+      seen.add(notification.id);
+      newItems++;
+      if (!notification.isRead) unread.push(notification);
+    }
+    if (!batch.hasMore || newItems === 0) break;
+    currentPage++;
+  }
+
+  const start = (page - 1) * limit;
+  return {
+    notifications: unread.slice(start, start + limit),
+    total: unread.length,
+    hasMore: start + limit < unread.length,
+  };
 };
 
 export const markNotificationRead = async (id: string): Promise<void> => {
-  await apiClient.patch(`/notifications/${id}/read`);
+  await apiClient.patch(`/notifications/${encodeURIComponent(id)}/read`);
 };
 
 export const markAllNotificationsRead = async (): Promise<void> => {
   await apiClient.patch("/notifications/read-all");
 };
 
-export const getUnreadCount = async (): Promise<
-  ApiResponse<{ count: number }>
-> => {
-  const resp = await apiClient.get("/notifications/unread-count");
-  return resp.data;
+export const getUnreadCount = async (): Promise<number> => {
+  const { data } = await apiClient.get("/notifications/unread-count");
+  const result = data?.data ?? data;
+  return Number(
+    typeof result === "number"
+      ? result
+      : (result?.count ?? result?.unreadCount ?? 0),
+  );
 };
 
 // ==================== REACT QUERY HOOKS ====================
@@ -59,44 +112,25 @@ export const useNotifications = (params?: NotificationsQueryParams) => {
   return useQuery<Notification[]>({
     queryKey: ["notifications", params],
     queryFn: async () => {
-      const readPage = async (page: number, limit: number) => {
-        const response = await getNotifications({ ...params, page, limit });
-        const payload = (response as any)?.data ?? response;
-        const notifications: Notification[] = Array.isArray(payload)
-          ? payload
-          : Array.isArray(payload?.notifications)
-            ? payload.notifications
-            : Array.isArray(payload?.data)
-              ? payload.data
-              : Array.isArray(payload?.data?.notifications)
-                ? payload.data.notifications
-                : [];
-        const pagination = (response as any)?.pagination ?? payload?.pagination ?? payload?.data?.pagination;
-        const hasMore = typeof pagination?.hasMore === "boolean"
-          ? pagination.hasMore
-          : notifications.length >= limit;
-        return { notifications, hasMore };
-      };
-
       const limit = params?.limit ?? 20;
       const page = params?.page ?? 1;
       if (!params?.unreadOnly) {
-        return (await readPage(page, limit)).notifications;
+        return (await getNotifications({ page, limit })).notifications;
       }
 
-      // The API currently rejects unreadOnly as a URL string. Gather enough
-      // unfiltered pages to paginate unread notifications accurately.
       const unread: Notification[] = [];
       const seen = new Set<string>();
       const needed = page * limit + 1;
       for (let sourcePage = 1; unread.length < needed; sourcePage += 1) {
-        const result = await readPage(sourcePage, limit);
+        const result = await getNotifications({ page: sourcePage, limit });
         const newNotifications = result.notifications.filter((notification) => {
           if (seen.has(notification.id)) return false;
           seen.add(notification.id);
           return true;
         });
-        unread.push(...newNotifications.filter((notification) => !notification.isRead));
+        unread.push(
+          ...newNotifications.filter((notification) => !notification.isRead),
+        );
         if (!result.hasMore || newNotifications.length === 0) break;
       }
       return unread.slice((page - 1) * limit, needed);
@@ -107,10 +141,7 @@ export const useNotifications = (params?: NotificationsQueryParams) => {
 export const useUnreadNotificationCount = () => {
   return useQuery<number>({
     queryKey: ["notifications", "unread-count"],
-    queryFn: async () => {
-      const data = await getUnreadCount();
-      return (data as any)?.data?.count ?? (data as any)?.count ?? 0;
-    },
+    queryFn: getUnreadCount,
     refetchInterval: 30000,
   });
 };

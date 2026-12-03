@@ -230,9 +230,17 @@ export interface DashboardStats {
   pendingOrders: number;
   totalCustomers: number;
   totalProducts: number;
-  totalIncome?: number;
+  totalServices: number;
+  totalCustomersChange: number;
+  totalProductsChange: number;
+  totalServicesChange: number;
+  pendingOrdersChange: number;
+  totalInvoicesChange: number;
+  totalIncome: number;
+  totalIncomeChange: number;
+  totalExpenses: number;
+  totalExpensesChange: number;
   incomeChange?: number;
-  totalExpenses?: number;
   expenseChange?: number;
   customerChange?: number;
   invoiceChange?: number;
@@ -379,6 +387,22 @@ export type StaffProfileUpdate = Partial<
   Pick<StaffProfile, "firstName" | "lastName" | "phoneNumber" | "profilePic">
 >;
 
+export type UpdateStaffProfilePayload = {
+  firstName: string;
+  lastName: string;
+  phoneNumber?: string | null;
+  profilePic?: string | null;
+};
+
+export const useStaffProfile = () =>
+  useQuery<StaffProfile>({
+    queryKey: ["staff", "profile"],
+    queryFn: async () => {
+      const { data } = await apiClient.get<any>("/staffs/profile");
+      return data?.data ?? data;
+    },
+  });
+
 export const useStaffMe = (enabled = true) => {
   return useQuery<StaffProfile>({
     queryKey: ["staff", "me"],
@@ -422,38 +446,59 @@ export const useChangeStaffPassword = () => {
 export const useUpdateStaffProfile = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({
-      id,
-      ...updates
-    }: StaffProfileUpdate & { id: string }) => {
+    mutationFn: async (
+      payload:
+        | UpdateStaffProfilePayload
+        | (StaffProfileUpdate & { id: string }),
+    ) => {
+      const hasId = "id" in payload && Boolean(payload.id);
+      const url = hasId ? `/staffs/${payload.id}` : "/staffs/profile";
+      const body = hasId
+        ? (({ id: _id, ...rest }) => rest)(
+            payload as StaffProfileUpdate & { id: string },
+          )
+        : payload;
       const { data } = await apiClient.patch<
         StaffProfile | { data: StaffProfile }
-      >(`/staffs/${id}`, updates);
+      >(url, body);
       return "data" in data && data.data ? data.data : (data as StaffProfile);
     },
-    onSuccess: (profile, { id: _id, ...updates }) => {
+    onSuccess: (profile, payload) => {
+      const { id: _id, ...updates } =
+        "id" in payload ? payload : { id: undefined, ...payload };
       queryClient.setQueryData<StaffProfile>(["staff", "me"], (previous) =>
         previous ? { ...previous, ...updates, ...profile } : profile,
       );
-      const user = get_user_value();
-      if (user) {
+      queryClient.setQueryData<StaffProfile>(["staff", "profile"], (current) =>
+        current ? { ...current, ...updates, ...profile } : current,
+      );
+      const auth = get_user_value();
+      if (auth) {
+        const synced = {
+          ...(updates.firstName !== undefined
+            ? { firstName: updates.firstName }
+            : {}),
+          ...(updates.lastName !== undefined
+            ? { lastName: updates.lastName }
+            : {}),
+          ...(updates.phoneNumber !== undefined
+            ? { phoneNumber: updates.phoneNumber ?? "" }
+            : {}),
+        };
         set_user_value({
-          ...user,
+          ...auth,
           user: {
-            ...user.user,
-            ...(updates.firstName !== undefined
-              ? { firstName: updates.firstName }
-              : {}),
-            ...(updates.lastName !== undefined
-              ? { lastName: updates.lastName }
-              : {}),
-            ...(updates.phoneNumber !== undefined
-              ? { phoneNumber: updates.phoneNumber }
-              : {}),
+            ...auth.user,
+            ...synced,
           },
         });
+        const currentProfile = get_profile_value();
+        if (currentProfile) {
+          set_profile_value({ ...currentProfile, ...synced });
+        }
       }
       queryClient.invalidateQueries({ queryKey: ["staff", "me"] });
+      queryClient.invalidateQueries({ queryKey: ["staff", "profile"] });
       queryClient.invalidateQueries({ queryKey: ["tenant", "staffs"] });
       queryClient.invalidateQueries({ queryKey: ["staffs"] });
     },

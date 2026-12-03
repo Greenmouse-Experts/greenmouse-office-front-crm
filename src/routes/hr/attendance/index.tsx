@@ -46,7 +46,7 @@ import { useEmployees } from "@/api/employeesApi";
 import { employeeDisplayName } from "@/routes/hr/onboarding/-components/mappers";
 import { useAuth } from "@/store/authStore";
 import { extract_message } from "@/helpers/errors";
-import { Clock, LogIn, LogOut, Users } from "lucide-react";
+import { Clock, LogIn, LogOut } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/hr/attendance/")({

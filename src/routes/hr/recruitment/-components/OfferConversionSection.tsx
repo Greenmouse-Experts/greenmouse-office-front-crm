@@ -135,7 +135,7 @@ export default function OfferConversionSection({
             {onConvertOffer && applicationId && (
               <button
                 type="button"
-                onClick={() => onConvertOffer(String(applicationId))}
+                onClick={() => onConvertOffer?.(String(applicationId))}
                 className="btn btn-sm bg-primary text-white hover:bg-primary/90 border-0 rounded-xl px-4 font-semibold gap-1.5 shadow-sm shadow-primary/20"
               >
                 <UserCheck className="size-3.5" />

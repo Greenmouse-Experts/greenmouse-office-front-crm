@@ -12,11 +12,17 @@ interface UserData {
   phoneNumber?: string;
   profilePic?: string | null;
   companyId?: string;
+  tenantId?: string;
+  roleId?: string;
+  role?: {
+    id?: string;
+    name: string;
+  };
   permissions?: string[];
 }
 
 export interface ProfileData extends UserData {
-  role?: { name: string };
+  role?: { id?: string; name: string };
   sub?: string;
   iat?: number;
   exp?: number;

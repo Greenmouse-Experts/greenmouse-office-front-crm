@@ -202,7 +202,7 @@ function RouteComponent() {
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <Link
                   to="/auth/forgot-password"
-                  search={{ email, type: "staff" }}
+                  search={{ email, account: "staff" }}
                   className="text-sm text-primary hover:underline"
                 >
                   Forgot current password? Reset via email

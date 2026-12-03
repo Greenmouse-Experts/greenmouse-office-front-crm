@@ -11,7 +11,6 @@ import {
   Trash2,
   UserCheck,
   UserPlus,
-  Users,
 } from "lucide-react";
 
 interface ShiftsSectionProps {
@@ -25,54 +24,10 @@ interface ShiftsSectionProps {
   onDeleteShift: (shiftId: string) => Promise<void>;
 }
 
-const getAssignedStaffCount = (shift: Shift): number => {
-  if (typeof shift.staffCount === "number") return shift.staffCount;
-  if (typeof shift.assignedCount === "number") return shift.assignedCount;
-  const ids = new Set<string>();
-  for (const id of shift.assignedStaffIds ?? []) {
-    if (id) ids.add(String(id));
-  }
-  for (const item of shift.assignments ?? []) {
-    const id = item?.staffId ?? item?.staff?.id;
-    if (id) ids.add(String(id));
-  }
-  for (const item of shift.staffs ?? shift.assignedStaff ?? []) {
-    const id = item?.staffId ?? item?.id;
-    if (id) ids.add(String(id));
-  }
-  return ids.size;
-};
-
-const getAssignedNames = (
-  shift: Shift,
-  staffNameMap: Map<string, string>,
-): string[] => {
-  const names = new Set<string>();
-  for (const item of shift.assignments ??
-    shift.staffs ??
-    shift.assignedStaff ??
-    []) {
-    const staff = item?.staff ?? item;
-    const directName =
-      `${staff?.firstName ?? ""} ${staff?.lastName ?? ""}`.trim() ||
-      staff?.name ||
-      staff?.email;
-    const id = item?.staffId ?? item?.id ?? staff?.id;
-    const resolved =
-      directName || (id ? staffNameMap.get(String(id)) : undefined);
-    if (resolved) names.add(resolved);
-  }
-  for (const id of shift.assignedStaffIds ?? []) {
-    const resolved = staffNameMap.get(String(id));
-    if (resolved) names.add(resolved);
-  }
-  return Array.from(names);
-};
-
 export default function ShiftsSection({
   shifts,
   isLoading,
-  staffNameMap,
+  staffNameMap: _staffNameMap,
   onCreateShift,
   onEditShift,
   onAssignShift,
@@ -212,8 +167,6 @@ export default function ShiftsSection({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {filteredShifts.map((shift) => {
-            const assignedCount = getAssignedStaffCount(shift);
-            const assignedNames = getAssignedNames(shift, staffNameMap);
             const workingDays = Array.isArray(shift.workingDays)
               ? shift.workingDays
               : [];
@@ -312,20 +265,6 @@ export default function ShiftsSection({
                 </div>
 
                 <div className="pt-3 border-t border-base-200 space-y-2.5">
-                  {/*<div className="flex items-center gap-1.5 text-xs text-base-content/75 min-w-0">
-                    <Users className="size-3.5 shrink-0 text-primary" />
-                    <span className="truncate">
-                      {assignedNames.length > 0
-                        ? assignedNames.slice(0, 2).join(", ") +
-                          (assignedNames.length > 2
-                            ? ` +${assignedNames.length - 2}`
-                            : "")
-                        : assignedCount > 0
-                          ? `${assignedCount} staff assigned`
-                          : "No staff assigned"}
-                    </span>
-                  </div>*/}
-
                   <div className="flex flex-wrap items-center flex-1 gap-2">
                     {onAssignUnassigned && (
                       <button

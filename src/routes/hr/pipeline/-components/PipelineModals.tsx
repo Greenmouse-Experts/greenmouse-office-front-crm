@@ -12,7 +12,7 @@ import {
   type PipelineStage,
 } from "@/api/pipelineApi";
 import { useContacts } from "@/api/crmApi";
-import { useLeads } from "@/api/salesApi";
+import { useLeads } from "@/api/leadsApi";
 import { useEmployees } from "@/api/employeesApi";
 import { extract_message } from "@/helpers/errors";
 import { toast } from "sonner";
@@ -77,32 +77,36 @@ export function PipelineFormModal({
 
     try {
       if (editingPipeline?.id) {
-        const updated = await toast.promise(
-          updatePipeline.mutateAsync({
-            id: editingPipeline.id,
-            name: trimmedName,
-            description: description.trim() || undefined,
-            isActive,
-          }),
-          {
-            loading: "Updating pipeline...",
-            success: "Pipeline updated",
-            error: (err) => extract_message(err),
-          },
-        ).unwrap();
+        const updated = await toast
+          .promise(
+            updatePipeline.mutateAsync({
+              id: editingPipeline.id,
+              name: trimmedName,
+              description: description.trim() || undefined,
+              isActive,
+            }),
+            {
+              loading: "Updating pipeline...",
+              success: "Pipeline updated",
+              error: (err) => extract_message(err),
+            },
+          )
+          .unwrap();
         onSuccess?.(updated);
       } else {
-        const created = await toast.promise(
-          createPipeline.mutateAsync({
-            name: trimmedName,
-            description: description.trim() || undefined,
-          }),
-          {
-            loading: "Creating pipeline...",
-            success: "Pipeline created",
-            error: (err) => extract_message(err),
-          },
-        ).unwrap();
+        const created = await toast
+          .promise(
+            createPipeline.mutateAsync({
+              name: trimmedName,
+              description: description.trim() || undefined,
+            }),
+            {
+              loading: "Creating pipeline...",
+              success: "Pipeline created",
+              error: (err) => extract_message(err),
+            },
+          )
+          .unwrap();
         onSuccess?.(created);
       }
       onClose();
@@ -241,36 +245,40 @@ export function StageFormModal({
 
     try {
       if (editingStage?.id) {
-        await toast.promise(
-          updateStage.mutateAsync({
-            pipelineId,
-            stageId: editingStage.id,
-            name: trimmedName,
-            color,
-            isWon,
-            isLost,
-          }),
-          {
-            loading: "Updating stage...",
-            success: "Stage updated",
-            error: (err) => extract_message(err),
-          },
-        ).unwrap();
+        await toast
+          .promise(
+            updateStage.mutateAsync({
+              pipelineId,
+              stageId: editingStage.id,
+              name: trimmedName,
+              color,
+              isWon,
+              isLost,
+            }),
+            {
+              loading: "Updating stage...",
+              success: "Stage updated",
+              error: (err) => extract_message(err),
+            },
+          )
+          .unwrap();
       } else {
-        await toast.promise(
-          addStage.mutateAsync({
-            pipelineId,
-            name: trimmedName,
-            color,
-            isWon,
-            isLost,
-          }),
-          {
-            loading: "Adding stage...",
-            success: "Stage added to pipeline",
-            error: (err) => extract_message(err),
-          },
-        ).unwrap();
+        await toast
+          .promise(
+            addStage.mutateAsync({
+              pipelineId,
+              name: trimmedName,
+              color,
+              isWon,
+              isLost,
+            }),
+            {
+              loading: "Adding stage...",
+              success: "Stage added to pipeline",
+              error: (err) => extract_message(err),
+            },
+          )
+          .unwrap();
       }
       onClose();
     } catch {
@@ -444,9 +452,7 @@ export function DealFormModal({
   useEffect(() => {
     if (isOpen) {
       setName(editingDeal?.name ?? "");
-      setStageId(
-        editingDeal?.stageId || defaultStageId || stages[0]?.id || "",
-      );
+      setStageId(editingDeal?.stageId || defaultStageId || stages[0]?.id || "");
       setValue(String(editingDeal?.value ?? 0));
       setCurrency(editingDeal?.currency ?? "NGN");
       setExpectedCloseDate(
@@ -467,9 +473,7 @@ export function DealFormModal({
 
   const isPending = createDeal.isPending || updateDeal.isPending;
 
-  const contacts = Array.isArray(contactsQuery.data)
-    ? contactsQuery.data
-    : [];
+  const contacts = Array.isArray(contactsQuery.data) ? contactsQuery.data : [];
   const leads = Array.isArray(leadsQuery.data) ? leadsQuery.data : [];
   const employees = Array.isArray(employeesQuery.data)
     ? employeesQuery.data
@@ -495,46 +499,50 @@ export function DealFormModal({
 
     try {
       if (editingDeal?.id) {
-        await toast.promise(
-          updateDeal.mutateAsync({
-            id: editingDeal.id,
-            name: trimmedName,
-            pipelineId,
-            stageId,
-            value: numericValue,
-            currency,
-            expectedCloseDate: expectedCloseDate || undefined,
-            status,
-            assignedTo: assignedTo || undefined,
-            notes: notes.trim() || undefined,
-          }),
-          {
-            loading: "Updating deal...",
-            success: "Deal updated",
-            error: (err) => extract_message(err),
-          },
-        ).unwrap();
+        await toast
+          .promise(
+            updateDeal.mutateAsync({
+              id: editingDeal.id,
+              name: trimmedName,
+              pipelineId,
+              stageId,
+              value: numericValue,
+              currency,
+              expectedCloseDate: expectedCloseDate || undefined,
+              status,
+              assignedTo: assignedTo || undefined,
+              notes: notes.trim() || undefined,
+            }),
+            {
+              loading: "Updating deal...",
+              success: "Deal updated",
+              error: (err) => extract_message(err),
+            },
+          )
+          .unwrap();
       } else {
-        await toast.promise(
-          createDeal.mutateAsync({
-            name: trimmedName,
-            pipelineId,
-            stageId,
-            value: numericValue,
-            currency,
-            expectedCloseDate: expectedCloseDate || undefined,
-            status,
-            contactId: contactId || undefined,
-            leadId: leadId || undefined,
-            assignedTo: assignedTo || undefined,
-            notes: notes.trim() || undefined,
-          }),
-          {
-            loading: "Creating deal...",
-            success: "Deal added to pipeline",
-            error: (err) => extract_message(err),
-          },
-        ).unwrap();
+        await toast
+          .promise(
+            createDeal.mutateAsync({
+              name: trimmedName,
+              pipelineId,
+              stageId,
+              value: numericValue,
+              currency,
+              expectedCloseDate: expectedCloseDate || undefined,
+              status,
+              contactId: contactId || undefined,
+              leadId: leadId || undefined,
+              assignedTo: assignedTo || undefined,
+              notes: notes.trim() || undefined,
+            }),
+            {
+              loading: "Creating deal...",
+              success: "Deal added to pipeline",
+              error: (err) => extract_message(err),
+            },
+          )
+          .unwrap();
       }
       onClose();
     } catch {

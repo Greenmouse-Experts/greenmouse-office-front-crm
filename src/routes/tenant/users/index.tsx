@@ -357,8 +357,8 @@ function RouteComponent() {
           <CalendarCheck2 className="size-4" /> View Attendance
         </span>
       ),
-      action: (item: StaffMember, nav) => {
-        nav({ to: "/tenant/attendance", search: { staffId: item.id } });
+      action: (_item: StaffMember, nav) => {
+        nav({ to: "/hr/attendance" });
       },
     },
     {
