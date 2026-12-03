@@ -4,13 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import SimpleContainer from "@/components/SimpleContainer";
 import ContainerRow from "@/components/ContainerRow";
 import { useSearch } from "@/stores/data";
-import {
-  PlusCircleIcon,
-  User,
-  Eye,
-  Pencil,
-  Trash2,
-} from "lucide-react";
+import { PlusCircleIcon, User, Eye, Pencil, Trash2 } from "lucide-react";
 import CustomTable from "@/components/tables/CustomTable";
 import type { Actions } from "@/components/tables/pop-up";
 import CustomerSummary from "./-components/CustomerSum";
@@ -59,7 +53,8 @@ function RouteComponent() {
 
   const contactName = (contact: Contact) =>
     `${contact.firstName || ""} ${contact.lastName || ""}`.trim() ||
-    contact.email || "this contact";
+    contact.email ||
+    "this contact";
 
   const requestDelete = (contact: Contact) => {
     setContactToDelete(contact);
@@ -90,7 +85,7 @@ function RouteComponent() {
       label: "Customer",
       render: (_value: any, item: Contact) => (
         <Link
-          to="/staff/contacts/customers/details/$id"
+          to="/tenant/contacts/customers/details/$id"
           params={{ id: item.id }}
           className="flex items-center gap-3 group hover:opacity-80 transition-opacity"
         >
@@ -178,7 +173,7 @@ function RouteComponent() {
       ),
       action: (item: Contact) => {
         navigate({
-          to: "/staff/contacts/customers/details/$id",
+          to: "/tenant/contacts/customers/details/$id",
           params: { id: item.id },
         });
       },
@@ -193,7 +188,7 @@ function RouteComponent() {
       ),
       action: (item: Contact) => {
         navigate({
-          to: "/staff/contacts/customers/details/$id/edit",
+          to: "/tenant/contacts/customers/details/$id/edit",
           params: { id: item.id },
         });
       },
@@ -217,7 +212,7 @@ function RouteComponent() {
         description="Directory of client contacts, accounts, and engagement history"
       >
         <div>
-          <Link to="/staff/contacts/customers/add" className="btn btn-primary">
+          <Link to="/tenant/contacts/customers/add" className="btn btn-primary">
             <PlusCircleIcon className="size-4 mr-1" /> Add Customer
           </Link>
         </div>
@@ -251,8 +246,11 @@ function RouteComponent() {
         {contactToDelete && (
           <div className="space-y-5">
             <p className="text-sm text-base-content/70">
-              Delete <span className="font-semibold text-base-content">{contactName(contactToDelete)}</span>?
-              {" "}This contact will be removed from your customer directory.
+              Delete{" "}
+              <span className="font-semibold text-base-content">
+                {contactName(contactToDelete)}
+              </span>
+              ? This contact will be removed from your customer directory.
             </p>
             <div className="flex justify-end gap-2">
               <button

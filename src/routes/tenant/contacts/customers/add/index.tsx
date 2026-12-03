@@ -117,7 +117,7 @@ function RouteComponent() {
       toast.success(
         `Customer "${data.firstName} ${data.lastName}" added successfully!`,
       );
-      navigate({ to: "/staff/contacts/customers" });
+      navigate({ to: "/tenant/contacts/customers" });
     } catch (err: any) {
       const message = err.response?.data?.message;
       toast.error(
@@ -279,7 +279,7 @@ function RouteComponent() {
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={() => navigate({ to: "/staff/contacts/customers" })}
+                onClick={() => navigate({ to: "/tenant/contacts/customers" })}
               >
                 Cancel
               </button>
@@ -296,5 +296,5 @@ function RouteComponent() {
         </FormProvider>
       </section>
     </div>
-  )
+  );
 }

@@ -36,55 +36,55 @@ interface Links {
 const ICON_SIZE = 12;
 const nav_links = [
   {
-    path: "/staff",
+    path: "/tenant",
     label: "Dashboard",
     icon: <LayoutDashboard size={ICON_SIZE} />,
     type: "menu",
     children: null,
   },
   {
-    path: "/staff/leads",
+    path: "/tenant/leads",
     label: "Leads",
     icon: <Target size={ICON_SIZE} />,
     type: "menu",
     children: null,
   },
   {
-    path: "/staff/deals",
+    path: "/tenant/deals",
     label: "Deals",
     icon: <Kanban size={ICON_SIZE} />,
     type: "menu",
     children: null,
   },
   {
-    path: "/staff/pipelines",
+    path: "/tenant/pipelines",
     label: "Pipelines",
     icon: <Layers size={ICON_SIZE} />,
     type: "menu",
     children: null,
   },
   {
-    path: "/staff/users",
+    path: "/tenant/users",
     label: "Users",
     icon: <Users size={ICON_SIZE} />,
     type: "submenu",
     children: [
       {
-        path: "/staff/users",
+        path: "/tenant/users",
         label: "Staffs",
         icon: <Users size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/users/roles",
+        path: "/tenant/users/roles",
         label: "Roles",
         icon: <Tag size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/attendance",
+        path: "/tenant/attendance",
         label: "Attendance",
         icon: <CalendarCheck2 size={ICON_SIZE} />,
         type: "menu",
@@ -93,20 +93,20 @@ const nav_links = [
     ],
   },
   {
-    path: "/staff/contacts",
+    path: "/tenant/contacts",
     label: "Contacts",
     icon: <Users size={ICON_SIZE} />,
     type: "submenu",
     children: [
       {
-        path: "/staff/contacts/customers",
+        path: "/tenant/contacts/customers",
         label: "Customers",
         icon: <Users size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/contacts/companies",
+        path: "/tenant/contacts/companies",
         label: "Companies",
         icon: <Shirt size={ICON_SIZE} />,
         type: "menu",
@@ -115,34 +115,34 @@ const nav_links = [
     ],
   },
   {
-    path: "/staff/products",
+    path: "/tenant/products",
     label: "Products & Services",
     icon: <Package size={ICON_SIZE} />,
     type: "submenu",
     children: [
       {
-        path: "/staff/products",
+        path: "/tenant/products",
         label: "Products",
         icon: <Package size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/products/service",
+        path: "/tenant/products/service",
         label: "Services",
         icon: <Package size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/products/categories",
+        path: "/tenant/products/categories",
         label: "Product Categories",
         icon: <Tag size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/products/service/categories",
+        path: "/tenant/products/service/categories",
         label: "Service Categories",
         icon: <Tag size={ICON_SIZE} />,
         type: "menu",
@@ -151,41 +151,41 @@ const nav_links = [
     ],
   },
   {
-    path: "/staff/accounts",
+    path: "/tenant/accounts",
     label: "Accounts",
     icon: <CreditCard size={ICON_SIZE} />,
     type: "submenu",
     children: [
       {
-        path: "/staff/accounts/income-expenses",
+        path: "/tenant/accounts/income-expenses",
         label: "Income & Expenses",
         icon: <ReceiptText size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/accounts/invoices",
+        path: "/tenant/accounts/invoices",
         label: "Invoices",
         icon: <ShoppingCart size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/accounts/quotes",
+        path: "/tenant/accounts/quotes",
         label: "Quotes",
         icon: <QuoteIcon size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/accounts/debts",
+        path: "/tenant/accounts/debts",
         label: "Debts",
         icon: <QuoteIcon size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/accounts/analysis",
+        path: "/tenant/accounts/analysis",
         label: "Analysis",
         icon: <BarChart2 size={ICON_SIZE} />,
         type: "menu",
@@ -194,21 +194,21 @@ const nav_links = [
     ],
   },
   {
-    path: "/staff/orders",
+    path: "/tenant/orders",
     label: "Orders",
     icon: <List size={ICON_SIZE} />,
     type: "menu",
     children: null,
   },
   {
-    path: "/staff/reports",
+    path: "/tenant/reports",
     label: "Reports",
     icon: <TrendingUp size={ICON_SIZE} />,
     type: "menu",
     children: null,
   },
   {
-    path: "/staff/notifications",
+    path: "/tenant/notifications",
     label: "Notifications",
     icon: <Bell size={ICON_SIZE} />,
     type: "menu",
@@ -216,7 +216,7 @@ const nav_links = [
   },
 
   {
-    path: "/staff/support",
+    path: "/tenant/support",
     label: "Support",
     icon: <HelpCircle size={ICON_SIZE} />,
     type: "menu",
@@ -224,7 +224,7 @@ const nav_links = [
   },
 
   {
-    path: "/staff/settings",
+    path: "/tenant/settings",
     label: "Settings",
     icon: <Settings size={ICON_SIZE} />,
     type: "menu",
@@ -241,7 +241,7 @@ export const Route = createFileRoute("/tenant")({
           <p className="py-6">
             Oops! The page you are looking for does not exist.
           </p>
-          <Link to="/staff" className="btn btn-primary">
+          <Link to="/tenant" className="btn btn-primary">
             Go to Dashboard
           </Link>
         </div>

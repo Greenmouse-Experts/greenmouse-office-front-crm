@@ -211,11 +211,16 @@ function ReminderPreferencesPage() {
             Reminder schedule
           </h2>
         </div>
-        <PageLoader query={preferencesQuery} loadingText="Loading reminder preferences...">
-          {(preferences) => <ReminderPreferencesForm preferences={preferences} />}
+        <PageLoader
+          query={preferencesQuery}
+          loadingText="Loading reminder preferences..."
+        >
+          {(preferences) => (
+            <ReminderPreferencesForm preferences={preferences} />
+          )}
         </PageLoader>
       </section>
-      <Link to="/staff/notifications" className="link link-primary text-sm">
+      <Link to="/tenant/notifications" className="link link-primary text-sm">
         View notification inbox
       </Link>
     </div>

@@ -46,9 +46,11 @@ import {
   type ContactInteraction,
 } from "@/api/crmApi";
 
-export const Route = createFileRoute("/tenant/contacts/customers/details/$id/")({
-  component: RouteComponent,
-});
+export const Route = createFileRoute("/tenant/contacts/customers/details/$id/")(
+  {
+    component: RouteComponent,
+  },
+);
 
 function RouteComponent() {
   const { id } = useParams({ strict: false });
@@ -95,7 +97,7 @@ function RouteComponent() {
       await queryClient.invalidateQueries({ queryKey: ["contacts"] });
       await queryClient.invalidateQueries({ queryKey: ["customers"] });
       toast.success(`Customer "${name}" deleted successfully.`);
-      navigate({ to: "/staff/contacts/customers" });
+      navigate({ to: "/tenant/contacts/customers" });
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Failed to delete customer.");
     }
@@ -148,7 +150,7 @@ function RouteComponent() {
       >
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            to="/staff/contacts/customers"
+            to="/tenant/contacts/customers"
             className="btn btn-outline btn-sm gap-2"
           >
             <ArrowLeft className="size-4" /> Back to Customers
@@ -165,7 +167,7 @@ function RouteComponent() {
                 <Ticket className="size-4" /> Create Ticket
               </button>
               <Link
-                to="/staff/contacts/customers/details/$id/edit"
+                to="/tenant/contacts/customers/details/$id/edit"
                 params={{ id: query.data.id }}
                 className="btn btn-primary btn-sm gap-2"
               >
@@ -238,7 +240,7 @@ function RouteComponent() {
 
                     <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
                       <Link
-                        to="/staff/contacts/customers/details/$id/edit"
+                        to="/tenant/contacts/customers/details/$id/edit"
                         params={{ id: contact.id }}
                         className="btn btn-sm btn-outline gap-1.5"
                       >

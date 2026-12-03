@@ -35,7 +35,6 @@ import { Route as TenantOrdersIndexRouteImport } from './routes/tenant/orders/in
 import { Route as TenantNotificationsIndexRouteImport } from './routes/tenant/notifications/index'
 import { Route as TenantLeadsIndexRouteImport } from './routes/tenant/leads/index'
 import { Route as TenantDealsIndexRouteImport } from './routes/tenant/deals/index'
-import { Route as TenantAttendanceIndexRouteImport } from './routes/tenant/attendance/index'
 import { Route as StaffTrainingIndexRouteImport } from './routes/staff/training/index'
 import { Route as StaffTasksIndexRouteImport } from './routes/staff/tasks/index'
 import { Route as StaffStaffsIndexRouteImport } from './routes/staff/staffs/index'
@@ -261,11 +260,6 @@ const TenantLeadsIndexRoute = TenantLeadsIndexRouteImport.update({
 const TenantDealsIndexRoute = TenantDealsIndexRouteImport.update({
   id: '/deals/',
   path: '/deals/',
-  getParentRoute: () => TenantRouteRoute,
-} as any)
-const TenantAttendanceIndexRoute = TenantAttendanceIndexRouteImport.update({
-  id: '/attendance/',
-  path: '/attendance/',
   getParentRoute: () => TenantRouteRoute,
 } as any)
 const StaffTrainingIndexRoute = StaffTrainingIndexRouteImport.update({
@@ -844,7 +838,6 @@ export interface FileRoutesByFullPath {
   '/staff/staffs': typeof StaffStaffsIndexRoute
   '/staff/tasks': typeof StaffTasksIndexRoute
   '/staff/training': typeof StaffTrainingIndexRoute
-  '/tenant/attendance': typeof TenantAttendanceIndexRoute
   '/tenant/deals': typeof TenantDealsIndexRoute
   '/tenant/leads': typeof TenantLeadsIndexRoute
   '/tenant/notifications': typeof TenantNotificationsIndexRoute
@@ -958,7 +951,6 @@ export interface FileRoutesByTo {
   '/staff/staffs': typeof StaffStaffsIndexRoute
   '/staff/tasks': typeof StaffTasksIndexRoute
   '/staff/training': typeof StaffTrainingIndexRoute
-  '/tenant/attendance': typeof TenantAttendanceIndexRoute
   '/tenant/deals': typeof TenantDealsIndexRoute
   '/tenant/leads': typeof TenantLeadsIndexRoute
   '/tenant/notifications': typeof TenantNotificationsIndexRoute
@@ -1083,7 +1075,6 @@ export interface FileRoutesById {
   '/staff/staffs/': typeof StaffStaffsIndexRoute
   '/staff/tasks/': typeof StaffTasksIndexRoute
   '/staff/training/': typeof StaffTrainingIndexRoute
-  '/tenant/attendance/': typeof TenantAttendanceIndexRoute
   '/tenant/deals/': typeof TenantDealsIndexRoute
   '/tenant/leads/': typeof TenantLeadsIndexRoute
   '/tenant/notifications/': typeof TenantNotificationsIndexRoute
@@ -1209,7 +1200,6 @@ export interface FileRouteTypes {
     | '/staff/staffs'
     | '/staff/tasks'
     | '/staff/training'
-    | '/tenant/attendance'
     | '/tenant/deals'
     | '/tenant/leads'
     | '/tenant/notifications'
@@ -1323,7 +1313,6 @@ export interface FileRouteTypes {
     | '/staff/staffs'
     | '/staff/tasks'
     | '/staff/training'
-    | '/tenant/attendance'
     | '/tenant/deals'
     | '/tenant/leads'
     | '/tenant/notifications'
@@ -1447,7 +1436,6 @@ export interface FileRouteTypes {
     | '/staff/staffs/'
     | '/staff/tasks/'
     | '/staff/training/'
-    | '/tenant/attendance/'
     | '/tenant/deals/'
     | '/tenant/leads/'
     | '/tenant/notifications/'
@@ -1709,13 +1697,6 @@ declare module '@tanstack/react-router' {
       path: '/deals'
       fullPath: '/tenant/deals'
       preLoaderRoute: typeof TenantDealsIndexRouteImport
-      parentRoute: typeof TenantRouteRoute
-    }
-    '/tenant/attendance/': {
-      id: '/tenant/attendance/'
-      path: '/attendance'
-      fullPath: '/tenant/attendance'
-      preLoaderRoute: typeof TenantAttendanceIndexRouteImport
       parentRoute: typeof TenantRouteRoute
     }
     '/staff/training/': {
@@ -2581,7 +2562,6 @@ const TenantSettingsRouteRouteWithChildren =
 interface TenantRouteRouteChildren {
   TenantSettingsRouteRoute: typeof TenantSettingsRouteRouteWithChildren
   TenantIndexRoute: typeof TenantIndexRoute
-  TenantAttendanceIndexRoute: typeof TenantAttendanceIndexRoute
   TenantDealsIndexRoute: typeof TenantDealsIndexRoute
   TenantLeadsIndexRoute: typeof TenantLeadsIndexRoute
   TenantNotificationsIndexRoute: typeof TenantNotificationsIndexRoute
@@ -2627,7 +2607,6 @@ interface TenantRouteRouteChildren {
 const TenantRouteRouteChildren: TenantRouteRouteChildren = {
   TenantSettingsRouteRoute: TenantSettingsRouteRouteWithChildren,
   TenantIndexRoute: TenantIndexRoute,
-  TenantAttendanceIndexRoute: TenantAttendanceIndexRoute,
   TenantDealsIndexRoute: TenantDealsIndexRoute,
   TenantLeadsIndexRoute: TenantLeadsIndexRoute,
   TenantNotificationsIndexRoute: TenantNotificationsIndexRoute,

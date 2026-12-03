@@ -5,10 +5,7 @@ import RecordPaymentModal from "../-components/RecordPaymentModal";
 import InvoiceReceipts from "../-components/InvoiceReceipts";
 import { useParams, Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  useInvoice,
-  useSendInvoice,
-} from "@/api/financeApi";
+import { useInvoice, useSendInvoice } from "@/api/financeApi";
 import PageLoader from "@/components/layout/PageLoader";
 import ReactMarkdown from "react-markdown";
 import { toast } from "sonner";
@@ -77,20 +74,21 @@ function RouteComponent() {
                     {invoice.status || "Draft"}
                   </span>
                   <Link
-                    to="/staff/accounts/Invoices/$id/edit"
+                    to="/tenant/accounts/Invoices/$id/edit"
                     params={{ id: invoice.id }}
                     className="btn btn-sm bg-white/20 hover:bg-white/30 text-white border-0"
                   >
                     <Edit className="size-4 mr-1" /> Edit
                   </Link>
-                  {invoice.status !== "paid" && invoice.status !== "cancelled" && (
-                    <button
-                      onClick={() => paymentModalRef.current?.open()}
-                      className="btn btn-sm btn-accent text-accent-content"
-                    >
-                      <CheckCircle className="size-4 mr-1" /> Record Payment
-                    </button>
-                  )}
+                  {invoice.status !== "paid" &&
+                    invoice.status !== "cancelled" && (
+                      <button
+                        onClick={() => paymentModalRef.current?.open()}
+                        className="btn btn-sm btn-accent text-accent-content"
+                      >
+                        <CheckCircle className="size-4 mr-1" /> Record Payment
+                      </button>
+                    )}
                   <button
                     onClick={handleSend}
                     disabled={sendInvoice.isPending}
@@ -185,8 +183,21 @@ function RouteComponent() {
                                 <ReactMarkdown
                                   components={{
                                     p: ({ children }) => <p>{children}</p>,
-                                    ul: ({ children }) => <ul className="list-disc pl-5">{children}</ul>,
-                                    a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer" className="link link-primary">{children}</a>,
+                                    ul: ({ children }) => (
+                                      <ul className="list-disc pl-5">
+                                        {children}
+                                      </ul>
+                                    ),
+                                    a: ({ children, href }) => (
+                                      <a
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="link link-primary"
+                                      >
+                                        {children}
+                                      </a>
+                                    ),
                                   }}
                                 >
                                   {item.description}
@@ -265,7 +276,12 @@ function RouteComponent() {
                     {(invoice.amountDue ?? invoice.balance) != null && (
                       <div className="flex justify-between font-semibold">
                         <span>Balance due</span>
-                        <span>₦{Number(invoice.amountDue ?? invoice.balance).toFixed(2)}</span>
+                        <span>
+                          ₦
+                          {Number(invoice.amountDue ?? invoice.balance).toFixed(
+                            2,
+                          )}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -276,7 +292,10 @@ function RouteComponent() {
           </section>
         )}
       </PageLoader>
-      <RecordPaymentModal invoice={invoice ?? null} modalRef={paymentModalRef} />
+      <RecordPaymentModal
+        invoice={invoice ?? null}
+        modalRef={paymentModalRef}
+      />
     </section>
   );
 }

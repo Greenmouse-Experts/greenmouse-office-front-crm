@@ -23,7 +23,7 @@ function RouteComponent() {
         title="Staff Member Profile"
         description="View staff details, contact information, and role privileges"
       >
-        <Link to="/staff/users" className="btn btn-outline btn-sm gap-2">
+        <Link to="/tenant/users" className="btn btn-outline btn-sm gap-2">
           <ArrowLeft className="size-4" /> Back to Staff
         </Link>
       </PageHeader>

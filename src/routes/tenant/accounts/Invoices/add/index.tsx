@@ -232,7 +232,7 @@ function RouteComponent() {
           ? `Invoice "${invoice.invoiceNumber}" created successfully!`
           : "Invoice created successfully!",
       );
-      navigate({ to: "/staff/accounts/Invoices" });
+      navigate({ to: "/tenant/accounts/Invoices" });
     } catch (err: any) {
       const message = err.response?.data?.message;
       toast.error(
@@ -373,7 +373,11 @@ function RouteComponent() {
                               value={item.unitPrice}
                               onValueChange={(values, sourceInfo) =>
                                 sourceInfo.source === "event" &&
-                                handleItemChange(idx, "unitPrice", values.floatValue ?? 0)
+                                handleItemChange(
+                                  idx,
+                                  "unitPrice",
+                                  values.floatValue ?? 0,
+                                )
                               }
                               className="text-right"
                               wrapperClassName="w-32 ml-auto"
@@ -453,7 +457,7 @@ function RouteComponent() {
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={() => navigate({ to: "/staff/accounts/Invoices" })}
+                onClick={() => navigate({ to: "/tenant/accounts/Invoices" })}
               >
                 Cancel
               </button>

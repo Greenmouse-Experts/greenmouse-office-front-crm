@@ -220,7 +220,7 @@ function PipelinesPage() {
         title="Pipelines"
         description="Set up sales pipelines and the stages that appear on the deals board."
       >
-        <Link to="/staff/deals" className="btn btn-outline btn-sm">
+        <Link to="/tenant/deals" className="btn btn-outline btn-sm">
           View deals board
         </Link>
       </PageHeader>

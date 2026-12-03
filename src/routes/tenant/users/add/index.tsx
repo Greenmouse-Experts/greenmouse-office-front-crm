@@ -2,7 +2,9 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Controller, useForm, FormProvider } from "react-hook-form";
 import SimpleInput from "@/components/inputs/SimpleInput";
-import PhoneNumberInput, { validatePhoneNumber } from "@/components/inputs/PhoneNumberInput";
+import PhoneNumberInput, {
+  validatePhoneNumber,
+} from "@/components/inputs/PhoneNumberInput";
 import ActionButton from "@/components/buttons/ActionButton";
 import { useSelectImage } from "@/helpers/images";
 import SelectImage from "@/components/images/SelectImage";
@@ -66,7 +68,7 @@ function RouteComponent() {
       });
 
       toast.success(`Staff member "${data.firstName} ${data.lastName}" added.`);
-      navigate({ to: "/staff/users" });
+      navigate({ to: "/tenant/users" });
     } catch (err: any) {
       toast.error(
         err?.response?.data?.message || "Failed to create staff member.",
@@ -153,7 +155,7 @@ function RouteComponent() {
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={() => navigate({ to: "/staff/users" })}
+                onClick={() => navigate({ to: "/tenant/users" })}
               >
                 Cancel
               </button>
@@ -167,5 +169,5 @@ function RouteComponent() {
         </FormProvider>
       </section>
     </div>
-  )
+  );
 }

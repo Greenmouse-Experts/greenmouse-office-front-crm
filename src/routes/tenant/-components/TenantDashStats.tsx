@@ -46,7 +46,7 @@ export default function TenantDashStats() {
             change: stats.totalIncomeChange,
             linkLabel: "View income",
             icon: Wallet,
-            to: "/staff/accounts/income-expenses",
+            to: "/tenant/accounts/income-expenses",
             accent: "bg-primary/10 text-primary",
           },
           {
@@ -55,7 +55,7 @@ export default function TenantDashStats() {
             change: stats.totalExpensesChange,
             linkLabel: "View expenses",
             icon: ReceiptText,
-            to: "/staff/accounts/income-expenses",
+            to: "/tenant/accounts/income-expenses",
             accent: "bg-warning/10 text-warning",
           },
           {
@@ -64,7 +64,7 @@ export default function TenantDashStats() {
             change: stats.totalCustomersChange,
             linkLabel: "View customers",
             icon: UsersRound,
-            to: "/staff/contacts/customers",
+            to: "/tenant/contacts/customers",
             accent: "bg-info/10 text-info",
           },
           // {
@@ -73,7 +73,7 @@ export default function TenantDashStats() {
           //   change: stats.totalProductsChange,
           //   linkLabel: "View products",
           //   icon: Package,
-          //   to: "/staff/products",
+          //   to: "/tenant/products",
           //   accent: "bg-primary/10 text-primary",
           // },
           // {
@@ -82,7 +82,7 @@ export default function TenantDashStats() {
           //   change: stats.totalServicesChange,
           //   linkLabel: "View services",
           //   icon: ShoppingBag,
-          //   to: "/staff/products/service",
+          //   to: "/tenant/products/service",
           //   accent: "bg-info/10 text-info",
           // },
           {
@@ -94,7 +94,7 @@ export default function TenantDashStats() {
                 : "—",
             linkLabel: "View Debts",
             icon: Clock,
-            to: "/staff/accounts/debts",
+            to: "/tenant/accounts/debts",
             accent: "bg-warning/10 text-warning",
           },
           {
@@ -103,7 +103,7 @@ export default function TenantDashStats() {
             change: stats.totalInvoicesChange,
             linkLabel: "View invoices",
             icon: FileText,
-            to: "/staff/accounts/Invoices",
+            to: "/tenant/accounts/Invoices",
             accent: "bg-primary/10 text-primary",
           },
           // {
@@ -111,7 +111,7 @@ export default function TenantDashStats() {
           //   value: formatNumber(stats.totalStaffs),
           //   linkLabel: "View team",
           //   icon: Users,
-          //   to: "/staff/users",
+          //   to: "/tenant/users",
           //   accent: "bg-info/10 text-info",
           // },
         ];

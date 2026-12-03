@@ -4,11 +4,11 @@ export const Route = createFileRoute("/tenant/settings/")({
   component: RouteComponent,
   loader: () => {
     return redirect({
-      to: "/staff/settings/profile",
+      to: "/tenant/settings/profile",
     });
   },
 });
 
 function RouteComponent() {
-  return <div>Hello "/staff/settings/"!</div>;
+  return <div>Hello "/tenant/settings/"!</div>;
 }

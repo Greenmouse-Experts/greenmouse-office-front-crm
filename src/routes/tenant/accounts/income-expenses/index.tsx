@@ -161,7 +161,7 @@ function RouteComponent() {
         description="View cash flow, track incoming revenue, and log operational expenses"
       >
         <Link
-          to="/staff/accounts/income-expenses/categories"
+          to="/tenant/accounts/income-expenses/categories"
           className="btn btn-outline btn-sm"
         >
           <Tags className="size-4" /> Manage Categories
@@ -204,7 +204,10 @@ function RouteComponent() {
             value={incomeForm.amount}
             onValueChange={(values, sourceInfo) => {
               if (sourceInfo.source !== "event") return;
-              setIncomeForm((current) => ({ ...current, amount: values.value }));
+              setIncomeForm((current) => ({
+                ...current,
+                amount: values.value,
+              }));
             }}
             required
           />
@@ -237,7 +240,7 @@ function RouteComponent() {
             !categoriesQuery.isError &&
             incomeCategories.length === 0 && (
               <Link
-                to="/staff/accounts/income-expenses/categories"
+                to="/tenant/accounts/income-expenses/categories"
                 className="link link-primary text-sm"
               >
                 Create an income category first
@@ -310,7 +313,10 @@ function RouteComponent() {
             value={expenseForm.amount}
             onValueChange={(values, sourceInfo) => {
               if (sourceInfo.source !== "event") return;
-              setExpenseForm((current) => ({ ...current, amount: values.value }));
+              setExpenseForm((current) => ({
+                ...current,
+                amount: values.value,
+              }));
             }}
             required
           />
@@ -343,7 +349,7 @@ function RouteComponent() {
             !categoriesQuery.isError &&
             expenseCategories.length === 0 && (
               <Link
-                to="/staff/accounts/income-expenses/categories"
+                to="/tenant/accounts/income-expenses/categories"
                 className="link link-primary text-sm"
               >
                 Create an expense category first

@@ -229,7 +229,7 @@ function DealsPageComponent() {
         description="Move opportunities through your sales stages."
       >
         <div className="flex items-center gap-2">
-          <Link to="/staff/pipelines" className="btn btn-outline btn-sm gap-2">
+          <Link to="/tenant/pipelines" className="btn btn-outline btn-sm gap-2">
             <Layers className="size-4" /> Manage pipelines
           </Link>
           <button
@@ -295,7 +295,7 @@ function DealsPageComponent() {
             visualizing stages.
           </p>
           <Link
-            to="/staff/pipelines"
+            to="/tenant/pipelines"
             className="btn btn-primary btn-sm mx-auto text-white"
           >
             Create a pipeline
@@ -310,7 +310,7 @@ function DealsPageComponent() {
             description:
               "Get started by adding stages to this pipeline (e.g., Prospecting, Qualified, Proposal, Won).",
             actionText: "Manage stages",
-            onAction: () => navigate({ to: "/staff/pipelines" }),
+            onAction: () => navigate({ to: "/tenant/pipelines" }),
           }}
         >
           {(columns) => (

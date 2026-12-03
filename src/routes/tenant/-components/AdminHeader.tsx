@@ -20,13 +20,20 @@ export default function AdminHeader() {
 
       <div className="ml-auto flex items-center gap-2">
         <Link
-          to="/staff/notifications"
+          to="/tenant/notifications"
           className="btn btn-ghost btn-square relative"
-          aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"}
+          aria-label={
+            unreadCount
+              ? `Notifications, ${unreadCount} unread`
+              : "Notifications"
+          }
         >
           <Bell className="size-5" aria-hidden="true" />
           {!!unreadCount && (
-            <span className="badge badge-error badge-xs absolute -right-1 -top-1 min-w-5 text-[10px]" aria-hidden="true">
+            <span
+              className="badge badge-error badge-xs absolute -right-1 -top-1 min-w-5 text-[10px]"
+              aria-hidden="true"
+            >
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}

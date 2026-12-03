@@ -86,7 +86,7 @@ function RouteComponent() {
         description="Manage the categories used when recording income and expenses"
       >
         <Link
-          to="/staff/accounts/income-expenses"
+          to="/tenant/accounts/income-expenses"
           className="btn btn-ghost btn-sm whitespace-nowrapb"
         >
           <ArrowLeft className="size-4" /> Back to records

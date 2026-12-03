@@ -80,7 +80,7 @@ function RouteComponent() {
       });
 
       toast.success(`Product "${data.name}" created successfully.`);
-      navigate({ to: "/staff/products" });
+      navigate({ to: "/tenant/products" });
     } catch (err: any) {
       toast.error(err?.response?.data?.message || "Failed to create product.");
     } finally {
@@ -172,7 +172,7 @@ function RouteComponent() {
             <button
               type="button"
               className="btn btn-ghost"
-              onClick={() => navigate({ to: "/staff/products" })}
+              onClick={() => navigate({ to: "/tenant/products" })}
             >
               Cancel
             </button>

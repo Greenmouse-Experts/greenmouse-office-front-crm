@@ -40,14 +40,14 @@ export default function staffCharts() {
           {/* Quick Actions */}
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              to="/staff/accounts/Invoices"
+              to="/tenant/accounts/Invoices"
               className="btn btn-sm bg-white/15 hover:bg-white/25 text-white border-none backdrop-blur-sm"
             >
               <FileText className="size-3.5" />
               New Invoice
             </Link>
             <Link
-              to="/staff/contacts/customers"
+              to="/tenant/contacts/customers"
               className="btn btn-sm bg-white/15 hover:bg-white/25 text-white border-none backdrop-blur-sm"
             >
               ath the
@@ -55,7 +55,7 @@ export default function staffCharts() {
               Add Customer
             </Link>
             <Link
-              to="/staff/accounts/income-expenses"
+              to="/tenant/accounts/income-expenses"
               className="btn btn-sm bg-white/15 hover:bg-white/25 text-white border-none backdrop-blur-sm"
             >
               <Receipt className="size-3.5" />

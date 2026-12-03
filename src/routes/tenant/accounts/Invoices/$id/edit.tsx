@@ -154,7 +154,7 @@ function RouteComponent() {
         status: data.status,
       });
       toast.success("Invoice updated successfully!");
-      navigate({ to: "/staff/accounts/Invoices/$id", params: { id } });
+      navigate({ to: "/tenant/accounts/Invoices/$id", params: { id } });
     } catch (err: any) {
       const message = err.response?.data?.message;
       toast.error(
@@ -284,7 +284,11 @@ function RouteComponent() {
                                   value={item.unitPrice}
                                   onValueChange={(values, sourceInfo) =>
                                     sourceInfo.source === "event" &&
-                                    handleItemChange(idx, "unitPrice", values.floatValue ?? 0)
+                                    handleItemChange(
+                                      idx,
+                                      "unitPrice",
+                                      values.floatValue ?? 0,
+                                    )
                                   }
                                   className="text-right"
                                   wrapperClassName="w-32 ml-auto"
@@ -366,7 +370,7 @@ function RouteComponent() {
                     className="btn btn-ghost"
                     onClick={() =>
                       navigate({
-                        to: "/staff/accounts/Invoices/$id",
+                        to: "/tenant/accounts/Invoices/$id",
                         params: { id },
                       })
                     }

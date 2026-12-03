@@ -12,10 +12,10 @@ interface Links {
 }
 [];
 const links: Links[] = [
-  { path: "/staff/settings", name: "Profile" },
-  { path: "/staff/settings/theme", name: "Theme" },
-  { path: "/staff/settings/security", name: "Security" },
-  { path: "/staff/settings/notifications", name: "Notifications" },
+  { path: "/tenant/settings", name: "Profile" },
+  { path: "/tenant/settings/theme", name: "Theme" },
+  { path: "/tenant/settings/security", name: "Security" },
+  { path: "/tenant/settings/notifications", name: "Notifications" },
 ];
 
 function RouteComponent() {

@@ -204,7 +204,7 @@ function RouteComponent() {
     try {
       await deleteTicket.mutateAsync(ticket.id);
       toast.success("Ticket deleted.");
-      navigate({ to: "/staff/support" });
+      navigate({ to: "/tenant/support" });
     } catch (error: any) {
       toast.error(error?.response?.data?.message || "Could not delete ticket.");
     }
@@ -231,7 +231,7 @@ function RouteComponent() {
   return (
     <section className="space-y-5">
       <div>
-        <Link to="/staff/support" className="btn btn-ghost btn-sm -ml-2">
+        <Link to="/tenant/support" className="btn btn-ghost btn-sm -ml-2">
           <ArrowLeft className="size-4" /> All tickets
         </Link>
       </div>

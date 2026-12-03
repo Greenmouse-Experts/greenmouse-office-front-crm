@@ -192,7 +192,7 @@ function RouteComponent() {
       ),
       action: (item: Invoice) => {
         navigate({
-          to: "/staff/accounts/Invoices/$id",
+          to: "/tenant/accounts/Invoices/$id",
           params: { id: item.id },
         });
       },
@@ -207,7 +207,7 @@ function RouteComponent() {
       ),
       action: (item: Invoice) => {
         navigate({
-          to: "/staff/accounts/Invoices/$id/edit",
+          to: "/tenant/accounts/Invoices/$id/edit",
           params: { id: item.id },
         });
       },
@@ -251,7 +251,7 @@ function RouteComponent() {
         title="Invoices"
         description="Manage your customer invoices, billing records, and incoming payments"
       >
-        <Link to="/staff/accounts/Invoices/add" className="btn btn-primary">
+        <Link to="/tenant/accounts/Invoices/add" className="btn btn-primary">
           <PlusCircleIcon className="size-4 mr-1" /> Add Invoice
         </Link>
       </PageHeader>

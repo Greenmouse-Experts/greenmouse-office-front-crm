@@ -154,7 +154,7 @@ function RouteComponent() {
         `Customer "${data.firstName} ${data.lastName}" updated successfully!`,
       );
       navigate({
-        to: "/staff/contacts/customers/details/$id",
+        to: "/tenant/contacts/customers/details/$id",
         params: { id },
       });
     } catch (err: any) {
@@ -173,7 +173,7 @@ function RouteComponent() {
         description="Update client details, contact information, company affiliation, and address"
       >
         <Link
-          to="/staff/contacts/customers/details/$id"
+          to="/tenant/contacts/customers/details/$id"
           params={{ id: id || "" }}
           className="btn btn-outline btn-sm gap-2"
         >
@@ -345,7 +345,7 @@ function RouteComponent() {
                     className="btn btn-ghost"
                     onClick={() =>
                       navigate({
-                        to: "/staff/contacts/customers/details/$id",
+                        to: "/tenant/contacts/customers/details/$id",
                         params: { id: id || "" },
                       })
                     }
@@ -369,5 +369,5 @@ function RouteComponent() {
         )}
       </PageLoader>
     </div>
-  )
+  );
 }

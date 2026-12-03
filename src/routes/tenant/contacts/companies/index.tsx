@@ -184,7 +184,7 @@ function RouteComponent() {
       ),
       action: (item: Company) =>
         navigate({
-          to: "/staff/contacts/companies/details/$id/edit",
+          to: "/tenant/contacts/companies/details/$id/edit",
           params: { id: item.id },
         }),
     },
@@ -207,7 +207,7 @@ function RouteComponent() {
         description="Directory of enterprise accounts, corporate partners, and suppliers"
       >
         <div>
-          <Link to="/staff/contacts/companies/add" className="btn btn-primary">
+          <Link to="/tenant/contacts/companies/add" className="btn btn-primary">
             <PlusCircleIcon className="size-4 mr-1" /> Add Company
           </Link>
         </div>
@@ -346,7 +346,7 @@ function RouteComponent() {
 
             <div className="modal-action">
               <Link
-                to="/staff/contacts/companies/details/$id/edit"
+                to="/tenant/contacts/companies/details/$id/edit"
                 params={{ id: selectedCompany.id }}
                 className="btn btn-primary"
               >
@@ -366,7 +366,8 @@ function RouteComponent() {
       <Modal ref={deleteModalRef} title="Delete company">
         <div className="space-y-4">
           <p className="text-sm text-base-content/80">
-            Delete <strong>{companyToDelete?.name}</strong>? This action cannot be undone.
+            Delete <strong>{companyToDelete?.name}</strong>? This action cannot
+            be undone.
           </p>
           <div className="modal-action">
             <button

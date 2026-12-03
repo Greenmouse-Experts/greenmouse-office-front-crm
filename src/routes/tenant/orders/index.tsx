@@ -205,7 +205,7 @@ function RouteComponent() {
         title="Orders"
         description="Track customer orders, fulfillment, and payment status."
       >
-        <Link to="/staff/orders/add" className="btn btn-primary btn-sm">
+        <Link to="/tenant/orders/add" className="btn btn-primary btn-sm">
           <Plus className="size-4" /> Create Order
         </Link>
       </PageHeader>
@@ -226,7 +226,7 @@ function RouteComponent() {
               "Create an order to start tracking purchases and fulfillment.",
             actionText: "Create Order",
             onAction: () => {
-              void navigate({ to: "/staff/orders/add" });
+              void navigate({ to: "/tenant/orders/add" });
             },
           }}
         >
@@ -420,7 +420,7 @@ function RouteComponent() {
                   Close
                 </button>
                 <Link
-                  to="/staff/orders/$id/edit"
+                  to="/tenant/orders/$id/edit"
                   params={{ id: selectedOrder.id }}
                   className="btn btn-sm btn-primary"
                 >

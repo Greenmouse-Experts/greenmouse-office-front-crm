@@ -144,7 +144,7 @@ export function SubscriptionCallback() {
               </button>
             )}
             <Link
-              to="/staff"
+              to="/tenant"
               className={`btn ${state === "success" ? "btn-primary" : "btn-ghost"}`}
             >
               Back to subscription

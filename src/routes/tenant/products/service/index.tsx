@@ -4,12 +4,7 @@ import PageHeader from "@/components/Headers/PageHeader";
 import SimpleContainer from "@/components/SimpleContainer";
 import ContainerRow from "@/components/ContainerRow";
 import { useSearch } from "@/stores/data";
-import {
-  PlusCircleIcon,
-  Wrench,
-  CheckCircle,
-  Layers,
-} from "lucide-react";
+import { PlusCircleIcon, Wrench, CheckCircle, Layers } from "lucide-react";
 import { NairaIcon } from "@/components/icons";
 import CustomTable from "@/components/tables/CustomTable";
 import type { Actions } from "@/components/tables/pop-up";
@@ -50,7 +45,9 @@ function RouteComponent() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(
     null,
   );
-  const [deletingService, setDeletingService] = useState<ServiceItem | null>(null);
+  const [deletingService, setDeletingService] = useState<ServiceItem | null>(
+    null,
+  );
   const [form, setForm] = useState({
     name: "",
     price: 0,
@@ -253,13 +250,13 @@ function RouteComponent() {
       >
         <div className="flex items-center gap-2">
           <Link
-            to="/staff/products/service/categories"
+            to="/tenant/products/service/categories"
             className="btn btn-outline btn-sm"
           >
             <Layers className="size-4" /> Categories
           </Link>
           <Link
-            to="/staff/products/service/add"
+            to="/tenant/products/service/add"
             className="btn btn-outline btn-sm"
           >
             <PlusCircleIcon className="size-4" /> Full Add Form
@@ -484,7 +481,10 @@ function RouteComponent() {
           />
 
           <div>
-            <label htmlFor="service-status" className="text-xs font-semibold text-base-content/70">
+            <label
+              htmlFor="service-status"
+              className="text-xs font-semibold text-base-content/70"
+            >
               Status
             </label>
             <select
@@ -492,7 +492,10 @@ function RouteComponent() {
               className="select select-bordered mt-1 w-full"
               value={form.isActive ? "active" : "inactive"}
               onChange={(e) =>
-                setForm((current) => ({ ...current, isActive: e.target.value === "active" }))
+                setForm((current) => ({
+                  ...current,
+                  isActive: e.target.value === "active",
+                }))
               }
             >
               <option value="active">Active</option>
@@ -522,7 +525,8 @@ function RouteComponent() {
       <Modal ref={deleteModalRef} title="Delete service">
         <div className="space-y-4">
           <p className="text-sm text-base-content/80">
-            Delete <strong>{deletingService?.name}</strong>? This action cannot be undone.
+            Delete <strong>{deletingService?.name}</strong>? This action cannot
+            be undone.
           </p>
           <div className="modal-action">
             <button

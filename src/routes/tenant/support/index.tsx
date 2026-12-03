@@ -157,7 +157,7 @@ function RouteComponent() {
               {tickets.map((ticket) => (
                 <Link
                   key={ticket.id}
-                  to="/staff/support/$id"
+                  to="/tenant/support/$id"
                   params={{ id: ticket.id }}
                   className="group flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-base-200/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:flex-row sm:items-center sm:px-5"
                 >

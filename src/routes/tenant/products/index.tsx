@@ -377,12 +377,12 @@ function RouteComponent() {
       >
         <div className="flex items-center gap-2">
           <Link
-            to="/staff/products/categories"
+            to="/tenant/products/categories"
             className="btn btn-outline btn-sm"
           >
             <Layers className="size-4" /> Categories
           </Link>
-          <Link to="/staff/products/add" className="btn btn-outline btn-sm">
+          <Link to="/tenant/products/add" className="btn btn-outline btn-sm">
             <PlusCircleIcon className="size-4" /> Full Add Form
           </Link>
           <button onClick={handleOpenAdd} className="btn btn-primary btn-sm">

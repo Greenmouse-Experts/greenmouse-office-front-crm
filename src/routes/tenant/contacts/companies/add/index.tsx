@@ -135,7 +135,7 @@ function RouteComponent() {
       });
       await queryClient.invalidateQueries({ queryKey: ["companies"] });
       toast.success(`Company "${data.companyName}" created successfully!`);
-      navigate({ to: "/staff/contacts/companies" });
+      navigate({ to: "/tenant/contacts/companies" });
     } catch (err: any) {
       const message = err.response?.data?.message;
       toast.error(
@@ -287,7 +287,7 @@ function RouteComponent() {
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={() => navigate({ to: "/staff/contacts/companies" })}
+                onClick={() => navigate({ to: "/tenant/contacts/companies" })}
               >
                 Cancel
               </button>

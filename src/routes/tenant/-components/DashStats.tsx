@@ -26,7 +26,7 @@ export default function DashStats() {
             </h3>
           </div>
           <Link
-            to="/staff/accounts/income-expenses"
+            to="/tenant/accounts/income-expenses"
             className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
           >
             View all
@@ -59,7 +59,7 @@ export default function DashStats() {
                 No income records yet
               </p>
               <Link
-                to="/staff/accounts/income-expenses"
+                to="/tenant/accounts/income-expenses"
                 className="btn btn-xs btn-outline btn-primary"
               >
                 Record Income
@@ -126,7 +126,7 @@ export default function DashStats() {
             </h3>
           </div>
           <Link
-            to="/staff/accounts/income-expenses"
+            to="/tenant/accounts/income-expenses"
             className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
           >
             View all
@@ -159,7 +159,7 @@ export default function DashStats() {
                 No expense records yet
               </p>
               <Link
-                to="/staff/accounts/income-expenses"
+                to="/tenant/accounts/income-expenses"
                 className="btn btn-xs btn-outline btn-error"
               >
                 Record Expense

@@ -183,7 +183,7 @@ export default function OrderForm({ order }: { order?: Order }) {
         await createOrder.mutateAsync(payload);
         toast.success("Order created successfully.");
       }
-      await navigate({ to: "/staff/orders" });
+      await navigate({ to: "/tenant/orders" });
     } catch (error) {
       toast.error(errorMessage(error));
     }
@@ -379,7 +379,7 @@ export default function OrderForm({ order }: { order?: Order }) {
           </div>
         </div>
         <div className="flex justify-end gap-2 border-t border-base-200 pt-4">
-          <Link to="/staff/orders" className="btn btn-ghost">
+          <Link to="/tenant/orders" className="btn btn-ghost">
             Cancel
           </Link>
           <button

@@ -122,7 +122,10 @@ function NotificationsPage() {
         <p className="mt-1 text-sm text-base-content/60">
           Review and manage recent notifications.
         </p>
-        <Link to="/staff/settings/notifications" className="link link-primary mt-2 inline-block text-sm">
+        <Link
+          to="/tenant/settings/notifications"
+          className="link link-primary mt-2 inline-block text-sm"
+        >
           Reminder preferences
         </Link>
       </div>

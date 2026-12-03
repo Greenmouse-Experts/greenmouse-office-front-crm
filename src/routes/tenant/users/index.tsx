@@ -345,7 +345,7 @@ function RouteComponent() {
       label: "View Details",
       action: (item: StaffMember, nav) => {
         nav({
-          to: "/staff/users/details/" + (item.id || "details"),
+          to: "/tenant/users/details/" + (item.id || "details"),
         });
       },
     },
@@ -358,7 +358,7 @@ function RouteComponent() {
         </span>
       ),
       action: (item: StaffMember, nav) => {
-        nav({ to: "/staff/attendance", search: { staffId: item.id } });
+        nav({ to: "/tenant/attendance", search: { staffId: item.id } });
       },
     },
     {
@@ -393,10 +393,10 @@ function RouteComponent() {
         description="Manage your team, invite employees, and control roles & access"
       >
         <div className="flex items-center gap-2">
-          <Link to="/staff/users/roles" className="btn btn-outline btn-sm">
+          <Link to="/tenant/users/roles" className="btn btn-outline btn-sm">
             Roles & Permissions
           </Link>
-          <Link to="/staff/users/add" className="btn btn-outline btn-sm">
+          <Link to="/tenant/users/add" className="btn btn-outline btn-sm">
             <PlusCircleIcon className="size-4" /> Add via Form
           </Link>
           <button onClick={handleOpenAdd} className="btn btn-primary btn-sm">

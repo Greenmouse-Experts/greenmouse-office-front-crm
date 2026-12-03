@@ -92,7 +92,7 @@ export default function AdminUserList() {
       <SimpleContainer
         title="Workspace Team"
         actions={
-          <Link to="/staff/users" className="btn btn-primary btn-sm">
+          <Link to="/tenant/users" className="btn btn-primary btn-sm">
             Manage Staff
           </Link>
         }
@@ -114,7 +114,7 @@ export default function AdminUserList() {
                     your workspace.
                   </p>
                   <Link
-                    to="/staff/users/add"
+                    to="/tenant/users/add"
                     className="btn btn-sm btn-primary mt-2"
                   >
                     Add Staff Member

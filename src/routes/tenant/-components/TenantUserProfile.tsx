@@ -46,7 +46,7 @@ export default function TenantUserProfile() {
           </li>
           <li>
             <Link
-              to="/staff/settings/profile"
+              to="/tenant/settings/profile"
               className="flex items-center gap-2 py-2"
             >
               <UserCircle size={16} />
@@ -54,7 +54,10 @@ export default function TenantUserProfile() {
             </Link>
           </li>
           <li>
-            <Link to="/staff/settings" className="flex items-center gap-2 py-2">
+            <Link
+              to="/tenant/settings"
+              className="flex items-center gap-2 py-2"
+            >
               <Settings size={16} />
               Settings
             </Link>
