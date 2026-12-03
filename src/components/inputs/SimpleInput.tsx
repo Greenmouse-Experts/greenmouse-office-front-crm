@@ -2,8 +2,7 @@ import { Eye } from "lucide-react";
 import React, { forwardRef, useState } from "react";
 import { useFormContext } from "react-hook-form";
 
-export interface SimpleInputProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
+interface SimpleInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   icon?: React.ReactNode;
 }
@@ -64,5 +63,3 @@ const SimpleInput = forwardRef<HTMLInputElement, SimpleInputProps>(
 
 SimpleInput.displayName = "SimpleInput";
 export default SimpleInput;
-export { SimpleInput };
-export { FormattedPriceInput } from "./FormattedPriceInput";

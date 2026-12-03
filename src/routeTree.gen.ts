@@ -10,12 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StaffRouteRouteImport } from './routes/staff/route'
+import { Route as HrRouteRouteImport } from './routes/hr/route'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as StaffIndexRouteImport } from './routes/staff/index'
+import { Route as HrIndexRouteImport } from './routes/hr/index'
 import { Route as HomeIndexRouteImport } from './routes/home/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as StaffSettingsRouteRouteImport } from './routes/staff/settings/route'
+import { Route as HrSettingsRouteRouteImport } from './routes/hr/settings/route'
 import { Route as AuthVerifyRouteRouteImport } from './routes/auth/verify/route'
 import { Route as AuthRegisterRouteRouteImport } from './routes/auth/register/route'
 import { Route as AdminSettingsRouteRouteImport } from './routes/admin/settings/route'
@@ -30,6 +33,23 @@ import { Route as StaffNotificationsIndexRouteImport } from './routes/staff/noti
 import { Route as StaffLeadsIndexRouteImport } from './routes/staff/leads/index'
 import { Route as StaffDealsIndexRouteImport } from './routes/staff/deals/index'
 import { Route as StaffAttendanceIndexRouteImport } from './routes/staff/attendance/index'
+import { Route as HrTrainingIndexRouteImport } from './routes/hr/training/index'
+import { Route as HrTasksIndexRouteImport } from './routes/hr/tasks/index'
+import { Route as HrStaffsIndexRouteImport } from './routes/hr/staffs/index'
+import { Route as HrSettingsIndexRouteImport } from './routes/hr/settings/index'
+import { Route as HrSelfServiceIndexRouteImport } from './routes/hr/self-service/index'
+import { Route as HrReportsIndexRouteImport } from './routes/hr/reports/index'
+import { Route as HrRecruitmentIndexRouteImport } from './routes/hr/recruitment/index'
+import { Route as HrPipelineIndexRouteImport } from './routes/hr/pipeline/index'
+import { Route as HrPerformanceIndexRouteImport } from './routes/hr/performance/index'
+import { Route as HrPayrollIndexRouteImport } from './routes/hr/payroll/index'
+import { Route as HrOrganizationIndexRouteImport } from './routes/hr/organization.index'
+import { Route as HrOnboardingIndexRouteImport } from './routes/hr/onboarding/index'
+import { Route as HrOffboardingIndexRouteImport } from './routes/hr/offboarding/index'
+import { Route as HrLeaveIndexRouteImport } from './routes/hr/leave/index'
+import { Route as HrDisciplinaryIndexRouteImport } from './routes/hr/disciplinary/index'
+import { Route as HrChecklistIndexRouteImport } from './routes/hr/checklist/index'
+import { Route as HrAttendanceIndexRouteImport } from './routes/hr/attendance/index'
 import { Route as AuthVerifyIndexRouteImport } from './routes/auth/verify/index'
 import { Route as AuthStaffIndexRouteImport } from './routes/auth/staff.index'
 import { Route as AuthRegisterIndexRouteImport } from './routes/auth/register/index'
@@ -39,6 +59,11 @@ import { Route as AuthAdminIndexRouteImport } from './routes/auth/admin/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
 import { Route as AdminSettingsIndexRouteImport } from './routes/admin/settings/index'
 import { Route as AdminKnowledgeBaseIndexRouteImport } from './routes/admin/knowledge-base/index'
+import { Route as HrTrainingIdRouteImport } from './routes/hr/training/$id'
+import { Route as HrStaffsIdRouteImport } from './routes/hr/staffs/$id'
+import { Route as HrReportsSlugRouteImport } from './routes/hr/reports/$slug'
+import { Route as HrRecruitmentIdRouteImport } from './routes/hr/recruitment/$id'
+import { Route as HrOnboardingEmployeeIdRouteImport } from './routes/hr/onboarding/$employeeId'
 import { Route as AuthForgotPasswordNewPasswordRouteImport } from './routes/auth/forgot-password/new-password'
 import { Route as StaffUsersRolesIndexRouteImport } from './routes/staff/users/roles/index'
 import { Route as StaffUsersAddIndexRouteImport } from './routes/staff/users/add/index'
@@ -60,6 +85,10 @@ import { Route as StaffAccountsIncomeExpensesIndexRouteImport } from './routes/s
 import { Route as StaffAccountsDebtsIndexRouteImport } from './routes/staff/accounts/debts/index'
 import { Route as StaffAccountsAnalysisIndexRouteImport } from './routes/staff/accounts/analysis/index'
 import { Route as StaffAccountsInvoicesIndexRouteImport } from './routes/staff/accounts/Invoices/index'
+import { Route as HrSettingsThemeIndexRouteImport } from './routes/hr/settings/theme/index'
+import { Route as HrSettingsSecurityIndexRouteImport } from './routes/hr/settings/security/index'
+import { Route as HrSettingsProfileIndexRouteImport } from './routes/hr/settings/profile/index'
+import { Route as HrSettingsNotificationsIndexRouteImport } from './routes/hr/settings/notifications.index'
 import { Route as AuthRegisterOnBoardingIndexRouteImport } from './routes/auth/register/on-boarding/index'
 import { Route as AdminUsersRolesIndexRouteImport } from './routes/admin/users/roles/index'
 import { Route as AdminUsersAddIndexRouteImport } from './routes/admin/users/add/index'
@@ -88,6 +117,11 @@ const StaffRouteRoute = StaffRouteRouteImport.update({
   path: '/staff',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HrRouteRoute = HrRouteRouteImport.update({
+  id: '/hr',
+  path: '/hr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -103,6 +137,11 @@ const StaffIndexRoute = StaffIndexRouteImport.update({
   path: '/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
+const HrIndexRoute = HrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
 const HomeIndexRoute = HomeIndexRouteImport.update({
   id: '/home/',
   path: '/home/',
@@ -117,6 +156,11 @@ const StaffSettingsRouteRoute = StaffSettingsRouteRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => StaffRouteRoute,
+} as any)
+const HrSettingsRouteRoute = HrSettingsRouteRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const AuthVerifyRouteRoute = AuthVerifyRouteRouteImport.update({
   id: '/auth/verify',
@@ -188,6 +232,91 @@ const StaffAttendanceIndexRoute = StaffAttendanceIndexRouteImport.update({
   path: '/attendance/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
+const HrTrainingIndexRoute = HrTrainingIndexRouteImport.update({
+  id: '/training/',
+  path: '/training/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrTasksIndexRoute = HrTasksIndexRouteImport.update({
+  id: '/tasks/',
+  path: '/tasks/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrStaffsIndexRoute = HrStaffsIndexRouteImport.update({
+  id: '/staffs/',
+  path: '/staffs/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrSettingsIndexRoute = HrSettingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HrSettingsRouteRoute,
+} as any)
+const HrSelfServiceIndexRoute = HrSelfServiceIndexRouteImport.update({
+  id: '/self-service/',
+  path: '/self-service/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrReportsIndexRoute = HrReportsIndexRouteImport.update({
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrRecruitmentIndexRoute = HrRecruitmentIndexRouteImport.update({
+  id: '/recruitment/',
+  path: '/recruitment/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrPipelineIndexRoute = HrPipelineIndexRouteImport.update({
+  id: '/pipeline/',
+  path: '/pipeline/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrPerformanceIndexRoute = HrPerformanceIndexRouteImport.update({
+  id: '/performance/',
+  path: '/performance/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrPayrollIndexRoute = HrPayrollIndexRouteImport.update({
+  id: '/payroll/',
+  path: '/payroll/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrOrganizationIndexRoute = HrOrganizationIndexRouteImport.update({
+  id: '/organization/',
+  path: '/organization/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrOnboardingIndexRoute = HrOnboardingIndexRouteImport.update({
+  id: '/onboarding/',
+  path: '/onboarding/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrOffboardingIndexRoute = HrOffboardingIndexRouteImport.update({
+  id: '/offboarding/',
+  path: '/offboarding/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrLeaveIndexRoute = HrLeaveIndexRouteImport.update({
+  id: '/leave/',
+  path: '/leave/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrDisciplinaryIndexRoute = HrDisciplinaryIndexRouteImport.update({
+  id: '/disciplinary/',
+  path: '/disciplinary/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrChecklistIndexRoute = HrChecklistIndexRouteImport.update({
+  id: '/checklist/',
+  path: '/checklist/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrAttendanceIndexRoute = HrAttendanceIndexRouteImport.update({
+  id: '/attendance/',
+  path: '/attendance/',
+  getParentRoute: () => HrRouteRoute,
+} as any)
 const AuthVerifyIndexRoute = AuthVerifyIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -232,6 +361,31 @@ const AdminKnowledgeBaseIndexRoute = AdminKnowledgeBaseIndexRouteImport.update({
   id: '/knowledge-base/',
   path: '/knowledge-base/',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const HrTrainingIdRoute = HrTrainingIdRouteImport.update({
+  id: '/training/$id',
+  path: '/training/$id',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrStaffsIdRoute = HrStaffsIdRouteImport.update({
+  id: '/staffs/$id',
+  path: '/staffs/$id',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrReportsSlugRoute = HrReportsSlugRouteImport.update({
+  id: '/reports/$slug',
+  path: '/reports/$slug',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrRecruitmentIdRoute = HrRecruitmentIdRouteImport.update({
+  id: '/recruitment/$id',
+  path: '/recruitment/$id',
+  getParentRoute: () => HrRouteRoute,
+} as any)
+const HrOnboardingEmployeeIdRoute = HrOnboardingEmployeeIdRouteImport.update({
+  id: '/onboarding/$employeeId',
+  path: '/onboarding/$employeeId',
+  getParentRoute: () => HrRouteRoute,
 } as any)
 const AuthForgotPasswordNewPasswordRoute =
   AuthForgotPasswordNewPasswordRouteImport.update({
@@ -351,6 +505,27 @@ const StaffAccountsInvoicesIndexRoute =
     id: '/accounts/Invoices/',
     path: '/accounts/Invoices/',
     getParentRoute: () => StaffRouteRoute,
+  } as any)
+const HrSettingsThemeIndexRoute = HrSettingsThemeIndexRouteImport.update({
+  id: '/theme/',
+  path: '/theme/',
+  getParentRoute: () => HrSettingsRouteRoute,
+} as any)
+const HrSettingsSecurityIndexRoute = HrSettingsSecurityIndexRouteImport.update({
+  id: '/security/',
+  path: '/security/',
+  getParentRoute: () => HrSettingsRouteRoute,
+} as any)
+const HrSettingsProfileIndexRoute = HrSettingsProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
+  getParentRoute: () => HrSettingsRouteRoute,
+} as any)
+const HrSettingsNotificationsIndexRoute =
+  HrSettingsNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
+    getParentRoute: () => HrSettingsRouteRoute,
   } as any)
 const AuthRegisterOnBoardingIndexRoute =
   AuthRegisterOnBoardingIndexRouteImport.update({
@@ -484,15 +659,23 @@ const StaffContactsCompaniesDetailsIdEditRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
+  '/hr': typeof HrRouteRouteWithChildren
   '/staff': typeof StaffRouteRouteWithChildren
   '/admin/settings': typeof AdminSettingsRouteRouteWithChildren
   '/auth/register': typeof AuthRegisterRouteRouteWithChildren
   '/auth/verify': typeof AuthVerifyRouteRouteWithChildren
+  '/hr/settings': typeof HrSettingsRouteRouteWithChildren
   '/staff/settings': typeof StaffSettingsRouteRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/home': typeof HomeIndexRoute
+  '/hr/': typeof HrIndexRoute
   '/staff/': typeof StaffIndexRoute
   '/auth/forgot-password/new-password': typeof AuthForgotPasswordNewPasswordRoute
+  '/hr/onboarding/$employeeId': typeof HrOnboardingEmployeeIdRoute
+  '/hr/recruitment/$id': typeof HrRecruitmentIdRoute
+  '/hr/reports/$slug': typeof HrReportsSlugRoute
+  '/hr/staffs/$id': typeof HrStaffsIdRoute
+  '/hr/training/$id': typeof HrTrainingIdRoute
   '/admin/knowledge-base': typeof AdminKnowledgeBaseIndexRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
@@ -502,6 +685,23 @@ export interface FileRoutesByFullPath {
   '/auth/register/': typeof AuthRegisterIndexRoute
   '/auth/staff': typeof AuthStaffIndexRoute
   '/auth/verify/': typeof AuthVerifyIndexRoute
+  '/hr/attendance': typeof HrAttendanceIndexRoute
+  '/hr/checklist': typeof HrChecklistIndexRoute
+  '/hr/disciplinary': typeof HrDisciplinaryIndexRoute
+  '/hr/leave': typeof HrLeaveIndexRoute
+  '/hr/offboarding': typeof HrOffboardingIndexRoute
+  '/hr/onboarding': typeof HrOnboardingIndexRoute
+  '/hr/organization': typeof HrOrganizationIndexRoute
+  '/hr/payroll': typeof HrPayrollIndexRoute
+  '/hr/performance': typeof HrPerformanceIndexRoute
+  '/hr/pipeline': typeof HrPipelineIndexRoute
+  '/hr/recruitment': typeof HrRecruitmentIndexRoute
+  '/hr/reports': typeof HrReportsIndexRoute
+  '/hr/self-service': typeof HrSelfServiceIndexRoute
+  '/hr/settings/': typeof HrSettingsIndexRoute
+  '/hr/staffs': typeof HrStaffsIndexRoute
+  '/hr/tasks': typeof HrTasksIndexRoute
+  '/hr/training': typeof HrTrainingIndexRoute
   '/staff/attendance': typeof StaffAttendanceIndexRoute
   '/staff/deals': typeof StaffDealsIndexRoute
   '/staff/leads': typeof StaffLeadsIndexRoute
@@ -520,6 +720,10 @@ export interface FileRoutesByFullPath {
   '/admin/users/add': typeof AdminUsersAddIndexRoute
   '/admin/users/roles': typeof AdminUsersRolesIndexRoute
   '/auth/register/on-boarding': typeof AuthRegisterOnBoardingIndexRoute
+  '/hr/settings/notifications': typeof HrSettingsNotificationsIndexRoute
+  '/hr/settings/profile': typeof HrSettingsProfileIndexRoute
+  '/hr/settings/security': typeof HrSettingsSecurityIndexRoute
+  '/hr/settings/theme': typeof HrSettingsThemeIndexRoute
   '/staff/accounts/Invoices': typeof StaffAccountsInvoicesIndexRoute
   '/staff/accounts/analysis': typeof StaffAccountsAnalysisIndexRoute
   '/staff/accounts/debts': typeof StaffAccountsDebtsIndexRoute
@@ -560,8 +764,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminIndexRoute
   '/home': typeof HomeIndexRoute
+  '/hr': typeof HrIndexRoute
   '/staff': typeof StaffIndexRoute
   '/auth/forgot-password/new-password': typeof AuthForgotPasswordNewPasswordRoute
+  '/hr/onboarding/$employeeId': typeof HrOnboardingEmployeeIdRoute
+  '/hr/recruitment/$id': typeof HrRecruitmentIdRoute
+  '/hr/reports/$slug': typeof HrReportsSlugRoute
+  '/hr/staffs/$id': typeof HrStaffsIdRoute
+  '/hr/training/$id': typeof HrTrainingIdRoute
   '/admin/knowledge-base': typeof AdminKnowledgeBaseIndexRoute
   '/admin/settings': typeof AdminSettingsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
@@ -571,6 +781,23 @@ export interface FileRoutesByTo {
   '/auth/register': typeof AuthRegisterIndexRoute
   '/auth/staff': typeof AuthStaffIndexRoute
   '/auth/verify': typeof AuthVerifyIndexRoute
+  '/hr/attendance': typeof HrAttendanceIndexRoute
+  '/hr/checklist': typeof HrChecklistIndexRoute
+  '/hr/disciplinary': typeof HrDisciplinaryIndexRoute
+  '/hr/leave': typeof HrLeaveIndexRoute
+  '/hr/offboarding': typeof HrOffboardingIndexRoute
+  '/hr/onboarding': typeof HrOnboardingIndexRoute
+  '/hr/organization': typeof HrOrganizationIndexRoute
+  '/hr/payroll': typeof HrPayrollIndexRoute
+  '/hr/performance': typeof HrPerformanceIndexRoute
+  '/hr/pipeline': typeof HrPipelineIndexRoute
+  '/hr/recruitment': typeof HrRecruitmentIndexRoute
+  '/hr/reports': typeof HrReportsIndexRoute
+  '/hr/self-service': typeof HrSelfServiceIndexRoute
+  '/hr/settings': typeof HrSettingsIndexRoute
+  '/hr/staffs': typeof HrStaffsIndexRoute
+  '/hr/tasks': typeof HrTasksIndexRoute
+  '/hr/training': typeof HrTrainingIndexRoute
   '/staff/attendance': typeof StaffAttendanceIndexRoute
   '/staff/deals': typeof StaffDealsIndexRoute
   '/staff/leads': typeof StaffLeadsIndexRoute
@@ -589,6 +816,10 @@ export interface FileRoutesByTo {
   '/admin/users/add': typeof AdminUsersAddIndexRoute
   '/admin/users/roles': typeof AdminUsersRolesIndexRoute
   '/auth/register/on-boarding': typeof AuthRegisterOnBoardingIndexRoute
+  '/hr/settings/notifications': typeof HrSettingsNotificationsIndexRoute
+  '/hr/settings/profile': typeof HrSettingsProfileIndexRoute
+  '/hr/settings/security': typeof HrSettingsSecurityIndexRoute
+  '/hr/settings/theme': typeof HrSettingsThemeIndexRoute
   '/staff/accounts/Invoices': typeof StaffAccountsInvoicesIndexRoute
   '/staff/accounts/analysis': typeof StaffAccountsAnalysisIndexRoute
   '/staff/accounts/debts': typeof StaffAccountsDebtsIndexRoute
@@ -629,15 +860,23 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
+  '/hr': typeof HrRouteRouteWithChildren
   '/staff': typeof StaffRouteRouteWithChildren
   '/admin/settings': typeof AdminSettingsRouteRouteWithChildren
   '/auth/register': typeof AuthRegisterRouteRouteWithChildren
   '/auth/verify': typeof AuthVerifyRouteRouteWithChildren
+  '/hr/settings': typeof HrSettingsRouteRouteWithChildren
   '/staff/settings': typeof StaffSettingsRouteRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/home/': typeof HomeIndexRoute
+  '/hr/': typeof HrIndexRoute
   '/staff/': typeof StaffIndexRoute
   '/auth/forgot-password/new-password': typeof AuthForgotPasswordNewPasswordRoute
+  '/hr/onboarding/$employeeId': typeof HrOnboardingEmployeeIdRoute
+  '/hr/recruitment/$id': typeof HrRecruitmentIdRoute
+  '/hr/reports/$slug': typeof HrReportsSlugRoute
+  '/hr/staffs/$id': typeof HrStaffsIdRoute
+  '/hr/training/$id': typeof HrTrainingIdRoute
   '/admin/knowledge-base/': typeof AdminKnowledgeBaseIndexRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
@@ -647,6 +886,23 @@ export interface FileRoutesById {
   '/auth/register/': typeof AuthRegisterIndexRoute
   '/auth/staff/': typeof AuthStaffIndexRoute
   '/auth/verify/': typeof AuthVerifyIndexRoute
+  '/hr/attendance/': typeof HrAttendanceIndexRoute
+  '/hr/checklist/': typeof HrChecklistIndexRoute
+  '/hr/disciplinary/': typeof HrDisciplinaryIndexRoute
+  '/hr/leave/': typeof HrLeaveIndexRoute
+  '/hr/offboarding/': typeof HrOffboardingIndexRoute
+  '/hr/onboarding/': typeof HrOnboardingIndexRoute
+  '/hr/organization/': typeof HrOrganizationIndexRoute
+  '/hr/payroll/': typeof HrPayrollIndexRoute
+  '/hr/performance/': typeof HrPerformanceIndexRoute
+  '/hr/pipeline/': typeof HrPipelineIndexRoute
+  '/hr/recruitment/': typeof HrRecruitmentIndexRoute
+  '/hr/reports/': typeof HrReportsIndexRoute
+  '/hr/self-service/': typeof HrSelfServiceIndexRoute
+  '/hr/settings/': typeof HrSettingsIndexRoute
+  '/hr/staffs/': typeof HrStaffsIndexRoute
+  '/hr/tasks/': typeof HrTasksIndexRoute
+  '/hr/training/': typeof HrTrainingIndexRoute
   '/staff/attendance/': typeof StaffAttendanceIndexRoute
   '/staff/deals/': typeof StaffDealsIndexRoute
   '/staff/leads/': typeof StaffLeadsIndexRoute
@@ -665,6 +921,10 @@ export interface FileRoutesById {
   '/admin/users/add/': typeof AdminUsersAddIndexRoute
   '/admin/users/roles/': typeof AdminUsersRolesIndexRoute
   '/auth/register/on-boarding/': typeof AuthRegisterOnBoardingIndexRoute
+  '/hr/settings/notifications/': typeof HrSettingsNotificationsIndexRoute
+  '/hr/settings/profile/': typeof HrSettingsProfileIndexRoute
+  '/hr/settings/security/': typeof HrSettingsSecurityIndexRoute
+  '/hr/settings/theme/': typeof HrSettingsThemeIndexRoute
   '/staff/accounts/Invoices/': typeof StaffAccountsInvoicesIndexRoute
   '/staff/accounts/analysis/': typeof StaffAccountsAnalysisIndexRoute
   '/staff/accounts/debts/': typeof StaffAccountsDebtsIndexRoute
@@ -706,15 +966,23 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/hr'
     | '/staff'
     | '/admin/settings'
     | '/auth/register'
     | '/auth/verify'
+    | '/hr/settings'
     | '/staff/settings'
     | '/admin/'
     | '/home'
+    | '/hr/'
     | '/staff/'
     | '/auth/forgot-password/new-password'
+    | '/hr/onboarding/$employeeId'
+    | '/hr/recruitment/$id'
+    | '/hr/reports/$slug'
+    | '/hr/staffs/$id'
+    | '/hr/training/$id'
     | '/admin/knowledge-base'
     | '/admin/settings/'
     | '/admin/users'
@@ -724,6 +992,23 @@ export interface FileRouteTypes {
     | '/auth/register/'
     | '/auth/staff'
     | '/auth/verify/'
+    | '/hr/attendance'
+    | '/hr/checklist'
+    | '/hr/disciplinary'
+    | '/hr/leave'
+    | '/hr/offboarding'
+    | '/hr/onboarding'
+    | '/hr/organization'
+    | '/hr/payroll'
+    | '/hr/performance'
+    | '/hr/pipeline'
+    | '/hr/recruitment'
+    | '/hr/reports'
+    | '/hr/self-service'
+    | '/hr/settings/'
+    | '/hr/staffs'
+    | '/hr/tasks'
+    | '/hr/training'
     | '/staff/attendance'
     | '/staff/deals'
     | '/staff/leads'
@@ -742,6 +1027,10 @@ export interface FileRouteTypes {
     | '/admin/users/add'
     | '/admin/users/roles'
     | '/auth/register/on-boarding'
+    | '/hr/settings/notifications'
+    | '/hr/settings/profile'
+    | '/hr/settings/security'
+    | '/hr/settings/theme'
     | '/staff/accounts/Invoices'
     | '/staff/accounts/analysis'
     | '/staff/accounts/debts'
@@ -782,8 +1071,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/home'
+    | '/hr'
     | '/staff'
     | '/auth/forgot-password/new-password'
+    | '/hr/onboarding/$employeeId'
+    | '/hr/recruitment/$id'
+    | '/hr/reports/$slug'
+    | '/hr/staffs/$id'
+    | '/hr/training/$id'
     | '/admin/knowledge-base'
     | '/admin/settings'
     | '/admin/users'
@@ -793,6 +1088,23 @@ export interface FileRouteTypes {
     | '/auth/register'
     | '/auth/staff'
     | '/auth/verify'
+    | '/hr/attendance'
+    | '/hr/checklist'
+    | '/hr/disciplinary'
+    | '/hr/leave'
+    | '/hr/offboarding'
+    | '/hr/onboarding'
+    | '/hr/organization'
+    | '/hr/payroll'
+    | '/hr/performance'
+    | '/hr/pipeline'
+    | '/hr/recruitment'
+    | '/hr/reports'
+    | '/hr/self-service'
+    | '/hr/settings'
+    | '/hr/staffs'
+    | '/hr/tasks'
+    | '/hr/training'
     | '/staff/attendance'
     | '/staff/deals'
     | '/staff/leads'
@@ -811,6 +1123,10 @@ export interface FileRouteTypes {
     | '/admin/users/add'
     | '/admin/users/roles'
     | '/auth/register/on-boarding'
+    | '/hr/settings/notifications'
+    | '/hr/settings/profile'
+    | '/hr/settings/security'
+    | '/hr/settings/theme'
     | '/staff/accounts/Invoices'
     | '/staff/accounts/analysis'
     | '/staff/accounts/debts'
@@ -850,15 +1166,23 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/hr'
     | '/staff'
     | '/admin/settings'
     | '/auth/register'
     | '/auth/verify'
+    | '/hr/settings'
     | '/staff/settings'
     | '/admin/'
     | '/home/'
+    | '/hr/'
     | '/staff/'
     | '/auth/forgot-password/new-password'
+    | '/hr/onboarding/$employeeId'
+    | '/hr/recruitment/$id'
+    | '/hr/reports/$slug'
+    | '/hr/staffs/$id'
+    | '/hr/training/$id'
     | '/admin/knowledge-base/'
     | '/admin/settings/'
     | '/admin/users/'
@@ -868,6 +1192,23 @@ export interface FileRouteTypes {
     | '/auth/register/'
     | '/auth/staff/'
     | '/auth/verify/'
+    | '/hr/attendance/'
+    | '/hr/checklist/'
+    | '/hr/disciplinary/'
+    | '/hr/leave/'
+    | '/hr/offboarding/'
+    | '/hr/onboarding/'
+    | '/hr/organization/'
+    | '/hr/payroll/'
+    | '/hr/performance/'
+    | '/hr/pipeline/'
+    | '/hr/recruitment/'
+    | '/hr/reports/'
+    | '/hr/self-service/'
+    | '/hr/settings/'
+    | '/hr/staffs/'
+    | '/hr/tasks/'
+    | '/hr/training/'
     | '/staff/attendance/'
     | '/staff/deals/'
     | '/staff/leads/'
@@ -886,6 +1227,10 @@ export interface FileRouteTypes {
     | '/admin/users/add/'
     | '/admin/users/roles/'
     | '/auth/register/on-boarding/'
+    | '/hr/settings/notifications/'
+    | '/hr/settings/profile/'
+    | '/hr/settings/security/'
+    | '/hr/settings/theme/'
     | '/staff/accounts/Invoices/'
     | '/staff/accounts/analysis/'
     | '/staff/accounts/debts/'
@@ -926,6 +1271,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  HrRouteRoute: typeof HrRouteRouteWithChildren
   StaffRouteRoute: typeof StaffRouteRouteWithChildren
   AuthRegisterRouteRoute: typeof AuthRegisterRouteRouteWithChildren
   AuthVerifyRouteRoute: typeof AuthVerifyRouteRouteWithChildren
@@ -944,6 +1290,13 @@ declare module '@tanstack/react-router' {
       path: '/staff'
       fullPath: '/staff'
       preLoaderRoute: typeof StaffRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr': {
+      id: '/hr'
+      path: '/hr'
+      fullPath: '/hr'
+      preLoaderRoute: typeof HrRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -967,6 +1320,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
+    '/hr/': {
+      id: '/hr/'
+      path: '/'
+      fullPath: '/hr/'
+      preLoaderRoute: typeof HrIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
     '/home/': {
       id: '/home/'
       path: '/home'
@@ -987,6 +1347,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/staff/settings'
       preLoaderRoute: typeof StaffSettingsRouteRouteImport
       parentRoute: typeof StaffRouteRoute
+    }
+    '/hr/settings': {
+      id: '/hr/settings'
+      path: '/settings'
+      fullPath: '/hr/settings'
+      preLoaderRoute: typeof HrSettingsRouteRouteImport
+      parentRoute: typeof HrRouteRoute
     }
     '/auth/verify': {
       id: '/auth/verify'
@@ -1086,6 +1453,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffAttendanceIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
+    '/hr/training/': {
+      id: '/hr/training/'
+      path: '/training'
+      fullPath: '/hr/training'
+      preLoaderRoute: typeof HrTrainingIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/tasks/': {
+      id: '/hr/tasks/'
+      path: '/tasks'
+      fullPath: '/hr/tasks'
+      preLoaderRoute: typeof HrTasksIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/staffs/': {
+      id: '/hr/staffs/'
+      path: '/staffs'
+      fullPath: '/hr/staffs'
+      preLoaderRoute: typeof HrStaffsIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/settings/': {
+      id: '/hr/settings/'
+      path: '/'
+      fullPath: '/hr/settings/'
+      preLoaderRoute: typeof HrSettingsIndexRouteImport
+      parentRoute: typeof HrSettingsRouteRoute
+    }
+    '/hr/self-service/': {
+      id: '/hr/self-service/'
+      path: '/self-service'
+      fullPath: '/hr/self-service'
+      preLoaderRoute: typeof HrSelfServiceIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/reports/': {
+      id: '/hr/reports/'
+      path: '/reports'
+      fullPath: '/hr/reports'
+      preLoaderRoute: typeof HrReportsIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/recruitment/': {
+      id: '/hr/recruitment/'
+      path: '/recruitment'
+      fullPath: '/hr/recruitment'
+      preLoaderRoute: typeof HrRecruitmentIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/pipeline/': {
+      id: '/hr/pipeline/'
+      path: '/pipeline'
+      fullPath: '/hr/pipeline'
+      preLoaderRoute: typeof HrPipelineIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/performance/': {
+      id: '/hr/performance/'
+      path: '/performance'
+      fullPath: '/hr/performance'
+      preLoaderRoute: typeof HrPerformanceIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/payroll/': {
+      id: '/hr/payroll/'
+      path: '/payroll'
+      fullPath: '/hr/payroll'
+      preLoaderRoute: typeof HrPayrollIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/organization/': {
+      id: '/hr/organization/'
+      path: '/organization'
+      fullPath: '/hr/organization'
+      preLoaderRoute: typeof HrOrganizationIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/onboarding/': {
+      id: '/hr/onboarding/'
+      path: '/onboarding'
+      fullPath: '/hr/onboarding'
+      preLoaderRoute: typeof HrOnboardingIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/offboarding/': {
+      id: '/hr/offboarding/'
+      path: '/offboarding'
+      fullPath: '/hr/offboarding'
+      preLoaderRoute: typeof HrOffboardingIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/leave/': {
+      id: '/hr/leave/'
+      path: '/leave'
+      fullPath: '/hr/leave'
+      preLoaderRoute: typeof HrLeaveIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/disciplinary/': {
+      id: '/hr/disciplinary/'
+      path: '/disciplinary'
+      fullPath: '/hr/disciplinary'
+      preLoaderRoute: typeof HrDisciplinaryIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/checklist/': {
+      id: '/hr/checklist/'
+      path: '/checklist'
+      fullPath: '/hr/checklist'
+      preLoaderRoute: typeof HrChecklistIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/attendance/': {
+      id: '/hr/attendance/'
+      path: '/attendance'
+      fullPath: '/hr/attendance'
+      preLoaderRoute: typeof HrAttendanceIndexRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
     '/auth/verify/': {
       id: '/auth/verify/'
       path: '/'
@@ -1148,6 +1634,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/knowledge-base'
       preLoaderRoute: typeof AdminKnowledgeBaseIndexRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/hr/training/$id': {
+      id: '/hr/training/$id'
+      path: '/training/$id'
+      fullPath: '/hr/training/$id'
+      preLoaderRoute: typeof HrTrainingIdRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/staffs/$id': {
+      id: '/hr/staffs/$id'
+      path: '/staffs/$id'
+      fullPath: '/hr/staffs/$id'
+      preLoaderRoute: typeof HrStaffsIdRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/reports/$slug': {
+      id: '/hr/reports/$slug'
+      path: '/reports/$slug'
+      fullPath: '/hr/reports/$slug'
+      preLoaderRoute: typeof HrReportsSlugRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/recruitment/$id': {
+      id: '/hr/recruitment/$id'
+      path: '/recruitment/$id'
+      fullPath: '/hr/recruitment/$id'
+      preLoaderRoute: typeof HrRecruitmentIdRouteImport
+      parentRoute: typeof HrRouteRoute
+    }
+    '/hr/onboarding/$employeeId': {
+      id: '/hr/onboarding/$employeeId'
+      path: '/onboarding/$employeeId'
+      fullPath: '/hr/onboarding/$employeeId'
+      preLoaderRoute: typeof HrOnboardingEmployeeIdRouteImport
+      parentRoute: typeof HrRouteRoute
     }
     '/auth/forgot-password/new-password': {
       id: '/auth/forgot-password/new-password'
@@ -1295,6 +1816,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/staff/accounts/Invoices'
       preLoaderRoute: typeof StaffAccountsInvoicesIndexRouteImport
       parentRoute: typeof StaffRouteRoute
+    }
+    '/hr/settings/theme/': {
+      id: '/hr/settings/theme/'
+      path: '/theme'
+      fullPath: '/hr/settings/theme'
+      preLoaderRoute: typeof HrSettingsThemeIndexRouteImport
+      parentRoute: typeof HrSettingsRouteRoute
+    }
+    '/hr/settings/security/': {
+      id: '/hr/settings/security/'
+      path: '/security'
+      fullPath: '/hr/settings/security'
+      preLoaderRoute: typeof HrSettingsSecurityIndexRouteImport
+      parentRoute: typeof HrSettingsRouteRoute
+    }
+    '/hr/settings/profile/': {
+      id: '/hr/settings/profile/'
+      path: '/profile'
+      fullPath: '/hr/settings/profile'
+      preLoaderRoute: typeof HrSettingsProfileIndexRouteImport
+      parentRoute: typeof HrSettingsRouteRoute
+    }
+    '/hr/settings/notifications/': {
+      id: '/hr/settings/notifications/'
+      path: '/notifications'
+      fullPath: '/hr/settings/notifications'
+      preLoaderRoute: typeof HrSettingsNotificationsIndexRouteImport
+      parentRoute: typeof HrSettingsRouteRoute
     }
     '/auth/register/on-boarding/': {
       id: '/auth/register/on-boarding/'
@@ -1494,6 +2043,81 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
   AdminRouteRouteChildren,
 )
 
+interface HrSettingsRouteRouteChildren {
+  HrSettingsIndexRoute: typeof HrSettingsIndexRoute
+  HrSettingsNotificationsIndexRoute: typeof HrSettingsNotificationsIndexRoute
+  HrSettingsProfileIndexRoute: typeof HrSettingsProfileIndexRoute
+  HrSettingsSecurityIndexRoute: typeof HrSettingsSecurityIndexRoute
+  HrSettingsThemeIndexRoute: typeof HrSettingsThemeIndexRoute
+}
+
+const HrSettingsRouteRouteChildren: HrSettingsRouteRouteChildren = {
+  HrSettingsIndexRoute: HrSettingsIndexRoute,
+  HrSettingsNotificationsIndexRoute: HrSettingsNotificationsIndexRoute,
+  HrSettingsProfileIndexRoute: HrSettingsProfileIndexRoute,
+  HrSettingsSecurityIndexRoute: HrSettingsSecurityIndexRoute,
+  HrSettingsThemeIndexRoute: HrSettingsThemeIndexRoute,
+}
+
+const HrSettingsRouteRouteWithChildren = HrSettingsRouteRoute._addFileChildren(
+  HrSettingsRouteRouteChildren,
+)
+
+interface HrRouteRouteChildren {
+  HrSettingsRouteRoute: typeof HrSettingsRouteRouteWithChildren
+  HrIndexRoute: typeof HrIndexRoute
+  HrOnboardingEmployeeIdRoute: typeof HrOnboardingEmployeeIdRoute
+  HrRecruitmentIdRoute: typeof HrRecruitmentIdRoute
+  HrReportsSlugRoute: typeof HrReportsSlugRoute
+  HrStaffsIdRoute: typeof HrStaffsIdRoute
+  HrTrainingIdRoute: typeof HrTrainingIdRoute
+  HrAttendanceIndexRoute: typeof HrAttendanceIndexRoute
+  HrChecklistIndexRoute: typeof HrChecklistIndexRoute
+  HrDisciplinaryIndexRoute: typeof HrDisciplinaryIndexRoute
+  HrLeaveIndexRoute: typeof HrLeaveIndexRoute
+  HrOffboardingIndexRoute: typeof HrOffboardingIndexRoute
+  HrOnboardingIndexRoute: typeof HrOnboardingIndexRoute
+  HrOrganizationIndexRoute: typeof HrOrganizationIndexRoute
+  HrPayrollIndexRoute: typeof HrPayrollIndexRoute
+  HrPerformanceIndexRoute: typeof HrPerformanceIndexRoute
+  HrPipelineIndexRoute: typeof HrPipelineIndexRoute
+  HrRecruitmentIndexRoute: typeof HrRecruitmentIndexRoute
+  HrReportsIndexRoute: typeof HrReportsIndexRoute
+  HrSelfServiceIndexRoute: typeof HrSelfServiceIndexRoute
+  HrStaffsIndexRoute: typeof HrStaffsIndexRoute
+  HrTasksIndexRoute: typeof HrTasksIndexRoute
+  HrTrainingIndexRoute: typeof HrTrainingIndexRoute
+}
+
+const HrRouteRouteChildren: HrRouteRouteChildren = {
+  HrSettingsRouteRoute: HrSettingsRouteRouteWithChildren,
+  HrIndexRoute: HrIndexRoute,
+  HrOnboardingEmployeeIdRoute: HrOnboardingEmployeeIdRoute,
+  HrRecruitmentIdRoute: HrRecruitmentIdRoute,
+  HrReportsSlugRoute: HrReportsSlugRoute,
+  HrStaffsIdRoute: HrStaffsIdRoute,
+  HrTrainingIdRoute: HrTrainingIdRoute,
+  HrAttendanceIndexRoute: HrAttendanceIndexRoute,
+  HrChecklistIndexRoute: HrChecklistIndexRoute,
+  HrDisciplinaryIndexRoute: HrDisciplinaryIndexRoute,
+  HrLeaveIndexRoute: HrLeaveIndexRoute,
+  HrOffboardingIndexRoute: HrOffboardingIndexRoute,
+  HrOnboardingIndexRoute: HrOnboardingIndexRoute,
+  HrOrganizationIndexRoute: HrOrganizationIndexRoute,
+  HrPayrollIndexRoute: HrPayrollIndexRoute,
+  HrPerformanceIndexRoute: HrPerformanceIndexRoute,
+  HrPipelineIndexRoute: HrPipelineIndexRoute,
+  HrRecruitmentIndexRoute: HrRecruitmentIndexRoute,
+  HrReportsIndexRoute: HrReportsIndexRoute,
+  HrSelfServiceIndexRoute: HrSelfServiceIndexRoute,
+  HrStaffsIndexRoute: HrStaffsIndexRoute,
+  HrTasksIndexRoute: HrTasksIndexRoute,
+  HrTrainingIndexRoute: HrTrainingIndexRoute,
+}
+
+const HrRouteRouteWithChildren =
+  HrRouteRoute._addFileChildren(HrRouteRouteChildren)
+
 interface StaffSettingsRouteRouteChildren {
   StaffSettingsIndexRoute: typeof StaffSettingsIndexRoute
   StaffSettingsNotificationsIndexRoute: typeof StaffSettingsNotificationsIndexRoute
@@ -1643,6 +2267,7 @@ const AuthVerifyRouteRouteWithChildren = AuthVerifyRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRouteRoute: AdminRouteRouteWithChildren,
+  HrRouteRoute: HrRouteRouteWithChildren,
   StaffRouteRoute: StaffRouteRouteWithChildren,
   AuthRegisterRouteRoute: AuthRegisterRouteRouteWithChildren,
   AuthVerifyRouteRoute: AuthVerifyRouteRouteWithChildren,
