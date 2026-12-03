@@ -1,22 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import TenantCharts from "./-components/TenantCharts";
-import TenantDashStats from "./-components/TenantDashStats";
-import AdminUserList from "./-components/AdminUserList";
-import DashStats from "./-components/DashStats";
-import AdminMonthly from "./-components/AdminMonthly";
+import StaffDashboard from "./-components/StaffDashboard";
 
 export const Route = createFileRoute("/staff/")({
-  component: RouteComponent,
+  component: StaffDashboard,
 });
-
-function RouteComponent() {
-  return (
-    <div className="pb-12 space-y-6">
-      <TenantCharts />
-      <TenantDashStats />
-      <AdminMonthly />
-      <DashStats />
-      <AdminUserList />
-    </div>
-  );
-}

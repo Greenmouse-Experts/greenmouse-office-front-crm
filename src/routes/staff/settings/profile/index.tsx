@@ -1,149 +1,256 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { useForm, FormProvider } from "react-hook-form";
 import { toast } from "sonner";
-import PageHeader from "@/components/Headers/PageHeader";
-import PageLoader from "@/components/layout/PageLoader";
-import Modal from "@/components/DialogModal";
-import SimpleInput from "@/components/inputs/SimpleInput";
-import PhoneNumberInput, { validatePhoneNumber } from "@/components/inputs/PhoneNumberInput";
-import SelectImage from "@/components/images/SelectImage";
-import { useModal } from "@/store/modals";
-import { useUploadImage } from "@/api/imageApi";
-import { useStaffProfile, useUpdateStaffProfile, type UpdateStaffProfilePayload } from "@/api/tenantApi";
+import { Info } from "lucide-react";
+import {
+  extractEmployeePhoto,
+  useMyEmployeeProfile,
+  useUpdateMyEmployeeProfile,
+  useUploadMyEmployeePhoto,
+  type MyEmployeeProfileUpdate,
+} from "@/api/employeesApi";
+import { useStaffMe } from "@/api/tenantApi";
+import { get_user_value } from "@/store/authStore";
+import Modal, { type ModalHandle } from "@/components/DialogModal";
+import ImageUpload from "@/components/images/ImageUpload";
 import UserInfo from "./-components/UserInfo";
 import PersonalInfo from "./-components/PersonalInfo";
+import EmergencyContactInfo from "./-components/EmergencyContactInfo";
+import EmploymentInfo from "./-components/EmploymentInfo";
 
 export const Route = createFileRoute("/staff/settings/profile/")({
   component: RouteComponent,
 });
 
-interface ProfileFormValues {
-  firstName: string;
-  lastName: string;
-  phoneNumber: string;
-}
-
 function RouteComponent() {
-  const query = useStaffProfile();
-  const updateProfile = useUpdateStaffProfile();
-  const uploadImage = useUploadImage();
-  const editModal = useModal();
-  const methods = useForm<ProfileFormValues>();
-  const [image, setImage] = useState<File | null | undefined>(null);
-  const [removeCurrentPhoto, setRemoveCurrentPhoto] = useState(false);
-  const image_link = useMemo(() => image ? URL.createObjectURL(image) : undefined, [image]);
-  const isSaving = updateProfile.isPending || uploadImage.isPending;
+  const employeeQuery = useMyEmployeeProfile();
+  const staffQuery = useStaffMe();
+  const updateProfile = useUpdateMyEmployeeProfile();
+  const uploadPhoto = useUploadMyEmployeePhoto();
 
-  const openEdit = () => {
-    const profile = query.data;
-    if (!profile) return;
-    methods.reset({
-      firstName: profile.firstName || "",
-      lastName: profile.lastName || "",
-      phoneNumber: profile.phoneNumber || "",
-    });
-    setImage(null);
-    setRemoveCurrentPhoto(false);
-    editModal.showModal();
-  };
+  const avatarModalRef = useRef<ModalHandle>(null);
+  const [avatarFile, setAvatarFile] = useState<File>();
 
-  const onSubmit = async (values: ProfileFormValues) => {
-    const payload: UpdateStaffProfilePayload = {
-      firstName: values.firstName.trim(),
-      lastName: values.lastName.trim(),
-      phoneNumber: values.phoneNumber.trim(),
-    };
+  const employee = employeeQuery.data;
+  const staff = staffQuery.data;
+  const hasEmployeeProfile = Boolean(employee);
+  const currentAvatar =
+    extractEmployeePhoto(employee) || staff?.profilePic || staff?.tenant?.logo;
 
+  const defaults = useMemo<MyEmployeeProfileUpdate>(
+    () => ({
+      phone:
+        employee?.phone ??
+        employee?.phoneNumber ??
+        staff?.phoneNumber ??
+        get_user_value()?.user.phoneNumber ??
+        "",
+      residentialAddress: employee?.residentialAddress ?? "",
+      emergencyContactName: employee?.emergencyContactName ?? "",
+      emergencyContactRelationship:
+        employee?.emergencyContactRelationship ?? "",
+      emergencyContactPhone: employee?.emergencyContactPhone ?? "",
+    }),
+    [employee, staff],
+  );
+
+  const formMethods = useForm<MyEmployeeProfileUpdate>({
+    defaultValues: defaults,
+  });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isDirty, dirtyFields },
+  } = formMethods;
+
+  useEffect(() => {
+    reset(defaults, { keepDirtyValues: true });
+  }, [defaults, reset]);
+
+  const saveAvatar = async () => {
+    if (!avatarFile || !hasEmployeeProfile) return;
     try {
-      if (image) {
-        const uploaded = await uploadImage.mutateAsync(image);
-        const url = uploaded.url;
-        if (!url) throw new Error("The profile photo upload did not return a URL.");
-        payload.profilePic = url;
-      } else if (removeCurrentPhoto) {
-        payload.profilePic = null;
-      }
-
-      await updateProfile.mutateAsync(payload);
-      toast.success("Profile updated.");
-      editModal.closeModal();
-      setImage(null);
-    } catch (error) {
-      const response = error as { response?: { data?: { message?: string | string[] } }; message?: string };
-      const message = response.response?.data?.message;
-      toast.error((Array.isArray(message) ? message.join(". ") : message) || response.message || "Could not update profile.");
+      await uploadPhoto.mutateAsync(avatarFile);
+      setAvatarFile(undefined);
+      avatarModalRef.current?.close();
+      toast.success("Profile photo updated.");
+    } catch (error: any) {
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Could not update your profile photo.",
+      );
     }
   };
 
-  return (
-    <div className="mx-auto max-w-5xl space-y-5 pb-10">
-      <PageHeader title="My profile" description="Manage your personal details and profile photo." />
-      <PageLoader query={query}>
-        {(profile) => (
-          <div className="space-y-4">
-            <UserInfo profile={profile} onEdit={openEdit} />
-            <PersonalInfo profile={profile} />
-          </div>
-        )}
-      </PageLoader>
+  const save = handleSubmit(async (values) => {
+    if (!hasEmployeeProfile) return;
+    const updates = Object.fromEntries(
+      Object.keys(dirtyFields).map((key) => [
+        key,
+        String(values[key as keyof MyEmployeeProfileUpdate] ?? "").trim(),
+      ]),
+    ) as MyEmployeeProfileUpdate;
+    if (!Object.keys(updates).length) return;
 
-      <Modal ref={editModal.ref} title="Edit profile">
-        <FormProvider {...methods}>
-          <form onSubmit={methods.handleSubmit(onSubmit)} className="space-y-5">
-            {query.data?.profilePic && !removeCurrentPhoto && !image && (
-              <div className="flex items-center gap-3">
-                <img src={query.data.profilePic} alt="Current profile" className="size-14 rounded-full object-cover" />
-                <button type="button" className="btn btn-ghost btn-sm text-error" onClick={() => setRemoveCurrentPhoto(true)}>
-                  Remove current photo
-                </button>
-              </div>
-            )}
-            <SelectImage
-              image={image}
-              image_link={image_link}
-              setImage={(file) => {
-                setImage(file ?? null);
-                if (file) setRemoveCurrentPhoto(false);
-              }}
-              title={query.data?.profilePic ? "Replace profile photo" : "Profile photo"}
-            />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <SimpleInput
-                label="First name"
-                {...methods.register("firstName", { validate: (value) => !!value.trim() || "First name is required" })}
-              />
-              <SimpleInput
-                label="Last name"
-                {...methods.register("lastName", { validate: (value) => !!value.trim() || "Last name is required" })}
-              />
-            </div>
-            <Controller
-              name="phoneNumber"
-              control={methods.control}
-              rules={{ validate: validatePhoneNumber }}
-              render={({ field, fieldState }) => (
-                <PhoneNumberInput
-                  label="Phone number"
-                  name={field.name}
-                  value={field.value || ""}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  error={fieldState.error?.message}
-                  disabled={isSaving}
-                />
-              )}
-            />
-            <p className="text-sm text-base-content/70">Email address: {query.data?.email || "—"}</p>
-            <div className="modal-action">
-              <button type="button" className="btn btn-ghost" onClick={editModal.closeModal} disabled={isSaving}>Cancel</button>
-              <button type="submit" className="btn btn-primary" disabled={isSaving}>
-                {isSaving ? "Saving..." : "Save changes"}
+    try {
+      await updateProfile.mutateAsync(updates);
+      reset({ ...values, ...updates });
+      toast.success("Profile updated.");
+    } catch (error: any) {
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Could not update your profile. Try again.",
+      );
+    }
+  });
+
+  if (employeeQuery.isPending && staffQuery.isPending) {
+    return (
+      <div className="flex min-h-64 items-center justify-center" role="status">
+        <span className="loading loading-spinner text-primary" />
+        <span className="sr-only">Loading profile</span>
+      </div>
+    );
+  }
+
+  if (!employee && !staff) {
+    return (
+      <div className="rounded-box bg-base-100 p-6" role="alert">
+        <p className="font-medium">Your profile could not be loaded.</p>
+        <button
+          type="button"
+          className="btn btn-outline btn-sm mt-4"
+          onClick={() => {
+            employeeQuery.refetch();
+            staffQuery.refetch();
+          }}
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
+
+  const email =
+    employee?.email || staff?.email || get_user_value()?.user.email || "";
+  const firstName =
+    employee?.firstName ?? staff?.firstName ?? get_user_value()?.user.firstName;
+  const lastName =
+    employee?.lastName ?? staff?.lastName ?? get_user_value()?.user.lastName;
+  const formDisabled = updateProfile.isPending || !hasEmployeeProfile;
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-4 pb-8">
+      <UserInfo
+        employee={employee}
+        staff={staff}
+        avatar={currentAvatar}
+        onAvatarClick={
+          hasEmployeeProfile
+            ? () => {
+                setAvatarFile(undefined);
+                avatarModalRef.current?.open();
+              }
+            : undefined
+        }
+      />
+
+      {!employeeQuery.isPending && !hasEmployeeProfile && (
+        <div
+          className="alert border border-info/30 bg-info/10 text-sm"
+          role="status"
+        >
+          <Info className="size-5 shrink-0 text-info" aria-hidden="true" />
+          <span>
+            No HR employee profile is linked to this account yet. Contact HR to
+            link your employee record before editing contact details or profile
+            photo.
+          </span>
+        </div>
+      )}
+
+      <Modal ref={avatarModalRef} title="Profile photo">
+        <p className="mb-4 text-sm text-base-content/80">
+          Choose an image to display on your employee profile.
+        </p>
+        <ImageUpload
+          image={
+            currentAvatar
+              ? { url: currentAvatar, path: currentAvatar }
+              : undefined
+          }
+          setNew={setAvatarFile}
+          disabled={uploadPhoto.isPending}
+          fit="contain"
+        />
+        <div className="mt-6 flex justify-end gap-2">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            disabled={uploadPhoto.isPending}
+            onClick={() => avatarModalRef.current?.close()}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={
+              !avatarFile || uploadPhoto.isPending || !hasEmployeeProfile
+            }
+            onClick={saveAvatar}
+          >
+            {uploadPhoto.isPending ? "Saving photo..." : "Save photo"}
+          </button>
+        </div>
+      </Modal>
+
+      <FormProvider {...formMethods}>
+        <form onSubmit={save} className="space-y-4">
+          <PersonalInfo
+            firstName={firstName}
+            middleName={employee?.middleName}
+            lastName={lastName}
+            email={email}
+            dateOfBirth={employee?.dateOfBirth}
+            gender={employee?.gender}
+            nationality={employee?.nationality}
+            register={register}
+            errors={errors}
+            disabled={formDisabled}
+          />
+          <EmergencyContactInfo
+            register={register}
+            errors={errors}
+            disabled={formDisabled}
+          />
+          <EmploymentInfo employee={employee} staff={staff} />
+
+          {hasEmployeeProfile && (
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                disabled={!isDirty || updateProfile.isPending}
+                onClick={() => reset(defaults)}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={!isDirty || updateProfile.isPending}
+              >
+                {updateProfile.isPending ? "Saving..." : "Save changes"}
               </button>
             </div>
-          </form>
-        </FormProvider>
-      </Modal>
+          )}
+        </form>
+      </FormProvider>
     </div>
   );
 }

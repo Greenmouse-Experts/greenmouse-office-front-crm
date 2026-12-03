@@ -10,5 +10,5 @@ export const Route = createFileRoute("/staff/settings/")({
 });
 
 function RouteComponent() {
-  return <div>Hello "/staff/settings/"!</div>;
+  return null;
 }

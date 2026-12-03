@@ -1,39 +1,36 @@
+import { useState } from "react";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import {
-  LayoutDashboard,
-  Package,
-  ReceiptText,
-  Settings,
-  ShoppingCart,
-  CreditCard,
-  BarChart2,
-  HelpCircle,
-  Shirt,
-  Tag,
-  Users,
-  QuoteIcon,
-  List,
-  Target,
-  Kanban,
-  Layers,
-  TrendingUp,
-  Bell,
+  BarChart3,
+  BriefcaseBusiness,
+  Building2,
   CalendarCheck2,
+  Check,
+  CircleUserRound,
+  GraduationCap,
+  LayoutDashboard,
+  Scale,
+  Settings,
+  Users,
 } from "lucide-react";
-import AdminHeader from "./-components/AdminHeader";
 import { Link } from "@tanstack/react-router";
 import { useLocation } from "@tanstack/react-router";
 import { get_user_value } from "@/store/authStore";
 import { toast } from "sonner";
+import HrHeader from "../hr/-components/HrHeader";
+import { useDashboardTheme } from "@/helpers/dashboardTheme";
+import RestrictPage, { isHrAccount } from "@/components/RestrictPage";
+
 interface Links {
   path: string;
   label: string;
   icon: React.ReactNode;
   type: "menu" | "submenu";
-  children: Partial<Links[]> | null;
+  children: Links[] | null;
 }
-[];
-const ICON_SIZE = 12;
+
+const ICON_SIZE = 14;
+
 const nav_links = [
   {
     path: "/staff",
@@ -43,192 +40,121 @@ const nav_links = [
     children: null,
   },
   {
-    path: "/staff/leads",
-    label: "Leads",
-    icon: <Target size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
-  },
-  {
-    path: "/staff/deals",
-    label: "Deals",
-    icon: <Kanban size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
-  },
-  {
-    path: "/staff/pipelines",
-    label: "Pipelines",
-    icon: <Layers size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
-  },
-  {
-    path: "/staff/users",
-    label: "Users",
+    path: "/staff/staffs",
+    label: "People",
     icon: <Users size={ICON_SIZE} />,
     type: "submenu",
     children: [
       {
-        path: "/staff/users",
-        label: "Staffs",
+        path: "/staff/staffs",
+        label: "Colleagues",
         icon: <Users size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/users/roles",
-        label: "Roles",
-        icon: <Tag size={ICON_SIZE} />,
+        path: "/staff/tasks",
+        label: "Tasks",
+        icon: <Check size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
+
+      {
+        path: "/staff/organization",
+        label: "Organization",
+        icon: <Building2 size={ICON_SIZE} />,
+        type: "menu",
+        children: null,
+      },
+    ],
+  },
+  {
+    path: "/staff/attendance",
+    label: "Operations",
+    icon: <CalendarCheck2 size={ICON_SIZE} />,
+    type: "submenu",
+    children: [
       {
         path: "/staff/attendance",
-        label: "Attendance",
+        label: "Attendance & Time",
         icon: <CalendarCheck2 size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
+      {
+        path: "/staff/leave",
+        label: "Leave",
+        icon: <BriefcaseBusiness size={ICON_SIZE} />,
+        type: "menu",
+        children: null,
+      },
+      // {
+      //   path: "/staff/payroll",
+      //   label: "Payroll",
+      //   icon: <WalletCards size={ICON_SIZE} />,
+      //   type: "menu",
+      //   children: null,
+      // },
     ],
   },
   {
-    path: "/staff/contacts",
-    label: "Contacts",
-    icon: <Users size={ICON_SIZE} />,
+    path: "/staff/performance",
+    label: "Growth & Compliance",
+    icon: <BarChart3 size={ICON_SIZE} />,
     type: "submenu",
     children: [
       {
-        path: "/staff/contacts/customers",
-        label: "Customers",
-        icon: <Users size={ICON_SIZE} />,
+        path: "/staff/performance",
+        label: "Performance",
+        icon: <BarChart3 size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
       {
-        path: "/staff/contacts/companies",
-        label: "Companies",
-        icon: <Shirt size={ICON_SIZE} />,
+        path: "/staff/training",
+        label: "Training",
+        icon: <GraduationCap size={ICON_SIZE} />,
+        type: "menu",
+        children: null,
+      },
+      {
+        path: "/staff/disciplinary",
+        label: "Disciplinary",
+        icon: <Scale size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
     ],
   },
   {
-    path: "/staff/products",
-    label: "Products & Services",
-    icon: <Package size={ICON_SIZE} />,
+    path: "/staff/self-service",
+    label: "Workspace",
+    icon: <CircleUserRound size={ICON_SIZE} />,
     type: "submenu",
     children: [
       {
-        path: "/staff/products",
-        label: "Products",
-        icon: <Package size={ICON_SIZE} />,
+        path: "/staff/self-service",
+        label: "Self-Service",
+        icon: <CircleUserRound size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
+      // {
+      //   path: "/staff/reports",
+      //   label: "Reports",
+      //   icon: <Sparkles size={ICON_SIZE} />,
+      //   type: "menu",
+      //   children: null,
+      // },
       {
-        path: "/staff/products/service",
-        label: "Services",
-        icon: <Package size={ICON_SIZE} />,
-        type: "menu",
-        children: null,
-      },
-      {
-        path: "/staff/products/categories",
-        label: "Product Categories",
-        icon: <Tag size={ICON_SIZE} />,
-        type: "menu",
-        children: null,
-      },
-      {
-        path: "/staff/products/service/categories",
-        label: "Service Categories",
-        icon: <Tag size={ICON_SIZE} />,
+        path: "/staff/settings",
+        label: "Settings",
+        icon: <Settings size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
     ],
-  },
-  {
-    path: "/staff/accounts",
-    label: "Accounts",
-    icon: <CreditCard size={ICON_SIZE} />,
-    type: "submenu",
-    children: [
-      {
-        path: "/staff/accounts/income-expenses",
-        label: "Income & Expenses",
-        icon: <ReceiptText size={ICON_SIZE} />,
-        type: "menu",
-        children: null,
-      },
-      {
-        path: "/staff/accounts/invoices",
-        label: "Invoices",
-        icon: <ShoppingCart size={ICON_SIZE} />,
-        type: "menu",
-        children: null,
-      },
-      {
-        path: "/staff/accounts/quotes",
-        label: "Quotes",
-        icon: <QuoteIcon size={ICON_SIZE} />,
-        type: "menu",
-        children: null,
-      },
-      {
-        path: "/staff/accounts/debts",
-        label: "Debts",
-        icon: <QuoteIcon size={ICON_SIZE} />,
-        type: "menu",
-        children: null,
-      },
-      {
-        path: "/staff/accounts/analysis",
-        label: "Analysis",
-        icon: <BarChart2 size={ICON_SIZE} />,
-        type: "menu",
-        children: null,
-      },
-    ],
-  },
-  {
-    path: "/staff/orders",
-    label: "Orders",
-    icon: <List size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
-  },
-  {
-    path: "/staff/reports",
-    label: "Reports",
-    icon: <TrendingUp size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
-  },
-  {
-    path: "/staff/notifications",
-    label: "Notifications",
-    icon: <Bell size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
-  },
-
-  {
-    path: "/staff/support",
-    label: "Support",
-    icon: <HelpCircle size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
-  },
-
-  {
-    path: "/staff/settings",
-    label: "Settings",
-    icon: <Settings size={ICON_SIZE} />,
-    type: "menu",
-    children: null,
   },
 ] satisfies Links[];
 export const Route = createFileRoute("/staff")({
@@ -254,7 +180,8 @@ export const Route = createFileRoute("/staff")({
       return redirect({
         to: "/auth/login",
       });
-    if (auth?.user?.userType !== "staff") {
+    const userType = auth.user.userType?.toLowerCase() ?? "";
+    if (userType !== "tenant" && userType !== "staff" && !isHrAccount(auth)) {
       toast.info("wrong dashboard");
       return redirect({
         to: "/auth/login",
@@ -265,74 +192,110 @@ export const Route = createFileRoute("/staff")({
 
 function RouteComponent() {
   const url = useLocation();
+  const pathname = url.pathname.replace(/\/$/, "") || "/";
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [theme] = useDashboardTheme("staff");
+  const activeLinkPath = nav_links
+    .flatMap((link) => link.children?.map((child) => child.path) ?? [link.path])
+    .filter(
+      (path) =>
+        pathname === path ||
+        (path !== "/staff" && pathname.startsWith(`${path}/`)),
+    )
+    .sort((first, second) => second.length - first.length)[0];
+
   return (
-    <div className="drawer lg:drawer-open">
-      <input id="tenant-drawer" type="checkbox" className="drawer-toggle" />
-      <div className="drawer-content bg-base-200 isolate">
-        <AdminHeader />
-        <main className=" min-h-screen bg-base-200 pt-4 space-y-4 px-4">
-          <Outlet />
-        </main>
-      </div>
-      <div className="drawer-side">
-        <label
-          htmlFor="tenant-drawer"
-          aria-label="close sidebar"
-          className="drawer-overlay"
-        ></label>
-        <div className="min-h-full w-3xs bg-base-100 text-base-content">
-          <div className="h-20 p-2 ">
-            <img src="/logo.jpeg" className="size-full object-contain " />
+    <div data-theme={theme}>
+      <RestrictPage allowedTypes="staff">
+        <div className="drawer lg:drawer-open">
+          <input id="tenant-drawer" type="checkbox" className="drawer-toggle" />
+          <div className="drawer-content bg-base-200 isolate">
+            <HrHeader />
+            <main className="min-h-screen bg-base-200 pt-4 space-y-4 px-4">
+              <Outlet />
+            </main>
           </div>
-          <ul className="menu  w-full space-y-2 ">
-            {nav_links.map((link) => {
-              const int_url = link.path;
-              if (link.type === "submenu" && link.children) {
-                return (
-                  <li key={link.path} className="mb-2">
-                    <details name="staff-sidebar-submenus">
-                      <summary className="text-md  ">
+          <div className="drawer-side">
+            <label
+              htmlFor="tenant-drawer"
+              aria-label="close sidebar"
+              className="drawer-overlay"
+            ></label>
+            <div className="min-h-full w-64 bg-base-100 text-base-content">
+              <div className="flex items-center gap-3 border-b border-base-300/80 px-4 py-4">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-lg font-black text-primary-content">
+                  K
+                </div>
+                <div className="leading-tight">
+                  <div className="text-lg font-semibold text-base-content">
+                    Kinovia CRM
+                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-base-content/80">
+                    Employee Portal
+                  </div>
+                </div>
+              </div>
+
+              <ul className="menu w-full space-y-2">
+                {nav_links.map((link) => {
+                  if (link.type === "submenu" && link.children) {
+                    // Submenus closed by default
+                    return (
+                      <li key={link.path} className="mb-2">
+                        <details
+                          open={openMenu === link.path}
+                          onToggle={(e) => {
+                            if (e.currentTarget.open) setOpenMenu(link.path);
+                            else
+                              setOpenMenu((current) =>
+                                current === link.path ? null : current,
+                              );
+                          }}
+                        >
+                          <summary className="text-md">
+                            {link.icon}
+                            {link.label}
+                          </summary>
+                          <ul className="py-1 space-y-1">
+                            {link.children.map((childLink) => {
+                              const isChildActive =
+                                childLink.path === activeLinkPath;
+                              return (
+                                <li key={childLink.path}>
+                                  <Link
+                                    to={childLink.path}
+                                    className={`${isChildActive ? "bg-primary text-primary-content " : ""} text-md py-2 rounded-box`}
+                                  >
+                                    {childLink.icon}
+                                    {childLink.label}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </details>
+                      </li>
+                    );
+                  }
+
+                  const isActive = link.path === activeLinkPath;
+                  return (
+                    <li key={link.path} className="mb-2">
+                      <Link
+                        to={link.path}
+                        className={`${isActive ? "bg-primary text-primary-content " : ""} text-md py-2 rounded-box`}
+                      >
                         {link.icon}
                         {link.label}
-                      </summary>
-                      <ul className="py-1 space-y-1">
-                        {link.children.map((childLink) => {
-                          if (!childLink) return null;
-                          const isChildActive = childLink.path === url.pathname;
-                          return (
-                            <li key={childLink.path}>
-                              <Link
-                                to={childLink.path}
-                                className={` ${isChildActive ? "bg-primary text-primary-content " : ""} text-md  py-2 rounded-box`}
-                              >
-                                {childLink.icon}
-                                {childLink.label}
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </details>
-                  </li>
-                );
-              }
-
-              const isActive = int_url === url.pathname;
-              return (
-                <li key={link.path} className="mb-2">
-                  <Link
-                    to={link.path}
-                    className={` ${isActive ? "bg-primary text-primary-content " : ""} text-md  py-2 rounded-box`}
-                  >
-                    {link.icon}
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
+      </RestrictPage>
     </div>
   );
 }

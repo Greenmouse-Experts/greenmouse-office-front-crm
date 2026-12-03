@@ -9,29 +9,42 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TenantRouteRouteImport } from './routes/tenant/route'
 import { Route as StaffRouteRouteImport } from './routes/staff/route'
 import { Route as HrRouteRouteImport } from './routes/hr/route'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TenantIndexRouteImport } from './routes/tenant/index'
 import { Route as StaffIndexRouteImport } from './routes/staff/index'
 import { Route as HrIndexRouteImport } from './routes/hr/index'
 import { Route as HomeIndexRouteImport } from './routes/home/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as TenantSettingsRouteRouteImport } from './routes/tenant/settings/route'
 import { Route as StaffSettingsRouteRouteImport } from './routes/staff/settings/route'
 import { Route as HrSettingsRouteRouteImport } from './routes/hr/settings/route'
 import { Route as AuthVerifyRouteRouteImport } from './routes/auth/verify/route'
 import { Route as AuthRegisterRouteRouteImport } from './routes/auth/register/route'
 import { Route as AdminSettingsRouteRouteImport } from './routes/admin/settings/route'
-import { Route as StaffUsersIndexRouteImport } from './routes/staff/users/index'
-import { Route as StaffSupportIndexRouteImport } from './routes/staff/support/index'
+import { Route as TenantUsersIndexRouteImport } from './routes/tenant/users/index'
+import { Route as TenantSupportIndexRouteImport } from './routes/tenant/support/index'
+import { Route as TenantSettingsIndexRouteImport } from './routes/tenant/settings/index'
+import { Route as TenantReportsIndexRouteImport } from './routes/tenant/reports/index'
+import { Route as TenantProductsIndexRouteImport } from './routes/tenant/products/index'
+import { Route as TenantPipelinesIndexRouteImport } from './routes/tenant/pipelines/index'
+import { Route as TenantOrdersIndexRouteImport } from './routes/tenant/orders/index'
+import { Route as TenantNotificationsIndexRouteImport } from './routes/tenant/notifications/index'
+import { Route as TenantLeadsIndexRouteImport } from './routes/tenant/leads/index'
+import { Route as TenantDealsIndexRouteImport } from './routes/tenant/deals/index'
+import { Route as TenantAttendanceIndexRouteImport } from './routes/tenant/attendance/index'
+import { Route as StaffTrainingIndexRouteImport } from './routes/staff/training/index'
+import { Route as StaffTasksIndexRouteImport } from './routes/staff/tasks/index'
+import { Route as StaffStaffsIndexRouteImport } from './routes/staff/staffs/index'
 import { Route as StaffSettingsIndexRouteImport } from './routes/staff/settings/index'
-import { Route as StaffReportsIndexRouteImport } from './routes/staff/reports/index'
-import { Route as StaffProductsIndexRouteImport } from './routes/staff/products/index'
-import { Route as StaffPipelinesIndexRouteImport } from './routes/staff/pipelines/index'
-import { Route as StaffOrdersIndexRouteImport } from './routes/staff/orders/index'
-import { Route as StaffNotificationsIndexRouteImport } from './routes/staff/notifications/index'
-import { Route as StaffLeadsIndexRouteImport } from './routes/staff/leads/index'
-import { Route as StaffDealsIndexRouteImport } from './routes/staff/deals/index'
+import { Route as StaffSelfServiceIndexRouteImport } from './routes/staff/self-service/index'
+import { Route as StaffPerformanceIndexRouteImport } from './routes/staff/performance/index'
+import { Route as StaffOrganizationIndexRouteImport } from './routes/staff/organization.index'
+import { Route as StaffLeaveIndexRouteImport } from './routes/staff/leave/index'
+import { Route as StaffDisciplinaryIndexRouteImport } from './routes/staff/disciplinary/index'
 import { Route as StaffAttendanceIndexRouteImport } from './routes/staff/attendance/index'
 import { Route as HrTrainingIndexRouteImport } from './routes/hr/training/index'
 import { Route as HrTasksIndexRouteImport } from './routes/hr/tasks/index'
@@ -59,32 +72,39 @@ import { Route as AuthAdminIndexRouteImport } from './routes/auth/admin/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
 import { Route as AdminSettingsIndexRouteImport } from './routes/admin/settings/index'
 import { Route as AdminKnowledgeBaseIndexRouteImport } from './routes/admin/knowledge-base/index'
+import { Route as StaffTrainingIdRouteImport } from './routes/staff/training/$id'
+import { Route as StaffStaffsIdRouteImport } from './routes/staff/staffs/$id'
 import { Route as HrTrainingIdRouteImport } from './routes/hr/training/$id'
 import { Route as HrStaffsIdRouteImport } from './routes/hr/staffs/$id'
 import { Route as HrReportsSlugRouteImport } from './routes/hr/reports/$slug'
 import { Route as HrRecruitmentIdRouteImport } from './routes/hr/recruitment/$id'
 import { Route as HrOnboardingEmployeeIdRouteImport } from './routes/hr/onboarding/$employeeId'
 import { Route as AuthForgotPasswordNewPasswordRouteImport } from './routes/auth/forgot-password/new-password'
-import { Route as StaffUsersRolesIndexRouteImport } from './routes/staff/users/roles/index'
-import { Route as StaffUsersAddIndexRouteImport } from './routes/staff/users/add/index'
-import { Route as StaffSupportIdIndexRouteImport } from './routes/staff/support/$id/index'
-import { Route as StaffSubscriptionCallbackIndexRouteImport } from './routes/staff/subscription/callback/index'
+import { Route as TenantUsersRolesIndexRouteImport } from './routes/tenant/users/roles/index'
+import { Route as TenantUsersAddIndexRouteImport } from './routes/tenant/users/add/index'
+import { Route as TenantSupportIdIndexRouteImport } from './routes/tenant/support/$id/index'
+import { Route as TenantSubscriptionCallbackIndexRouteImport } from './routes/tenant/subscription/callback/index'
+import { Route as TenantSettingsThemeIndexRouteImport } from './routes/tenant/settings/theme/index'
+import { Route as TenantSettingsSecurityIndexRouteImport } from './routes/tenant/settings/security/index'
+import { Route as TenantSettingsProfileIndexRouteImport } from './routes/tenant/settings/profile/index'
+import { Route as TenantSettingsNotificationsIndexRouteImport } from './routes/tenant/settings/notifications.index'
+import { Route as TenantProductsServiceIndexRouteImport } from './routes/tenant/products/service/index'
+import { Route as TenantProductsCategoriesIndexRouteImport } from './routes/tenant/products/categories/index'
+import { Route as TenantProductsAddIndexRouteImport } from './routes/tenant/products/add/index'
+import { Route as TenantOrdersAddIndexRouteImport } from './routes/tenant/orders/add/index'
+import { Route as TenantContactsCustomersIndexRouteImport } from './routes/tenant/contacts/customers/index'
+import { Route as TenantContactsCompaniesIndexRouteImport } from './routes/tenant/contacts/companies/index'
+import { Route as TenantAccountsTransactionsIndexRouteImport } from './routes/tenant/accounts/transactions/index'
+import { Route as TenantAccountsQuotesIndexRouteImport } from './routes/tenant/accounts/quotes/index'
+import { Route as TenantAccountsIncomeExpensesIndexRouteImport } from './routes/tenant/accounts/income-expenses/index'
+import { Route as TenantAccountsDebtsIndexRouteImport } from './routes/tenant/accounts/debts/index'
+import { Route as TenantAccountsAnalysisIndexRouteImport } from './routes/tenant/accounts/analysis/index'
+import { Route as TenantAccountsInvoicesIndexRouteImport } from './routes/tenant/accounts/Invoices/index'
 import { Route as StaffSettingsThemeIndexRouteImport } from './routes/staff/settings/theme/index'
 import { Route as StaffSettingsSecurityIndexRouteImport } from './routes/staff/settings/security/index'
 import { Route as StaffSettingsProfileIndexRouteImport } from './routes/staff/settings/profile/index'
 import { Route as StaffSettingsNotificationsIndexRouteImport } from './routes/staff/settings/notifications.index'
-import { Route as StaffProductsServiceIndexRouteImport } from './routes/staff/products/service/index'
-import { Route as StaffProductsCategoriesIndexRouteImport } from './routes/staff/products/categories/index'
-import { Route as StaffProductsAddIndexRouteImport } from './routes/staff/products/add/index'
-import { Route as StaffOrdersAddIndexRouteImport } from './routes/staff/orders/add/index'
-import { Route as StaffContactsCustomersIndexRouteImport } from './routes/staff/contacts/customers/index'
-import { Route as StaffContactsCompaniesIndexRouteImport } from './routes/staff/contacts/companies/index'
-import { Route as StaffAccountsTransactionsIndexRouteImport } from './routes/staff/accounts/transactions/index'
-import { Route as StaffAccountsQuotesIndexRouteImport } from './routes/staff/accounts/quotes/index'
-import { Route as StaffAccountsIncomeExpensesIndexRouteImport } from './routes/staff/accounts/income-expenses/index'
-import { Route as StaffAccountsDebtsIndexRouteImport } from './routes/staff/accounts/debts/index'
-import { Route as StaffAccountsAnalysisIndexRouteImport } from './routes/staff/accounts/analysis/index'
-import { Route as StaffAccountsInvoicesIndexRouteImport } from './routes/staff/accounts/Invoices/index'
+import { Route as StaffSelfServicePayslipIndexRouteImport } from './routes/staff/self-service/$payslip.index'
 import { Route as HrSettingsThemeIndexRouteImport } from './routes/hr/settings/theme/index'
 import { Route as HrSettingsSecurityIndexRouteImport } from './routes/hr/settings/security/index'
 import { Route as HrSettingsProfileIndexRouteImport } from './routes/hr/settings/profile/index'
@@ -95,23 +115,28 @@ import { Route as AdminUsersAddIndexRouteImport } from './routes/admin/users/add
 import { Route as AdminSettingsThemeIndexRouteImport } from './routes/admin/settings/theme/index'
 import { Route as AdminSettingsSecurityIndexRouteImport } from './routes/admin/settings/security/index'
 import { Route as AdminSettingsProfileIndexRouteImport } from './routes/admin/settings/profile/index'
-import { Route as StaffOrdersIdEditRouteImport } from './routes/staff/orders/$id/edit'
-import { Route as StaffUsersDetailsIdIndexRouteImport } from './routes/staff/users/details/$id/index'
-import { Route as StaffProductsServiceCategoriesIndexRouteImport } from './routes/staff/products/service/categories/index'
-import { Route as StaffProductsServiceAddIndexRouteImport } from './routes/staff/products/service/add/index'
-import { Route as StaffContactsCustomersAddIndexRouteImport } from './routes/staff/contacts/customers/add/index'
-import { Route as StaffContactsCompaniesAddIndexRouteImport } from './routes/staff/contacts/companies/add/index'
-import { Route as StaffAccountsQuotesAddIndexRouteImport } from './routes/staff/accounts/quotes/add/index'
-import { Route as StaffAccountsIncomeExpensesCategoriesIndexRouteImport } from './routes/staff/accounts/income-expenses/categories/index'
-import { Route as StaffAccountsInvoicesAddIndexRouteImport } from './routes/staff/accounts/Invoices/add/index'
-import { Route as StaffAccountsInvoicesIdIndexRouteImport } from './routes/staff/accounts/Invoices/$id/index'
+import { Route as TenantOrdersIdEditRouteImport } from './routes/tenant/orders/$id/edit'
+import { Route as TenantUsersDetailsIdIndexRouteImport } from './routes/tenant/users/details/$id/index'
+import { Route as TenantProductsServiceCategoriesIndexRouteImport } from './routes/tenant/products/service/categories/index'
+import { Route as TenantProductsServiceAddIndexRouteImport } from './routes/tenant/products/service/add/index'
+import { Route as TenantContactsCustomersAddIndexRouteImport } from './routes/tenant/contacts/customers/add/index'
+import { Route as TenantContactsCompaniesAddIndexRouteImport } from './routes/tenant/contacts/companies/add/index'
+import { Route as TenantAccountsQuotesAddIndexRouteImport } from './routes/tenant/accounts/quotes/add/index'
+import { Route as TenantAccountsIncomeExpensesCategoriesIndexRouteImport } from './routes/tenant/accounts/income-expenses/categories/index'
+import { Route as TenantAccountsInvoicesAddIndexRouteImport } from './routes/tenant/accounts/Invoices/add/index'
+import { Route as TenantAccountsInvoicesIdIndexRouteImport } from './routes/tenant/accounts/Invoices/$id/index'
 import { Route as AdminUsersDetailsIdIndexRouteImport } from './routes/admin/users/details/$id/index'
-import { Route as StaffAccountsInvoicesIdEditRouteImport } from './routes/staff/accounts/Invoices/$id/edit'
-import { Route as StaffContactsCustomersDetailsIdIndexRouteImport } from './routes/staff/contacts/customers/details/$id/index'
-import { Route as StaffContactsCompaniesDetailsIdIndexRouteImport } from './routes/staff/contacts/companies/details/$id/index'
-import { Route as StaffContactsCustomersDetailsIdEditRouteImport } from './routes/staff/contacts/customers/details/$id/edit'
-import { Route as StaffContactsCompaniesDetailsIdEditRouteImport } from './routes/staff/contacts/companies/details/$id/edit'
+import { Route as TenantAccountsInvoicesIdEditRouteImport } from './routes/tenant/accounts/Invoices/$id/edit'
+import { Route as TenantContactsCustomersDetailsIdIndexRouteImport } from './routes/tenant/contacts/customers/details/$id/index'
+import { Route as TenantContactsCompaniesDetailsIdIndexRouteImport } from './routes/tenant/contacts/companies/details/$id/index'
+import { Route as TenantContactsCustomersDetailsIdEditRouteImport } from './routes/tenant/contacts/customers/details/$id/edit'
+import { Route as TenantContactsCompaniesDetailsIdEditRouteImport } from './routes/tenant/contacts/companies/details/$id/edit'
 
+const TenantRouteRoute = TenantRouteRouteImport.update({
+  id: '/tenant',
+  path: '/tenant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StaffRouteRoute = StaffRouteRouteImport.update({
   id: '/staff',
   path: '/staff',
@@ -132,6 +157,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TenantIndexRoute = TenantIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
 const StaffIndexRoute = StaffIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -151,6 +181,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const TenantSettingsRouteRoute = TenantSettingsRouteRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => TenantRouteRoute,
 } as any)
 const StaffSettingsRouteRoute = StaffSettingsRouteRouteImport.update({
   id: '/settings',
@@ -177,14 +212,75 @@ const AdminSettingsRouteRoute = AdminSettingsRouteRouteImport.update({
   path: '/settings',
   getParentRoute: () => AdminRouteRoute,
 } as any)
-const StaffUsersIndexRoute = StaffUsersIndexRouteImport.update({
+const TenantUsersIndexRoute = TenantUsersIndexRouteImport.update({
   id: '/users/',
   path: '/users/',
-  getParentRoute: () => StaffRouteRoute,
+  getParentRoute: () => TenantRouteRoute,
 } as any)
-const StaffSupportIndexRoute = StaffSupportIndexRouteImport.update({
+const TenantSupportIndexRoute = TenantSupportIndexRouteImport.update({
   id: '/support/',
   path: '/support/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantSettingsIndexRoute = TenantSettingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TenantSettingsRouteRoute,
+} as any)
+const TenantReportsIndexRoute = TenantReportsIndexRouteImport.update({
+  id: '/reports/',
+  path: '/reports/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantProductsIndexRoute = TenantProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantPipelinesIndexRoute = TenantPipelinesIndexRouteImport.update({
+  id: '/pipelines/',
+  path: '/pipelines/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantOrdersIndexRoute = TenantOrdersIndexRouteImport.update({
+  id: '/orders/',
+  path: '/orders/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantNotificationsIndexRoute =
+  TenantNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantLeadsIndexRoute = TenantLeadsIndexRouteImport.update({
+  id: '/leads/',
+  path: '/leads/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantDealsIndexRoute = TenantDealsIndexRouteImport.update({
+  id: '/deals/',
+  path: '/deals/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantAttendanceIndexRoute = TenantAttendanceIndexRouteImport.update({
+  id: '/attendance/',
+  path: '/attendance/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const StaffTrainingIndexRoute = StaffTrainingIndexRouteImport.update({
+  id: '/training/',
+  path: '/training/',
+  getParentRoute: () => StaffRouteRoute,
+} as any)
+const StaffTasksIndexRoute = StaffTasksIndexRouteImport.update({
+  id: '/tasks/',
+  path: '/tasks/',
+  getParentRoute: () => StaffRouteRoute,
+} as any)
+const StaffStaffsIndexRoute = StaffStaffsIndexRouteImport.update({
+  id: '/staffs/',
+  path: '/staffs/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
 const StaffSettingsIndexRoute = StaffSettingsIndexRouteImport.update({
@@ -192,39 +288,29 @@ const StaffSettingsIndexRoute = StaffSettingsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => StaffSettingsRouteRoute,
 } as any)
-const StaffReportsIndexRoute = StaffReportsIndexRouteImport.update({
-  id: '/reports/',
-  path: '/reports/',
+const StaffSelfServiceIndexRoute = StaffSelfServiceIndexRouteImport.update({
+  id: '/self-service/',
+  path: '/self-service/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
-const StaffProductsIndexRoute = StaffProductsIndexRouteImport.update({
-  id: '/products/',
-  path: '/products/',
+const StaffPerformanceIndexRoute = StaffPerformanceIndexRouteImport.update({
+  id: '/performance/',
+  path: '/performance/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
-const StaffPipelinesIndexRoute = StaffPipelinesIndexRouteImport.update({
-  id: '/pipelines/',
-  path: '/pipelines/',
+const StaffOrganizationIndexRoute = StaffOrganizationIndexRouteImport.update({
+  id: '/organization/',
+  path: '/organization/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
-const StaffOrdersIndexRoute = StaffOrdersIndexRouteImport.update({
-  id: '/orders/',
-  path: '/orders/',
+const StaffLeaveIndexRoute = StaffLeaveIndexRouteImport.update({
+  id: '/leave/',
+  path: '/leave/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
-const StaffNotificationsIndexRoute = StaffNotificationsIndexRouteImport.update({
-  id: '/notifications/',
-  path: '/notifications/',
-  getParentRoute: () => StaffRouteRoute,
-} as any)
-const StaffLeadsIndexRoute = StaffLeadsIndexRouteImport.update({
-  id: '/leads/',
-  path: '/leads/',
-  getParentRoute: () => StaffRouteRoute,
-} as any)
-const StaffDealsIndexRoute = StaffDealsIndexRouteImport.update({
-  id: '/deals/',
-  path: '/deals/',
+const StaffDisciplinaryIndexRoute = StaffDisciplinaryIndexRouteImport.update({
+  id: '/disciplinary/',
+  path: '/disciplinary/',
   getParentRoute: () => StaffRouteRoute,
 } as any)
 const StaffAttendanceIndexRoute = StaffAttendanceIndexRouteImport.update({
@@ -362,6 +448,16 @@ const AdminKnowledgeBaseIndexRoute = AdminKnowledgeBaseIndexRouteImport.update({
   path: '/knowledge-base/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const StaffTrainingIdRoute = StaffTrainingIdRouteImport.update({
+  id: '/training/$id',
+  path: '/training/$id',
+  getParentRoute: () => StaffRouteRoute,
+} as any)
+const StaffStaffsIdRoute = StaffStaffsIdRouteImport.update({
+  id: '/staffs/$id',
+  path: '/staffs/$id',
+  getParentRoute: () => StaffRouteRoute,
+} as any)
 const HrTrainingIdRoute = HrTrainingIdRouteImport.update({
   id: '/training/$id',
   path: '/training/$id',
@@ -393,26 +489,120 @@ const AuthForgotPasswordNewPasswordRoute =
     path: '/auth/forgot-password/new-password',
     getParentRoute: () => rootRouteImport,
   } as any)
-const StaffUsersRolesIndexRoute = StaffUsersRolesIndexRouteImport.update({
+const TenantUsersRolesIndexRoute = TenantUsersRolesIndexRouteImport.update({
   id: '/users/roles/',
   path: '/users/roles/',
-  getParentRoute: () => StaffRouteRoute,
+  getParentRoute: () => TenantRouteRoute,
 } as any)
-const StaffUsersAddIndexRoute = StaffUsersAddIndexRouteImport.update({
+const TenantUsersAddIndexRoute = TenantUsersAddIndexRouteImport.update({
   id: '/users/add/',
   path: '/users/add/',
-  getParentRoute: () => StaffRouteRoute,
+  getParentRoute: () => TenantRouteRoute,
 } as any)
-const StaffSupportIdIndexRoute = StaffSupportIdIndexRouteImport.update({
+const TenantSupportIdIndexRoute = TenantSupportIdIndexRouteImport.update({
   id: '/support/$id/',
   path: '/support/$id/',
-  getParentRoute: () => StaffRouteRoute,
+  getParentRoute: () => TenantRouteRoute,
 } as any)
-const StaffSubscriptionCallbackIndexRoute =
-  StaffSubscriptionCallbackIndexRouteImport.update({
+const TenantSubscriptionCallbackIndexRoute =
+  TenantSubscriptionCallbackIndexRouteImport.update({
     id: '/subscription/callback/',
     path: '/subscription/callback/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantSettingsThemeIndexRoute =
+  TenantSettingsThemeIndexRouteImport.update({
+    id: '/theme/',
+    path: '/theme/',
+    getParentRoute: () => TenantSettingsRouteRoute,
+  } as any)
+const TenantSettingsSecurityIndexRoute =
+  TenantSettingsSecurityIndexRouteImport.update({
+    id: '/security/',
+    path: '/security/',
+    getParentRoute: () => TenantSettingsRouteRoute,
+  } as any)
+const TenantSettingsProfileIndexRoute =
+  TenantSettingsProfileIndexRouteImport.update({
+    id: '/profile/',
+    path: '/profile/',
+    getParentRoute: () => TenantSettingsRouteRoute,
+  } as any)
+const TenantSettingsNotificationsIndexRoute =
+  TenantSettingsNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
+    getParentRoute: () => TenantSettingsRouteRoute,
+  } as any)
+const TenantProductsServiceIndexRoute =
+  TenantProductsServiceIndexRouteImport.update({
+    id: '/products/service/',
+    path: '/products/service/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantProductsCategoriesIndexRoute =
+  TenantProductsCategoriesIndexRouteImport.update({
+    id: '/products/categories/',
+    path: '/products/categories/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantProductsAddIndexRoute = TenantProductsAddIndexRouteImport.update({
+  id: '/products/add/',
+  path: '/products/add/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantOrdersAddIndexRoute = TenantOrdersAddIndexRouteImport.update({
+  id: '/orders/add/',
+  path: '/orders/add/',
+  getParentRoute: () => TenantRouteRoute,
+} as any)
+const TenantContactsCustomersIndexRoute =
+  TenantContactsCustomersIndexRouteImport.update({
+    id: '/contacts/customers/',
+    path: '/contacts/customers/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantContactsCompaniesIndexRoute =
+  TenantContactsCompaniesIndexRouteImport.update({
+    id: '/contacts/companies/',
+    path: '/contacts/companies/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantAccountsTransactionsIndexRoute =
+  TenantAccountsTransactionsIndexRouteImport.update({
+    id: '/accounts/transactions/',
+    path: '/accounts/transactions/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantAccountsQuotesIndexRoute =
+  TenantAccountsQuotesIndexRouteImport.update({
+    id: '/accounts/quotes/',
+    path: '/accounts/quotes/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantAccountsIncomeExpensesIndexRoute =
+  TenantAccountsIncomeExpensesIndexRouteImport.update({
+    id: '/accounts/income-expenses/',
+    path: '/accounts/income-expenses/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantAccountsDebtsIndexRoute =
+  TenantAccountsDebtsIndexRouteImport.update({
+    id: '/accounts/debts/',
+    path: '/accounts/debts/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantAccountsAnalysisIndexRoute =
+  TenantAccountsAnalysisIndexRouteImport.update({
+    id: '/accounts/analysis/',
+    path: '/accounts/analysis/',
+    getParentRoute: () => TenantRouteRoute,
+  } as any)
+const TenantAccountsInvoicesIndexRoute =
+  TenantAccountsInvoicesIndexRouteImport.update({
+    id: '/accounts/Invoices/',
+    path: '/accounts/Invoices/',
+    getParentRoute: () => TenantRouteRoute,
   } as any)
 const StaffSettingsThemeIndexRoute = StaffSettingsThemeIndexRouteImport.update({
   id: '/theme/',
@@ -437,73 +627,10 @@ const StaffSettingsNotificationsIndexRoute =
     path: '/notifications/',
     getParentRoute: () => StaffSettingsRouteRoute,
   } as any)
-const StaffProductsServiceIndexRoute =
-  StaffProductsServiceIndexRouteImport.update({
-    id: '/products/service/',
-    path: '/products/service/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffProductsCategoriesIndexRoute =
-  StaffProductsCategoriesIndexRouteImport.update({
-    id: '/products/categories/',
-    path: '/products/categories/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffProductsAddIndexRoute = StaffProductsAddIndexRouteImport.update({
-  id: '/products/add/',
-  path: '/products/add/',
-  getParentRoute: () => StaffRouteRoute,
-} as any)
-const StaffOrdersAddIndexRoute = StaffOrdersAddIndexRouteImport.update({
-  id: '/orders/add/',
-  path: '/orders/add/',
-  getParentRoute: () => StaffRouteRoute,
-} as any)
-const StaffContactsCustomersIndexRoute =
-  StaffContactsCustomersIndexRouteImport.update({
-    id: '/contacts/customers/',
-    path: '/contacts/customers/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffContactsCompaniesIndexRoute =
-  StaffContactsCompaniesIndexRouteImport.update({
-    id: '/contacts/companies/',
-    path: '/contacts/companies/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffAccountsTransactionsIndexRoute =
-  StaffAccountsTransactionsIndexRouteImport.update({
-    id: '/accounts/transactions/',
-    path: '/accounts/transactions/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffAccountsQuotesIndexRoute =
-  StaffAccountsQuotesIndexRouteImport.update({
-    id: '/accounts/quotes/',
-    path: '/accounts/quotes/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffAccountsIncomeExpensesIndexRoute =
-  StaffAccountsIncomeExpensesIndexRouteImport.update({
-    id: '/accounts/income-expenses/',
-    path: '/accounts/income-expenses/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffAccountsDebtsIndexRoute = StaffAccountsDebtsIndexRouteImport.update({
-  id: '/accounts/debts/',
-  path: '/accounts/debts/',
-  getParentRoute: () => StaffRouteRoute,
-} as any)
-const StaffAccountsAnalysisIndexRoute =
-  StaffAccountsAnalysisIndexRouteImport.update({
-    id: '/accounts/analysis/',
-    path: '/accounts/analysis/',
-    getParentRoute: () => StaffRouteRoute,
-  } as any)
-const StaffAccountsInvoicesIndexRoute =
-  StaffAccountsInvoicesIndexRouteImport.update({
-    id: '/accounts/Invoices/',
-    path: '/accounts/Invoices/',
+const StaffSelfServicePayslipIndexRoute =
+  StaffSelfServicePayslipIndexRouteImport.update({
+    id: '/self-service/$payslip/',
+    path: '/self-service/$payslip/',
     getParentRoute: () => StaffRouteRoute,
   } as any)
 const HrSettingsThemeIndexRoute = HrSettingsThemeIndexRouteImport.update({
@@ -560,64 +687,64 @@ const AdminSettingsProfileIndexRoute =
     path: '/profile/',
     getParentRoute: () => AdminSettingsRouteRoute,
   } as any)
-const StaffOrdersIdEditRoute = StaffOrdersIdEditRouteImport.update({
+const TenantOrdersIdEditRoute = TenantOrdersIdEditRouteImport.update({
   id: '/orders/$id/edit',
   path: '/orders/$id/edit',
-  getParentRoute: () => StaffRouteRoute,
+  getParentRoute: () => TenantRouteRoute,
 } as any)
-const StaffUsersDetailsIdIndexRoute =
-  StaffUsersDetailsIdIndexRouteImport.update({
+const TenantUsersDetailsIdIndexRoute =
+  TenantUsersDetailsIdIndexRouteImport.update({
     id: '/users/details/$id/',
     path: '/users/details/$id/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffProductsServiceCategoriesIndexRoute =
-  StaffProductsServiceCategoriesIndexRouteImport.update({
+const TenantProductsServiceCategoriesIndexRoute =
+  TenantProductsServiceCategoriesIndexRouteImport.update({
     id: '/products/service/categories/',
     path: '/products/service/categories/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffProductsServiceAddIndexRoute =
-  StaffProductsServiceAddIndexRouteImport.update({
+const TenantProductsServiceAddIndexRoute =
+  TenantProductsServiceAddIndexRouteImport.update({
     id: '/products/service/add/',
     path: '/products/service/add/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffContactsCustomersAddIndexRoute =
-  StaffContactsCustomersAddIndexRouteImport.update({
+const TenantContactsCustomersAddIndexRoute =
+  TenantContactsCustomersAddIndexRouteImport.update({
     id: '/contacts/customers/add/',
     path: '/contacts/customers/add/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffContactsCompaniesAddIndexRoute =
-  StaffContactsCompaniesAddIndexRouteImport.update({
+const TenantContactsCompaniesAddIndexRoute =
+  TenantContactsCompaniesAddIndexRouteImport.update({
     id: '/contacts/companies/add/',
     path: '/contacts/companies/add/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffAccountsQuotesAddIndexRoute =
-  StaffAccountsQuotesAddIndexRouteImport.update({
+const TenantAccountsQuotesAddIndexRoute =
+  TenantAccountsQuotesAddIndexRouteImport.update({
     id: '/accounts/quotes/add/',
     path: '/accounts/quotes/add/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffAccountsIncomeExpensesCategoriesIndexRoute =
-  StaffAccountsIncomeExpensesCategoriesIndexRouteImport.update({
+const TenantAccountsIncomeExpensesCategoriesIndexRoute =
+  TenantAccountsIncomeExpensesCategoriesIndexRouteImport.update({
     id: '/accounts/income-expenses/categories/',
     path: '/accounts/income-expenses/categories/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffAccountsInvoicesAddIndexRoute =
-  StaffAccountsInvoicesAddIndexRouteImport.update({
+const TenantAccountsInvoicesAddIndexRoute =
+  TenantAccountsInvoicesAddIndexRouteImport.update({
     id: '/accounts/Invoices/add/',
     path: '/accounts/Invoices/add/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffAccountsInvoicesIdIndexRoute =
-  StaffAccountsInvoicesIdIndexRouteImport.update({
+const TenantAccountsInvoicesIdIndexRoute =
+  TenantAccountsInvoicesIdIndexRouteImport.update({
     id: '/accounts/Invoices/$id/',
     path: '/accounts/Invoices/$id/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
 const AdminUsersDetailsIdIndexRoute =
   AdminUsersDetailsIdIndexRouteImport.update({
@@ -625,35 +752,35 @@ const AdminUsersDetailsIdIndexRoute =
     path: '/users/details/$id/',
     getParentRoute: () => AdminRouteRoute,
   } as any)
-const StaffAccountsInvoicesIdEditRoute =
-  StaffAccountsInvoicesIdEditRouteImport.update({
+const TenantAccountsInvoicesIdEditRoute =
+  TenantAccountsInvoicesIdEditRouteImport.update({
     id: '/accounts/Invoices/$id/edit',
     path: '/accounts/Invoices/$id/edit',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffContactsCustomersDetailsIdIndexRoute =
-  StaffContactsCustomersDetailsIdIndexRouteImport.update({
+const TenantContactsCustomersDetailsIdIndexRoute =
+  TenantContactsCustomersDetailsIdIndexRouteImport.update({
     id: '/contacts/customers/details/$id/',
     path: '/contacts/customers/details/$id/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffContactsCompaniesDetailsIdIndexRoute =
-  StaffContactsCompaniesDetailsIdIndexRouteImport.update({
+const TenantContactsCompaniesDetailsIdIndexRoute =
+  TenantContactsCompaniesDetailsIdIndexRouteImport.update({
     id: '/contacts/companies/details/$id/',
     path: '/contacts/companies/details/$id/',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffContactsCustomersDetailsIdEditRoute =
-  StaffContactsCustomersDetailsIdEditRouteImport.update({
+const TenantContactsCustomersDetailsIdEditRoute =
+  TenantContactsCustomersDetailsIdEditRouteImport.update({
     id: '/contacts/customers/details/$id/edit',
     path: '/contacts/customers/details/$id/edit',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
-const StaffContactsCompaniesDetailsIdEditRoute =
-  StaffContactsCompaniesDetailsIdEditRouteImport.update({
+const TenantContactsCompaniesDetailsIdEditRoute =
+  TenantContactsCompaniesDetailsIdEditRouteImport.update({
     id: '/contacts/companies/details/$id/edit',
     path: '/contacts/companies/details/$id/edit',
-    getParentRoute: () => StaffRouteRoute,
+    getParentRoute: () => TenantRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -661,21 +788,26 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
   '/hr': typeof HrRouteRouteWithChildren
   '/staff': typeof StaffRouteRouteWithChildren
+  '/tenant': typeof TenantRouteRouteWithChildren
   '/admin/settings': typeof AdminSettingsRouteRouteWithChildren
   '/auth/register': typeof AuthRegisterRouteRouteWithChildren
   '/auth/verify': typeof AuthVerifyRouteRouteWithChildren
   '/hr/settings': typeof HrSettingsRouteRouteWithChildren
   '/staff/settings': typeof StaffSettingsRouteRouteWithChildren
+  '/tenant/settings': typeof TenantSettingsRouteRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/home': typeof HomeIndexRoute
   '/hr/': typeof HrIndexRoute
   '/staff/': typeof StaffIndexRoute
+  '/tenant/': typeof TenantIndexRoute
   '/auth/forgot-password/new-password': typeof AuthForgotPasswordNewPasswordRoute
   '/hr/onboarding/$employeeId': typeof HrOnboardingEmployeeIdRoute
   '/hr/recruitment/$id': typeof HrRecruitmentIdRoute
   '/hr/reports/$slug': typeof HrReportsSlugRoute
   '/hr/staffs/$id': typeof HrStaffsIdRoute
   '/hr/training/$id': typeof HrTrainingIdRoute
+  '/staff/staffs/$id': typeof StaffStaffsIdRoute
+  '/staff/training/$id': typeof StaffTrainingIdRoute
   '/admin/knowledge-base': typeof AdminKnowledgeBaseIndexRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
@@ -703,17 +835,27 @@ export interface FileRoutesByFullPath {
   '/hr/tasks': typeof HrTasksIndexRoute
   '/hr/training': typeof HrTrainingIndexRoute
   '/staff/attendance': typeof StaffAttendanceIndexRoute
-  '/staff/deals': typeof StaffDealsIndexRoute
-  '/staff/leads': typeof StaffLeadsIndexRoute
-  '/staff/notifications': typeof StaffNotificationsIndexRoute
-  '/staff/orders': typeof StaffOrdersIndexRoute
-  '/staff/pipelines': typeof StaffPipelinesIndexRoute
-  '/staff/products': typeof StaffProductsIndexRoute
-  '/staff/reports': typeof StaffReportsIndexRoute
+  '/staff/disciplinary': typeof StaffDisciplinaryIndexRoute
+  '/staff/leave': typeof StaffLeaveIndexRoute
+  '/staff/organization': typeof StaffOrganizationIndexRoute
+  '/staff/performance': typeof StaffPerformanceIndexRoute
+  '/staff/self-service': typeof StaffSelfServiceIndexRoute
   '/staff/settings/': typeof StaffSettingsIndexRoute
-  '/staff/support': typeof StaffSupportIndexRoute
-  '/staff/users': typeof StaffUsersIndexRoute
-  '/staff/orders/$id/edit': typeof StaffOrdersIdEditRoute
+  '/staff/staffs': typeof StaffStaffsIndexRoute
+  '/staff/tasks': typeof StaffTasksIndexRoute
+  '/staff/training': typeof StaffTrainingIndexRoute
+  '/tenant/attendance': typeof TenantAttendanceIndexRoute
+  '/tenant/deals': typeof TenantDealsIndexRoute
+  '/tenant/leads': typeof TenantLeadsIndexRoute
+  '/tenant/notifications': typeof TenantNotificationsIndexRoute
+  '/tenant/orders': typeof TenantOrdersIndexRoute
+  '/tenant/pipelines': typeof TenantPipelinesIndexRoute
+  '/tenant/products': typeof TenantProductsIndexRoute
+  '/tenant/reports': typeof TenantReportsIndexRoute
+  '/tenant/settings/': typeof TenantSettingsIndexRoute
+  '/tenant/support': typeof TenantSupportIndexRoute
+  '/tenant/users': typeof TenantUsersIndexRoute
+  '/tenant/orders/$id/edit': typeof TenantOrdersIdEditRoute
   '/admin/settings/profile': typeof AdminSettingsProfileIndexRoute
   '/admin/settings/security': typeof AdminSettingsSecurityIndexRoute
   '/admin/settings/theme': typeof AdminSettingsThemeIndexRoute
@@ -724,41 +866,46 @@ export interface FileRoutesByFullPath {
   '/hr/settings/profile': typeof HrSettingsProfileIndexRoute
   '/hr/settings/security': typeof HrSettingsSecurityIndexRoute
   '/hr/settings/theme': typeof HrSettingsThemeIndexRoute
-  '/staff/accounts/Invoices': typeof StaffAccountsInvoicesIndexRoute
-  '/staff/accounts/analysis': typeof StaffAccountsAnalysisIndexRoute
-  '/staff/accounts/debts': typeof StaffAccountsDebtsIndexRoute
-  '/staff/accounts/income-expenses': typeof StaffAccountsIncomeExpensesIndexRoute
-  '/staff/accounts/quotes': typeof StaffAccountsQuotesIndexRoute
-  '/staff/accounts/transactions': typeof StaffAccountsTransactionsIndexRoute
-  '/staff/contacts/companies': typeof StaffContactsCompaniesIndexRoute
-  '/staff/contacts/customers': typeof StaffContactsCustomersIndexRoute
-  '/staff/orders/add': typeof StaffOrdersAddIndexRoute
-  '/staff/products/add': typeof StaffProductsAddIndexRoute
-  '/staff/products/categories': typeof StaffProductsCategoriesIndexRoute
-  '/staff/products/service': typeof StaffProductsServiceIndexRoute
+  '/staff/self-service/$payslip': typeof StaffSelfServicePayslipIndexRoute
   '/staff/settings/notifications': typeof StaffSettingsNotificationsIndexRoute
   '/staff/settings/profile': typeof StaffSettingsProfileIndexRoute
   '/staff/settings/security': typeof StaffSettingsSecurityIndexRoute
   '/staff/settings/theme': typeof StaffSettingsThemeIndexRoute
-  '/staff/subscription/callback': typeof StaffSubscriptionCallbackIndexRoute
-  '/staff/support/$id': typeof StaffSupportIdIndexRoute
-  '/staff/users/add': typeof StaffUsersAddIndexRoute
-  '/staff/users/roles': typeof StaffUsersRolesIndexRoute
-  '/staff/accounts/Invoices/$id/edit': typeof StaffAccountsInvoicesIdEditRoute
+  '/tenant/accounts/Invoices': typeof TenantAccountsInvoicesIndexRoute
+  '/tenant/accounts/analysis': typeof TenantAccountsAnalysisIndexRoute
+  '/tenant/accounts/debts': typeof TenantAccountsDebtsIndexRoute
+  '/tenant/accounts/income-expenses': typeof TenantAccountsIncomeExpensesIndexRoute
+  '/tenant/accounts/quotes': typeof TenantAccountsQuotesIndexRoute
+  '/tenant/accounts/transactions': typeof TenantAccountsTransactionsIndexRoute
+  '/tenant/contacts/companies': typeof TenantContactsCompaniesIndexRoute
+  '/tenant/contacts/customers': typeof TenantContactsCustomersIndexRoute
+  '/tenant/orders/add': typeof TenantOrdersAddIndexRoute
+  '/tenant/products/add': typeof TenantProductsAddIndexRoute
+  '/tenant/products/categories': typeof TenantProductsCategoriesIndexRoute
+  '/tenant/products/service': typeof TenantProductsServiceIndexRoute
+  '/tenant/settings/notifications': typeof TenantSettingsNotificationsIndexRoute
+  '/tenant/settings/profile': typeof TenantSettingsProfileIndexRoute
+  '/tenant/settings/security': typeof TenantSettingsSecurityIndexRoute
+  '/tenant/settings/theme': typeof TenantSettingsThemeIndexRoute
+  '/tenant/subscription/callback': typeof TenantSubscriptionCallbackIndexRoute
+  '/tenant/support/$id': typeof TenantSupportIdIndexRoute
+  '/tenant/users/add': typeof TenantUsersAddIndexRoute
+  '/tenant/users/roles': typeof TenantUsersRolesIndexRoute
+  '/tenant/accounts/Invoices/$id/edit': typeof TenantAccountsInvoicesIdEditRoute
   '/admin/users/details/$id': typeof AdminUsersDetailsIdIndexRoute
-  '/staff/accounts/Invoices/$id': typeof StaffAccountsInvoicesIdIndexRoute
-  '/staff/accounts/Invoices/add': typeof StaffAccountsInvoicesAddIndexRoute
-  '/staff/accounts/income-expenses/categories': typeof StaffAccountsIncomeExpensesCategoriesIndexRoute
-  '/staff/accounts/quotes/add': typeof StaffAccountsQuotesAddIndexRoute
-  '/staff/contacts/companies/add': typeof StaffContactsCompaniesAddIndexRoute
-  '/staff/contacts/customers/add': typeof StaffContactsCustomersAddIndexRoute
-  '/staff/products/service/add': typeof StaffProductsServiceAddIndexRoute
-  '/staff/products/service/categories': typeof StaffProductsServiceCategoriesIndexRoute
-  '/staff/users/details/$id': typeof StaffUsersDetailsIdIndexRoute
-  '/staff/contacts/companies/details/$id/edit': typeof StaffContactsCompaniesDetailsIdEditRoute
-  '/staff/contacts/customers/details/$id/edit': typeof StaffContactsCustomersDetailsIdEditRoute
-  '/staff/contacts/companies/details/$id': typeof StaffContactsCompaniesDetailsIdIndexRoute
-  '/staff/contacts/customers/details/$id': typeof StaffContactsCustomersDetailsIdIndexRoute
+  '/tenant/accounts/Invoices/$id': typeof TenantAccountsInvoicesIdIndexRoute
+  '/tenant/accounts/Invoices/add': typeof TenantAccountsInvoicesAddIndexRoute
+  '/tenant/accounts/income-expenses/categories': typeof TenantAccountsIncomeExpensesCategoriesIndexRoute
+  '/tenant/accounts/quotes/add': typeof TenantAccountsQuotesAddIndexRoute
+  '/tenant/contacts/companies/add': typeof TenantContactsCompaniesAddIndexRoute
+  '/tenant/contacts/customers/add': typeof TenantContactsCustomersAddIndexRoute
+  '/tenant/products/service/add': typeof TenantProductsServiceAddIndexRoute
+  '/tenant/products/service/categories': typeof TenantProductsServiceCategoriesIndexRoute
+  '/tenant/users/details/$id': typeof TenantUsersDetailsIdIndexRoute
+  '/tenant/contacts/companies/details/$id/edit': typeof TenantContactsCompaniesDetailsIdEditRoute
+  '/tenant/contacts/customers/details/$id/edit': typeof TenantContactsCustomersDetailsIdEditRoute
+  '/tenant/contacts/companies/details/$id': typeof TenantContactsCompaniesDetailsIdIndexRoute
+  '/tenant/contacts/customers/details/$id': typeof TenantContactsCustomersDetailsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -766,12 +913,15 @@ export interface FileRoutesByTo {
   '/home': typeof HomeIndexRoute
   '/hr': typeof HrIndexRoute
   '/staff': typeof StaffIndexRoute
+  '/tenant': typeof TenantIndexRoute
   '/auth/forgot-password/new-password': typeof AuthForgotPasswordNewPasswordRoute
   '/hr/onboarding/$employeeId': typeof HrOnboardingEmployeeIdRoute
   '/hr/recruitment/$id': typeof HrRecruitmentIdRoute
   '/hr/reports/$slug': typeof HrReportsSlugRoute
   '/hr/staffs/$id': typeof HrStaffsIdRoute
   '/hr/training/$id': typeof HrTrainingIdRoute
+  '/staff/staffs/$id': typeof StaffStaffsIdRoute
+  '/staff/training/$id': typeof StaffTrainingIdRoute
   '/admin/knowledge-base': typeof AdminKnowledgeBaseIndexRoute
   '/admin/settings': typeof AdminSettingsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
@@ -799,17 +949,27 @@ export interface FileRoutesByTo {
   '/hr/tasks': typeof HrTasksIndexRoute
   '/hr/training': typeof HrTrainingIndexRoute
   '/staff/attendance': typeof StaffAttendanceIndexRoute
-  '/staff/deals': typeof StaffDealsIndexRoute
-  '/staff/leads': typeof StaffLeadsIndexRoute
-  '/staff/notifications': typeof StaffNotificationsIndexRoute
-  '/staff/orders': typeof StaffOrdersIndexRoute
-  '/staff/pipelines': typeof StaffPipelinesIndexRoute
-  '/staff/products': typeof StaffProductsIndexRoute
-  '/staff/reports': typeof StaffReportsIndexRoute
+  '/staff/disciplinary': typeof StaffDisciplinaryIndexRoute
+  '/staff/leave': typeof StaffLeaveIndexRoute
+  '/staff/organization': typeof StaffOrganizationIndexRoute
+  '/staff/performance': typeof StaffPerformanceIndexRoute
+  '/staff/self-service': typeof StaffSelfServiceIndexRoute
   '/staff/settings': typeof StaffSettingsIndexRoute
-  '/staff/support': typeof StaffSupportIndexRoute
-  '/staff/users': typeof StaffUsersIndexRoute
-  '/staff/orders/$id/edit': typeof StaffOrdersIdEditRoute
+  '/staff/staffs': typeof StaffStaffsIndexRoute
+  '/staff/tasks': typeof StaffTasksIndexRoute
+  '/staff/training': typeof StaffTrainingIndexRoute
+  '/tenant/attendance': typeof TenantAttendanceIndexRoute
+  '/tenant/deals': typeof TenantDealsIndexRoute
+  '/tenant/leads': typeof TenantLeadsIndexRoute
+  '/tenant/notifications': typeof TenantNotificationsIndexRoute
+  '/tenant/orders': typeof TenantOrdersIndexRoute
+  '/tenant/pipelines': typeof TenantPipelinesIndexRoute
+  '/tenant/products': typeof TenantProductsIndexRoute
+  '/tenant/reports': typeof TenantReportsIndexRoute
+  '/tenant/settings': typeof TenantSettingsIndexRoute
+  '/tenant/support': typeof TenantSupportIndexRoute
+  '/tenant/users': typeof TenantUsersIndexRoute
+  '/tenant/orders/$id/edit': typeof TenantOrdersIdEditRoute
   '/admin/settings/profile': typeof AdminSettingsProfileIndexRoute
   '/admin/settings/security': typeof AdminSettingsSecurityIndexRoute
   '/admin/settings/theme': typeof AdminSettingsThemeIndexRoute
@@ -820,41 +980,46 @@ export interface FileRoutesByTo {
   '/hr/settings/profile': typeof HrSettingsProfileIndexRoute
   '/hr/settings/security': typeof HrSettingsSecurityIndexRoute
   '/hr/settings/theme': typeof HrSettingsThemeIndexRoute
-  '/staff/accounts/Invoices': typeof StaffAccountsInvoicesIndexRoute
-  '/staff/accounts/analysis': typeof StaffAccountsAnalysisIndexRoute
-  '/staff/accounts/debts': typeof StaffAccountsDebtsIndexRoute
-  '/staff/accounts/income-expenses': typeof StaffAccountsIncomeExpensesIndexRoute
-  '/staff/accounts/quotes': typeof StaffAccountsQuotesIndexRoute
-  '/staff/accounts/transactions': typeof StaffAccountsTransactionsIndexRoute
-  '/staff/contacts/companies': typeof StaffContactsCompaniesIndexRoute
-  '/staff/contacts/customers': typeof StaffContactsCustomersIndexRoute
-  '/staff/orders/add': typeof StaffOrdersAddIndexRoute
-  '/staff/products/add': typeof StaffProductsAddIndexRoute
-  '/staff/products/categories': typeof StaffProductsCategoriesIndexRoute
-  '/staff/products/service': typeof StaffProductsServiceIndexRoute
+  '/staff/self-service/$payslip': typeof StaffSelfServicePayslipIndexRoute
   '/staff/settings/notifications': typeof StaffSettingsNotificationsIndexRoute
   '/staff/settings/profile': typeof StaffSettingsProfileIndexRoute
   '/staff/settings/security': typeof StaffSettingsSecurityIndexRoute
   '/staff/settings/theme': typeof StaffSettingsThemeIndexRoute
-  '/staff/subscription/callback': typeof StaffSubscriptionCallbackIndexRoute
-  '/staff/support/$id': typeof StaffSupportIdIndexRoute
-  '/staff/users/add': typeof StaffUsersAddIndexRoute
-  '/staff/users/roles': typeof StaffUsersRolesIndexRoute
-  '/staff/accounts/Invoices/$id/edit': typeof StaffAccountsInvoicesIdEditRoute
+  '/tenant/accounts/Invoices': typeof TenantAccountsInvoicesIndexRoute
+  '/tenant/accounts/analysis': typeof TenantAccountsAnalysisIndexRoute
+  '/tenant/accounts/debts': typeof TenantAccountsDebtsIndexRoute
+  '/tenant/accounts/income-expenses': typeof TenantAccountsIncomeExpensesIndexRoute
+  '/tenant/accounts/quotes': typeof TenantAccountsQuotesIndexRoute
+  '/tenant/accounts/transactions': typeof TenantAccountsTransactionsIndexRoute
+  '/tenant/contacts/companies': typeof TenantContactsCompaniesIndexRoute
+  '/tenant/contacts/customers': typeof TenantContactsCustomersIndexRoute
+  '/tenant/orders/add': typeof TenantOrdersAddIndexRoute
+  '/tenant/products/add': typeof TenantProductsAddIndexRoute
+  '/tenant/products/categories': typeof TenantProductsCategoriesIndexRoute
+  '/tenant/products/service': typeof TenantProductsServiceIndexRoute
+  '/tenant/settings/notifications': typeof TenantSettingsNotificationsIndexRoute
+  '/tenant/settings/profile': typeof TenantSettingsProfileIndexRoute
+  '/tenant/settings/security': typeof TenantSettingsSecurityIndexRoute
+  '/tenant/settings/theme': typeof TenantSettingsThemeIndexRoute
+  '/tenant/subscription/callback': typeof TenantSubscriptionCallbackIndexRoute
+  '/tenant/support/$id': typeof TenantSupportIdIndexRoute
+  '/tenant/users/add': typeof TenantUsersAddIndexRoute
+  '/tenant/users/roles': typeof TenantUsersRolesIndexRoute
+  '/tenant/accounts/Invoices/$id/edit': typeof TenantAccountsInvoicesIdEditRoute
   '/admin/users/details/$id': typeof AdminUsersDetailsIdIndexRoute
-  '/staff/accounts/Invoices/$id': typeof StaffAccountsInvoicesIdIndexRoute
-  '/staff/accounts/Invoices/add': typeof StaffAccountsInvoicesAddIndexRoute
-  '/staff/accounts/income-expenses/categories': typeof StaffAccountsIncomeExpensesCategoriesIndexRoute
-  '/staff/accounts/quotes/add': typeof StaffAccountsQuotesAddIndexRoute
-  '/staff/contacts/companies/add': typeof StaffContactsCompaniesAddIndexRoute
-  '/staff/contacts/customers/add': typeof StaffContactsCustomersAddIndexRoute
-  '/staff/products/service/add': typeof StaffProductsServiceAddIndexRoute
-  '/staff/products/service/categories': typeof StaffProductsServiceCategoriesIndexRoute
-  '/staff/users/details/$id': typeof StaffUsersDetailsIdIndexRoute
-  '/staff/contacts/companies/details/$id/edit': typeof StaffContactsCompaniesDetailsIdEditRoute
-  '/staff/contacts/customers/details/$id/edit': typeof StaffContactsCustomersDetailsIdEditRoute
-  '/staff/contacts/companies/details/$id': typeof StaffContactsCompaniesDetailsIdIndexRoute
-  '/staff/contacts/customers/details/$id': typeof StaffContactsCustomersDetailsIdIndexRoute
+  '/tenant/accounts/Invoices/$id': typeof TenantAccountsInvoicesIdIndexRoute
+  '/tenant/accounts/Invoices/add': typeof TenantAccountsInvoicesAddIndexRoute
+  '/tenant/accounts/income-expenses/categories': typeof TenantAccountsIncomeExpensesCategoriesIndexRoute
+  '/tenant/accounts/quotes/add': typeof TenantAccountsQuotesAddIndexRoute
+  '/tenant/contacts/companies/add': typeof TenantContactsCompaniesAddIndexRoute
+  '/tenant/contacts/customers/add': typeof TenantContactsCustomersAddIndexRoute
+  '/tenant/products/service/add': typeof TenantProductsServiceAddIndexRoute
+  '/tenant/products/service/categories': typeof TenantProductsServiceCategoriesIndexRoute
+  '/tenant/users/details/$id': typeof TenantUsersDetailsIdIndexRoute
+  '/tenant/contacts/companies/details/$id/edit': typeof TenantContactsCompaniesDetailsIdEditRoute
+  '/tenant/contacts/customers/details/$id/edit': typeof TenantContactsCustomersDetailsIdEditRoute
+  '/tenant/contacts/companies/details/$id': typeof TenantContactsCompaniesDetailsIdIndexRoute
+  '/tenant/contacts/customers/details/$id': typeof TenantContactsCustomersDetailsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -862,21 +1027,26 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteRouteWithChildren
   '/hr': typeof HrRouteRouteWithChildren
   '/staff': typeof StaffRouteRouteWithChildren
+  '/tenant': typeof TenantRouteRouteWithChildren
   '/admin/settings': typeof AdminSettingsRouteRouteWithChildren
   '/auth/register': typeof AuthRegisterRouteRouteWithChildren
   '/auth/verify': typeof AuthVerifyRouteRouteWithChildren
   '/hr/settings': typeof HrSettingsRouteRouteWithChildren
   '/staff/settings': typeof StaffSettingsRouteRouteWithChildren
+  '/tenant/settings': typeof TenantSettingsRouteRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/home/': typeof HomeIndexRoute
   '/hr/': typeof HrIndexRoute
   '/staff/': typeof StaffIndexRoute
+  '/tenant/': typeof TenantIndexRoute
   '/auth/forgot-password/new-password': typeof AuthForgotPasswordNewPasswordRoute
   '/hr/onboarding/$employeeId': typeof HrOnboardingEmployeeIdRoute
   '/hr/recruitment/$id': typeof HrRecruitmentIdRoute
   '/hr/reports/$slug': typeof HrReportsSlugRoute
   '/hr/staffs/$id': typeof HrStaffsIdRoute
   '/hr/training/$id': typeof HrTrainingIdRoute
+  '/staff/staffs/$id': typeof StaffStaffsIdRoute
+  '/staff/training/$id': typeof StaffTrainingIdRoute
   '/admin/knowledge-base/': typeof AdminKnowledgeBaseIndexRoute
   '/admin/settings/': typeof AdminSettingsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
@@ -904,17 +1074,27 @@ export interface FileRoutesById {
   '/hr/tasks/': typeof HrTasksIndexRoute
   '/hr/training/': typeof HrTrainingIndexRoute
   '/staff/attendance/': typeof StaffAttendanceIndexRoute
-  '/staff/deals/': typeof StaffDealsIndexRoute
-  '/staff/leads/': typeof StaffLeadsIndexRoute
-  '/staff/notifications/': typeof StaffNotificationsIndexRoute
-  '/staff/orders/': typeof StaffOrdersIndexRoute
-  '/staff/pipelines/': typeof StaffPipelinesIndexRoute
-  '/staff/products/': typeof StaffProductsIndexRoute
-  '/staff/reports/': typeof StaffReportsIndexRoute
+  '/staff/disciplinary/': typeof StaffDisciplinaryIndexRoute
+  '/staff/leave/': typeof StaffLeaveIndexRoute
+  '/staff/organization/': typeof StaffOrganizationIndexRoute
+  '/staff/performance/': typeof StaffPerformanceIndexRoute
+  '/staff/self-service/': typeof StaffSelfServiceIndexRoute
   '/staff/settings/': typeof StaffSettingsIndexRoute
-  '/staff/support/': typeof StaffSupportIndexRoute
-  '/staff/users/': typeof StaffUsersIndexRoute
-  '/staff/orders/$id/edit': typeof StaffOrdersIdEditRoute
+  '/staff/staffs/': typeof StaffStaffsIndexRoute
+  '/staff/tasks/': typeof StaffTasksIndexRoute
+  '/staff/training/': typeof StaffTrainingIndexRoute
+  '/tenant/attendance/': typeof TenantAttendanceIndexRoute
+  '/tenant/deals/': typeof TenantDealsIndexRoute
+  '/tenant/leads/': typeof TenantLeadsIndexRoute
+  '/tenant/notifications/': typeof TenantNotificationsIndexRoute
+  '/tenant/orders/': typeof TenantOrdersIndexRoute
+  '/tenant/pipelines/': typeof TenantPipelinesIndexRoute
+  '/tenant/products/': typeof TenantProductsIndexRoute
+  '/tenant/reports/': typeof TenantReportsIndexRoute
+  '/tenant/settings/': typeof TenantSettingsIndexRoute
+  '/tenant/support/': typeof TenantSupportIndexRoute
+  '/tenant/users/': typeof TenantUsersIndexRoute
+  '/tenant/orders/$id/edit': typeof TenantOrdersIdEditRoute
   '/admin/settings/profile/': typeof AdminSettingsProfileIndexRoute
   '/admin/settings/security/': typeof AdminSettingsSecurityIndexRoute
   '/admin/settings/theme/': typeof AdminSettingsThemeIndexRoute
@@ -925,41 +1105,46 @@ export interface FileRoutesById {
   '/hr/settings/profile/': typeof HrSettingsProfileIndexRoute
   '/hr/settings/security/': typeof HrSettingsSecurityIndexRoute
   '/hr/settings/theme/': typeof HrSettingsThemeIndexRoute
-  '/staff/accounts/Invoices/': typeof StaffAccountsInvoicesIndexRoute
-  '/staff/accounts/analysis/': typeof StaffAccountsAnalysisIndexRoute
-  '/staff/accounts/debts/': typeof StaffAccountsDebtsIndexRoute
-  '/staff/accounts/income-expenses/': typeof StaffAccountsIncomeExpensesIndexRoute
-  '/staff/accounts/quotes/': typeof StaffAccountsQuotesIndexRoute
-  '/staff/accounts/transactions/': typeof StaffAccountsTransactionsIndexRoute
-  '/staff/contacts/companies/': typeof StaffContactsCompaniesIndexRoute
-  '/staff/contacts/customers/': typeof StaffContactsCustomersIndexRoute
-  '/staff/orders/add/': typeof StaffOrdersAddIndexRoute
-  '/staff/products/add/': typeof StaffProductsAddIndexRoute
-  '/staff/products/categories/': typeof StaffProductsCategoriesIndexRoute
-  '/staff/products/service/': typeof StaffProductsServiceIndexRoute
+  '/staff/self-service/$payslip/': typeof StaffSelfServicePayslipIndexRoute
   '/staff/settings/notifications/': typeof StaffSettingsNotificationsIndexRoute
   '/staff/settings/profile/': typeof StaffSettingsProfileIndexRoute
   '/staff/settings/security/': typeof StaffSettingsSecurityIndexRoute
   '/staff/settings/theme/': typeof StaffSettingsThemeIndexRoute
-  '/staff/subscription/callback/': typeof StaffSubscriptionCallbackIndexRoute
-  '/staff/support/$id/': typeof StaffSupportIdIndexRoute
-  '/staff/users/add/': typeof StaffUsersAddIndexRoute
-  '/staff/users/roles/': typeof StaffUsersRolesIndexRoute
-  '/staff/accounts/Invoices/$id/edit': typeof StaffAccountsInvoicesIdEditRoute
+  '/tenant/accounts/Invoices/': typeof TenantAccountsInvoicesIndexRoute
+  '/tenant/accounts/analysis/': typeof TenantAccountsAnalysisIndexRoute
+  '/tenant/accounts/debts/': typeof TenantAccountsDebtsIndexRoute
+  '/tenant/accounts/income-expenses/': typeof TenantAccountsIncomeExpensesIndexRoute
+  '/tenant/accounts/quotes/': typeof TenantAccountsQuotesIndexRoute
+  '/tenant/accounts/transactions/': typeof TenantAccountsTransactionsIndexRoute
+  '/tenant/contacts/companies/': typeof TenantContactsCompaniesIndexRoute
+  '/tenant/contacts/customers/': typeof TenantContactsCustomersIndexRoute
+  '/tenant/orders/add/': typeof TenantOrdersAddIndexRoute
+  '/tenant/products/add/': typeof TenantProductsAddIndexRoute
+  '/tenant/products/categories/': typeof TenantProductsCategoriesIndexRoute
+  '/tenant/products/service/': typeof TenantProductsServiceIndexRoute
+  '/tenant/settings/notifications/': typeof TenantSettingsNotificationsIndexRoute
+  '/tenant/settings/profile/': typeof TenantSettingsProfileIndexRoute
+  '/tenant/settings/security/': typeof TenantSettingsSecurityIndexRoute
+  '/tenant/settings/theme/': typeof TenantSettingsThemeIndexRoute
+  '/tenant/subscription/callback/': typeof TenantSubscriptionCallbackIndexRoute
+  '/tenant/support/$id/': typeof TenantSupportIdIndexRoute
+  '/tenant/users/add/': typeof TenantUsersAddIndexRoute
+  '/tenant/users/roles/': typeof TenantUsersRolesIndexRoute
+  '/tenant/accounts/Invoices/$id/edit': typeof TenantAccountsInvoicesIdEditRoute
   '/admin/users/details/$id/': typeof AdminUsersDetailsIdIndexRoute
-  '/staff/accounts/Invoices/$id/': typeof StaffAccountsInvoicesIdIndexRoute
-  '/staff/accounts/Invoices/add/': typeof StaffAccountsInvoicesAddIndexRoute
-  '/staff/accounts/income-expenses/categories/': typeof StaffAccountsIncomeExpensesCategoriesIndexRoute
-  '/staff/accounts/quotes/add/': typeof StaffAccountsQuotesAddIndexRoute
-  '/staff/contacts/companies/add/': typeof StaffContactsCompaniesAddIndexRoute
-  '/staff/contacts/customers/add/': typeof StaffContactsCustomersAddIndexRoute
-  '/staff/products/service/add/': typeof StaffProductsServiceAddIndexRoute
-  '/staff/products/service/categories/': typeof StaffProductsServiceCategoriesIndexRoute
-  '/staff/users/details/$id/': typeof StaffUsersDetailsIdIndexRoute
-  '/staff/contacts/companies/details/$id/edit': typeof StaffContactsCompaniesDetailsIdEditRoute
-  '/staff/contacts/customers/details/$id/edit': typeof StaffContactsCustomersDetailsIdEditRoute
-  '/staff/contacts/companies/details/$id/': typeof StaffContactsCompaniesDetailsIdIndexRoute
-  '/staff/contacts/customers/details/$id/': typeof StaffContactsCustomersDetailsIdIndexRoute
+  '/tenant/accounts/Invoices/$id/': typeof TenantAccountsInvoicesIdIndexRoute
+  '/tenant/accounts/Invoices/add/': typeof TenantAccountsInvoicesAddIndexRoute
+  '/tenant/accounts/income-expenses/categories/': typeof TenantAccountsIncomeExpensesCategoriesIndexRoute
+  '/tenant/accounts/quotes/add/': typeof TenantAccountsQuotesAddIndexRoute
+  '/tenant/contacts/companies/add/': typeof TenantContactsCompaniesAddIndexRoute
+  '/tenant/contacts/customers/add/': typeof TenantContactsCustomersAddIndexRoute
+  '/tenant/products/service/add/': typeof TenantProductsServiceAddIndexRoute
+  '/tenant/products/service/categories/': typeof TenantProductsServiceCategoriesIndexRoute
+  '/tenant/users/details/$id/': typeof TenantUsersDetailsIdIndexRoute
+  '/tenant/contacts/companies/details/$id/edit': typeof TenantContactsCompaniesDetailsIdEditRoute
+  '/tenant/contacts/customers/details/$id/edit': typeof TenantContactsCustomersDetailsIdEditRoute
+  '/tenant/contacts/companies/details/$id/': typeof TenantContactsCompaniesDetailsIdIndexRoute
+  '/tenant/contacts/customers/details/$id/': typeof TenantContactsCustomersDetailsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -968,21 +1153,26 @@ export interface FileRouteTypes {
     | '/admin'
     | '/hr'
     | '/staff'
+    | '/tenant'
     | '/admin/settings'
     | '/auth/register'
     | '/auth/verify'
     | '/hr/settings'
     | '/staff/settings'
+    | '/tenant/settings'
     | '/admin/'
     | '/home'
     | '/hr/'
     | '/staff/'
+    | '/tenant/'
     | '/auth/forgot-password/new-password'
     | '/hr/onboarding/$employeeId'
     | '/hr/recruitment/$id'
     | '/hr/reports/$slug'
     | '/hr/staffs/$id'
     | '/hr/training/$id'
+    | '/staff/staffs/$id'
+    | '/staff/training/$id'
     | '/admin/knowledge-base'
     | '/admin/settings/'
     | '/admin/users'
@@ -1010,17 +1200,27 @@ export interface FileRouteTypes {
     | '/hr/tasks'
     | '/hr/training'
     | '/staff/attendance'
-    | '/staff/deals'
-    | '/staff/leads'
-    | '/staff/notifications'
-    | '/staff/orders'
-    | '/staff/pipelines'
-    | '/staff/products'
-    | '/staff/reports'
+    | '/staff/disciplinary'
+    | '/staff/leave'
+    | '/staff/organization'
+    | '/staff/performance'
+    | '/staff/self-service'
     | '/staff/settings/'
-    | '/staff/support'
-    | '/staff/users'
-    | '/staff/orders/$id/edit'
+    | '/staff/staffs'
+    | '/staff/tasks'
+    | '/staff/training'
+    | '/tenant/attendance'
+    | '/tenant/deals'
+    | '/tenant/leads'
+    | '/tenant/notifications'
+    | '/tenant/orders'
+    | '/tenant/pipelines'
+    | '/tenant/products'
+    | '/tenant/reports'
+    | '/tenant/settings/'
+    | '/tenant/support'
+    | '/tenant/users'
+    | '/tenant/orders/$id/edit'
     | '/admin/settings/profile'
     | '/admin/settings/security'
     | '/admin/settings/theme'
@@ -1031,41 +1231,46 @@ export interface FileRouteTypes {
     | '/hr/settings/profile'
     | '/hr/settings/security'
     | '/hr/settings/theme'
-    | '/staff/accounts/Invoices'
-    | '/staff/accounts/analysis'
-    | '/staff/accounts/debts'
-    | '/staff/accounts/income-expenses'
-    | '/staff/accounts/quotes'
-    | '/staff/accounts/transactions'
-    | '/staff/contacts/companies'
-    | '/staff/contacts/customers'
-    | '/staff/orders/add'
-    | '/staff/products/add'
-    | '/staff/products/categories'
-    | '/staff/products/service'
+    | '/staff/self-service/$payslip'
     | '/staff/settings/notifications'
     | '/staff/settings/profile'
     | '/staff/settings/security'
     | '/staff/settings/theme'
-    | '/staff/subscription/callback'
-    | '/staff/support/$id'
-    | '/staff/users/add'
-    | '/staff/users/roles'
-    | '/staff/accounts/Invoices/$id/edit'
+    | '/tenant/accounts/Invoices'
+    | '/tenant/accounts/analysis'
+    | '/tenant/accounts/debts'
+    | '/tenant/accounts/income-expenses'
+    | '/tenant/accounts/quotes'
+    | '/tenant/accounts/transactions'
+    | '/tenant/contacts/companies'
+    | '/tenant/contacts/customers'
+    | '/tenant/orders/add'
+    | '/tenant/products/add'
+    | '/tenant/products/categories'
+    | '/tenant/products/service'
+    | '/tenant/settings/notifications'
+    | '/tenant/settings/profile'
+    | '/tenant/settings/security'
+    | '/tenant/settings/theme'
+    | '/tenant/subscription/callback'
+    | '/tenant/support/$id'
+    | '/tenant/users/add'
+    | '/tenant/users/roles'
+    | '/tenant/accounts/Invoices/$id/edit'
     | '/admin/users/details/$id'
-    | '/staff/accounts/Invoices/$id'
-    | '/staff/accounts/Invoices/add'
-    | '/staff/accounts/income-expenses/categories'
-    | '/staff/accounts/quotes/add'
-    | '/staff/contacts/companies/add'
-    | '/staff/contacts/customers/add'
-    | '/staff/products/service/add'
-    | '/staff/products/service/categories'
-    | '/staff/users/details/$id'
-    | '/staff/contacts/companies/details/$id/edit'
-    | '/staff/contacts/customers/details/$id/edit'
-    | '/staff/contacts/companies/details/$id'
-    | '/staff/contacts/customers/details/$id'
+    | '/tenant/accounts/Invoices/$id'
+    | '/tenant/accounts/Invoices/add'
+    | '/tenant/accounts/income-expenses/categories'
+    | '/tenant/accounts/quotes/add'
+    | '/tenant/contacts/companies/add'
+    | '/tenant/contacts/customers/add'
+    | '/tenant/products/service/add'
+    | '/tenant/products/service/categories'
+    | '/tenant/users/details/$id'
+    | '/tenant/contacts/companies/details/$id/edit'
+    | '/tenant/contacts/customers/details/$id/edit'
+    | '/tenant/contacts/companies/details/$id'
+    | '/tenant/contacts/customers/details/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1073,12 +1278,15 @@ export interface FileRouteTypes {
     | '/home'
     | '/hr'
     | '/staff'
+    | '/tenant'
     | '/auth/forgot-password/new-password'
     | '/hr/onboarding/$employeeId'
     | '/hr/recruitment/$id'
     | '/hr/reports/$slug'
     | '/hr/staffs/$id'
     | '/hr/training/$id'
+    | '/staff/staffs/$id'
+    | '/staff/training/$id'
     | '/admin/knowledge-base'
     | '/admin/settings'
     | '/admin/users'
@@ -1106,17 +1314,27 @@ export interface FileRouteTypes {
     | '/hr/tasks'
     | '/hr/training'
     | '/staff/attendance'
-    | '/staff/deals'
-    | '/staff/leads'
-    | '/staff/notifications'
-    | '/staff/orders'
-    | '/staff/pipelines'
-    | '/staff/products'
-    | '/staff/reports'
+    | '/staff/disciplinary'
+    | '/staff/leave'
+    | '/staff/organization'
+    | '/staff/performance'
+    | '/staff/self-service'
     | '/staff/settings'
-    | '/staff/support'
-    | '/staff/users'
-    | '/staff/orders/$id/edit'
+    | '/staff/staffs'
+    | '/staff/tasks'
+    | '/staff/training'
+    | '/tenant/attendance'
+    | '/tenant/deals'
+    | '/tenant/leads'
+    | '/tenant/notifications'
+    | '/tenant/orders'
+    | '/tenant/pipelines'
+    | '/tenant/products'
+    | '/tenant/reports'
+    | '/tenant/settings'
+    | '/tenant/support'
+    | '/tenant/users'
+    | '/tenant/orders/$id/edit'
     | '/admin/settings/profile'
     | '/admin/settings/security'
     | '/admin/settings/theme'
@@ -1127,62 +1345,72 @@ export interface FileRouteTypes {
     | '/hr/settings/profile'
     | '/hr/settings/security'
     | '/hr/settings/theme'
-    | '/staff/accounts/Invoices'
-    | '/staff/accounts/analysis'
-    | '/staff/accounts/debts'
-    | '/staff/accounts/income-expenses'
-    | '/staff/accounts/quotes'
-    | '/staff/accounts/transactions'
-    | '/staff/contacts/companies'
-    | '/staff/contacts/customers'
-    | '/staff/orders/add'
-    | '/staff/products/add'
-    | '/staff/products/categories'
-    | '/staff/products/service'
+    | '/staff/self-service/$payslip'
     | '/staff/settings/notifications'
     | '/staff/settings/profile'
     | '/staff/settings/security'
     | '/staff/settings/theme'
-    | '/staff/subscription/callback'
-    | '/staff/support/$id'
-    | '/staff/users/add'
-    | '/staff/users/roles'
-    | '/staff/accounts/Invoices/$id/edit'
+    | '/tenant/accounts/Invoices'
+    | '/tenant/accounts/analysis'
+    | '/tenant/accounts/debts'
+    | '/tenant/accounts/income-expenses'
+    | '/tenant/accounts/quotes'
+    | '/tenant/accounts/transactions'
+    | '/tenant/contacts/companies'
+    | '/tenant/contacts/customers'
+    | '/tenant/orders/add'
+    | '/tenant/products/add'
+    | '/tenant/products/categories'
+    | '/tenant/products/service'
+    | '/tenant/settings/notifications'
+    | '/tenant/settings/profile'
+    | '/tenant/settings/security'
+    | '/tenant/settings/theme'
+    | '/tenant/subscription/callback'
+    | '/tenant/support/$id'
+    | '/tenant/users/add'
+    | '/tenant/users/roles'
+    | '/tenant/accounts/Invoices/$id/edit'
     | '/admin/users/details/$id'
-    | '/staff/accounts/Invoices/$id'
-    | '/staff/accounts/Invoices/add'
-    | '/staff/accounts/income-expenses/categories'
-    | '/staff/accounts/quotes/add'
-    | '/staff/contacts/companies/add'
-    | '/staff/contacts/customers/add'
-    | '/staff/products/service/add'
-    | '/staff/products/service/categories'
-    | '/staff/users/details/$id'
-    | '/staff/contacts/companies/details/$id/edit'
-    | '/staff/contacts/customers/details/$id/edit'
-    | '/staff/contacts/companies/details/$id'
-    | '/staff/contacts/customers/details/$id'
+    | '/tenant/accounts/Invoices/$id'
+    | '/tenant/accounts/Invoices/add'
+    | '/tenant/accounts/income-expenses/categories'
+    | '/tenant/accounts/quotes/add'
+    | '/tenant/contacts/companies/add'
+    | '/tenant/contacts/customers/add'
+    | '/tenant/products/service/add'
+    | '/tenant/products/service/categories'
+    | '/tenant/users/details/$id'
+    | '/tenant/contacts/companies/details/$id/edit'
+    | '/tenant/contacts/customers/details/$id/edit'
+    | '/tenant/contacts/companies/details/$id'
+    | '/tenant/contacts/customers/details/$id'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/hr'
     | '/staff'
+    | '/tenant'
     | '/admin/settings'
     | '/auth/register'
     | '/auth/verify'
     | '/hr/settings'
     | '/staff/settings'
+    | '/tenant/settings'
     | '/admin/'
     | '/home/'
     | '/hr/'
     | '/staff/'
+    | '/tenant/'
     | '/auth/forgot-password/new-password'
     | '/hr/onboarding/$employeeId'
     | '/hr/recruitment/$id'
     | '/hr/reports/$slug'
     | '/hr/staffs/$id'
     | '/hr/training/$id'
+    | '/staff/staffs/$id'
+    | '/staff/training/$id'
     | '/admin/knowledge-base/'
     | '/admin/settings/'
     | '/admin/users/'
@@ -1210,17 +1438,27 @@ export interface FileRouteTypes {
     | '/hr/tasks/'
     | '/hr/training/'
     | '/staff/attendance/'
-    | '/staff/deals/'
-    | '/staff/leads/'
-    | '/staff/notifications/'
-    | '/staff/orders/'
-    | '/staff/pipelines/'
-    | '/staff/products/'
-    | '/staff/reports/'
+    | '/staff/disciplinary/'
+    | '/staff/leave/'
+    | '/staff/organization/'
+    | '/staff/performance/'
+    | '/staff/self-service/'
     | '/staff/settings/'
-    | '/staff/support/'
-    | '/staff/users/'
-    | '/staff/orders/$id/edit'
+    | '/staff/staffs/'
+    | '/staff/tasks/'
+    | '/staff/training/'
+    | '/tenant/attendance/'
+    | '/tenant/deals/'
+    | '/tenant/leads/'
+    | '/tenant/notifications/'
+    | '/tenant/orders/'
+    | '/tenant/pipelines/'
+    | '/tenant/products/'
+    | '/tenant/reports/'
+    | '/tenant/settings/'
+    | '/tenant/support/'
+    | '/tenant/users/'
+    | '/tenant/orders/$id/edit'
     | '/admin/settings/profile/'
     | '/admin/settings/security/'
     | '/admin/settings/theme/'
@@ -1231,41 +1469,46 @@ export interface FileRouteTypes {
     | '/hr/settings/profile/'
     | '/hr/settings/security/'
     | '/hr/settings/theme/'
-    | '/staff/accounts/Invoices/'
-    | '/staff/accounts/analysis/'
-    | '/staff/accounts/debts/'
-    | '/staff/accounts/income-expenses/'
-    | '/staff/accounts/quotes/'
-    | '/staff/accounts/transactions/'
-    | '/staff/contacts/companies/'
-    | '/staff/contacts/customers/'
-    | '/staff/orders/add/'
-    | '/staff/products/add/'
-    | '/staff/products/categories/'
-    | '/staff/products/service/'
+    | '/staff/self-service/$payslip/'
     | '/staff/settings/notifications/'
     | '/staff/settings/profile/'
     | '/staff/settings/security/'
     | '/staff/settings/theme/'
-    | '/staff/subscription/callback/'
-    | '/staff/support/$id/'
-    | '/staff/users/add/'
-    | '/staff/users/roles/'
-    | '/staff/accounts/Invoices/$id/edit'
+    | '/tenant/accounts/Invoices/'
+    | '/tenant/accounts/analysis/'
+    | '/tenant/accounts/debts/'
+    | '/tenant/accounts/income-expenses/'
+    | '/tenant/accounts/quotes/'
+    | '/tenant/accounts/transactions/'
+    | '/tenant/contacts/companies/'
+    | '/tenant/contacts/customers/'
+    | '/tenant/orders/add/'
+    | '/tenant/products/add/'
+    | '/tenant/products/categories/'
+    | '/tenant/products/service/'
+    | '/tenant/settings/notifications/'
+    | '/tenant/settings/profile/'
+    | '/tenant/settings/security/'
+    | '/tenant/settings/theme/'
+    | '/tenant/subscription/callback/'
+    | '/tenant/support/$id/'
+    | '/tenant/users/add/'
+    | '/tenant/users/roles/'
+    | '/tenant/accounts/Invoices/$id/edit'
     | '/admin/users/details/$id/'
-    | '/staff/accounts/Invoices/$id/'
-    | '/staff/accounts/Invoices/add/'
-    | '/staff/accounts/income-expenses/categories/'
-    | '/staff/accounts/quotes/add/'
-    | '/staff/contacts/companies/add/'
-    | '/staff/contacts/customers/add/'
-    | '/staff/products/service/add/'
-    | '/staff/products/service/categories/'
-    | '/staff/users/details/$id/'
-    | '/staff/contacts/companies/details/$id/edit'
-    | '/staff/contacts/customers/details/$id/edit'
-    | '/staff/contacts/companies/details/$id/'
-    | '/staff/contacts/customers/details/$id/'
+    | '/tenant/accounts/Invoices/$id/'
+    | '/tenant/accounts/Invoices/add/'
+    | '/tenant/accounts/income-expenses/categories/'
+    | '/tenant/accounts/quotes/add/'
+    | '/tenant/contacts/companies/add/'
+    | '/tenant/contacts/customers/add/'
+    | '/tenant/products/service/add/'
+    | '/tenant/products/service/categories/'
+    | '/tenant/users/details/$id/'
+    | '/tenant/contacts/companies/details/$id/edit'
+    | '/tenant/contacts/customers/details/$id/edit'
+    | '/tenant/contacts/companies/details/$id/'
+    | '/tenant/contacts/customers/details/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1273,6 +1516,7 @@ export interface RootRouteChildren {
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
   HrRouteRoute: typeof HrRouteRouteWithChildren
   StaffRouteRoute: typeof StaffRouteRouteWithChildren
+  TenantRouteRoute: typeof TenantRouteRouteWithChildren
   AuthRegisterRouteRoute: typeof AuthRegisterRouteRouteWithChildren
   AuthVerifyRouteRoute: typeof AuthVerifyRouteRouteWithChildren
   HomeIndexRoute: typeof HomeIndexRoute
@@ -1285,6 +1529,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tenant': {
+      id: '/tenant'
+      path: '/tenant'
+      fullPath: '/tenant'
+      preLoaderRoute: typeof TenantRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/staff': {
       id: '/staff'
       path: '/staff'
@@ -1313,6 +1564,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tenant/': {
+      id: '/tenant/'
+      path: '/'
+      fullPath: '/tenant/'
+      preLoaderRoute: typeof TenantIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
     '/staff/': {
       id: '/staff/'
       path: '/'
@@ -1340,6 +1598,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/tenant/settings': {
+      id: '/tenant/settings'
+      path: '/settings'
+      fullPath: '/tenant/settings'
+      preLoaderRoute: typeof TenantSettingsRouteRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
     '/staff/settings': {
       id: '/staff/settings'
@@ -1376,18 +1641,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsRouteRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-    '/staff/users/': {
-      id: '/staff/users/'
+    '/tenant/users/': {
+      id: '/tenant/users/'
       path: '/users'
-      fullPath: '/staff/users'
-      preLoaderRoute: typeof StaffUsersIndexRouteImport
+      fullPath: '/tenant/users'
+      preLoaderRoute: typeof TenantUsersIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/support/': {
+      id: '/tenant/support/'
+      path: '/support'
+      fullPath: '/tenant/support'
+      preLoaderRoute: typeof TenantSupportIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/settings/': {
+      id: '/tenant/settings/'
+      path: '/'
+      fullPath: '/tenant/settings/'
+      preLoaderRoute: typeof TenantSettingsIndexRouteImport
+      parentRoute: typeof TenantSettingsRouteRoute
+    }
+    '/tenant/reports/': {
+      id: '/tenant/reports/'
+      path: '/reports'
+      fullPath: '/tenant/reports'
+      preLoaderRoute: typeof TenantReportsIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/products/': {
+      id: '/tenant/products/'
+      path: '/products'
+      fullPath: '/tenant/products'
+      preLoaderRoute: typeof TenantProductsIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/pipelines/': {
+      id: '/tenant/pipelines/'
+      path: '/pipelines'
+      fullPath: '/tenant/pipelines'
+      preLoaderRoute: typeof TenantPipelinesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/orders/': {
+      id: '/tenant/orders/'
+      path: '/orders'
+      fullPath: '/tenant/orders'
+      preLoaderRoute: typeof TenantOrdersIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/notifications/': {
+      id: '/tenant/notifications/'
+      path: '/notifications'
+      fullPath: '/tenant/notifications'
+      preLoaderRoute: typeof TenantNotificationsIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/leads/': {
+      id: '/tenant/leads/'
+      path: '/leads'
+      fullPath: '/tenant/leads'
+      preLoaderRoute: typeof TenantLeadsIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/deals/': {
+      id: '/tenant/deals/'
+      path: '/deals'
+      fullPath: '/tenant/deals'
+      preLoaderRoute: typeof TenantDealsIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/attendance/': {
+      id: '/tenant/attendance/'
+      path: '/attendance'
+      fullPath: '/tenant/attendance'
+      preLoaderRoute: typeof TenantAttendanceIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/staff/training/': {
+      id: '/staff/training/'
+      path: '/training'
+      fullPath: '/staff/training'
+      preLoaderRoute: typeof StaffTrainingIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
-    '/staff/support/': {
-      id: '/staff/support/'
-      path: '/support'
-      fullPath: '/staff/support'
-      preLoaderRoute: typeof StaffSupportIndexRouteImport
+    '/staff/tasks/': {
+      id: '/staff/tasks/'
+      path: '/tasks'
+      fullPath: '/staff/tasks'
+      preLoaderRoute: typeof StaffTasksIndexRouteImport
+      parentRoute: typeof StaffRouteRoute
+    }
+    '/staff/staffs/': {
+      id: '/staff/staffs/'
+      path: '/staffs'
+      fullPath: '/staff/staffs'
+      preLoaderRoute: typeof StaffStaffsIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
     '/staff/settings/': {
@@ -1397,53 +1746,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffSettingsIndexRouteImport
       parentRoute: typeof StaffSettingsRouteRoute
     }
-    '/staff/reports/': {
-      id: '/staff/reports/'
-      path: '/reports'
-      fullPath: '/staff/reports'
-      preLoaderRoute: typeof StaffReportsIndexRouteImport
+    '/staff/self-service/': {
+      id: '/staff/self-service/'
+      path: '/self-service'
+      fullPath: '/staff/self-service'
+      preLoaderRoute: typeof StaffSelfServiceIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
-    '/staff/products/': {
-      id: '/staff/products/'
-      path: '/products'
-      fullPath: '/staff/products'
-      preLoaderRoute: typeof StaffProductsIndexRouteImport
+    '/staff/performance/': {
+      id: '/staff/performance/'
+      path: '/performance'
+      fullPath: '/staff/performance'
+      preLoaderRoute: typeof StaffPerformanceIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
-    '/staff/pipelines/': {
-      id: '/staff/pipelines/'
-      path: '/pipelines'
-      fullPath: '/staff/pipelines'
-      preLoaderRoute: typeof StaffPipelinesIndexRouteImport
+    '/staff/organization/': {
+      id: '/staff/organization/'
+      path: '/organization'
+      fullPath: '/staff/organization'
+      preLoaderRoute: typeof StaffOrganizationIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
-    '/staff/orders/': {
-      id: '/staff/orders/'
-      path: '/orders'
-      fullPath: '/staff/orders'
-      preLoaderRoute: typeof StaffOrdersIndexRouteImport
+    '/staff/leave/': {
+      id: '/staff/leave/'
+      path: '/leave'
+      fullPath: '/staff/leave'
+      preLoaderRoute: typeof StaffLeaveIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
-    '/staff/notifications/': {
-      id: '/staff/notifications/'
-      path: '/notifications'
-      fullPath: '/staff/notifications'
-      preLoaderRoute: typeof StaffNotificationsIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/leads/': {
-      id: '/staff/leads/'
-      path: '/leads'
-      fullPath: '/staff/leads'
-      preLoaderRoute: typeof StaffLeadsIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/deals/': {
-      id: '/staff/deals/'
-      path: '/deals'
-      fullPath: '/staff/deals'
-      preLoaderRoute: typeof StaffDealsIndexRouteImport
+    '/staff/disciplinary/': {
+      id: '/staff/disciplinary/'
+      path: '/disciplinary'
+      fullPath: '/staff/disciplinary'
+      preLoaderRoute: typeof StaffDisciplinaryIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
     '/staff/attendance/': {
@@ -1635,6 +1970,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminKnowledgeBaseIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/staff/training/$id': {
+      id: '/staff/training/$id'
+      path: '/training/$id'
+      fullPath: '/staff/training/$id'
+      preLoaderRoute: typeof StaffTrainingIdRouteImport
+      parentRoute: typeof StaffRouteRoute
+    }
+    '/staff/staffs/$id': {
+      id: '/staff/staffs/$id'
+      path: '/staffs/$id'
+      fullPath: '/staff/staffs/$id'
+      preLoaderRoute: typeof StaffStaffsIdRouteImport
+      parentRoute: typeof StaffRouteRoute
+    }
     '/hr/training/$id': {
       id: '/hr/training/$id'
       path: '/training/$id'
@@ -1677,33 +2026,145 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthForgotPasswordNewPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/staff/users/roles/': {
-      id: '/staff/users/roles/'
+    '/tenant/users/roles/': {
+      id: '/tenant/users/roles/'
       path: '/users/roles'
-      fullPath: '/staff/users/roles'
-      preLoaderRoute: typeof StaffUsersRolesIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/users/roles'
+      preLoaderRoute: typeof TenantUsersRolesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/users/add/': {
-      id: '/staff/users/add/'
+    '/tenant/users/add/': {
+      id: '/tenant/users/add/'
       path: '/users/add'
-      fullPath: '/staff/users/add'
-      preLoaderRoute: typeof StaffUsersAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/users/add'
+      preLoaderRoute: typeof TenantUsersAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/support/$id/': {
-      id: '/staff/support/$id/'
+    '/tenant/support/$id/': {
+      id: '/tenant/support/$id/'
       path: '/support/$id'
-      fullPath: '/staff/support/$id'
-      preLoaderRoute: typeof StaffSupportIdIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/support/$id'
+      preLoaderRoute: typeof TenantSupportIdIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/subscription/callback/': {
-      id: '/staff/subscription/callback/'
+    '/tenant/subscription/callback/': {
+      id: '/tenant/subscription/callback/'
       path: '/subscription/callback'
-      fullPath: '/staff/subscription/callback'
-      preLoaderRoute: typeof StaffSubscriptionCallbackIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/subscription/callback'
+      preLoaderRoute: typeof TenantSubscriptionCallbackIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/settings/theme/': {
+      id: '/tenant/settings/theme/'
+      path: '/theme'
+      fullPath: '/tenant/settings/theme'
+      preLoaderRoute: typeof TenantSettingsThemeIndexRouteImport
+      parentRoute: typeof TenantSettingsRouteRoute
+    }
+    '/tenant/settings/security/': {
+      id: '/tenant/settings/security/'
+      path: '/security'
+      fullPath: '/tenant/settings/security'
+      preLoaderRoute: typeof TenantSettingsSecurityIndexRouteImport
+      parentRoute: typeof TenantSettingsRouteRoute
+    }
+    '/tenant/settings/profile/': {
+      id: '/tenant/settings/profile/'
+      path: '/profile'
+      fullPath: '/tenant/settings/profile'
+      preLoaderRoute: typeof TenantSettingsProfileIndexRouteImport
+      parentRoute: typeof TenantSettingsRouteRoute
+    }
+    '/tenant/settings/notifications/': {
+      id: '/tenant/settings/notifications/'
+      path: '/notifications'
+      fullPath: '/tenant/settings/notifications'
+      preLoaderRoute: typeof TenantSettingsNotificationsIndexRouteImport
+      parentRoute: typeof TenantSettingsRouteRoute
+    }
+    '/tenant/products/service/': {
+      id: '/tenant/products/service/'
+      path: '/products/service'
+      fullPath: '/tenant/products/service'
+      preLoaderRoute: typeof TenantProductsServiceIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/products/categories/': {
+      id: '/tenant/products/categories/'
+      path: '/products/categories'
+      fullPath: '/tenant/products/categories'
+      preLoaderRoute: typeof TenantProductsCategoriesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/products/add/': {
+      id: '/tenant/products/add/'
+      path: '/products/add'
+      fullPath: '/tenant/products/add'
+      preLoaderRoute: typeof TenantProductsAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/orders/add/': {
+      id: '/tenant/orders/add/'
+      path: '/orders/add'
+      fullPath: '/tenant/orders/add'
+      preLoaderRoute: typeof TenantOrdersAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/contacts/customers/': {
+      id: '/tenant/contacts/customers/'
+      path: '/contacts/customers'
+      fullPath: '/tenant/contacts/customers'
+      preLoaderRoute: typeof TenantContactsCustomersIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/contacts/companies/': {
+      id: '/tenant/contacts/companies/'
+      path: '/contacts/companies'
+      fullPath: '/tenant/contacts/companies'
+      preLoaderRoute: typeof TenantContactsCompaniesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/accounts/transactions/': {
+      id: '/tenant/accounts/transactions/'
+      path: '/accounts/transactions'
+      fullPath: '/tenant/accounts/transactions'
+      preLoaderRoute: typeof TenantAccountsTransactionsIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/accounts/quotes/': {
+      id: '/tenant/accounts/quotes/'
+      path: '/accounts/quotes'
+      fullPath: '/tenant/accounts/quotes'
+      preLoaderRoute: typeof TenantAccountsQuotesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/accounts/income-expenses/': {
+      id: '/tenant/accounts/income-expenses/'
+      path: '/accounts/income-expenses'
+      fullPath: '/tenant/accounts/income-expenses'
+      preLoaderRoute: typeof TenantAccountsIncomeExpensesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/accounts/debts/': {
+      id: '/tenant/accounts/debts/'
+      path: '/accounts/debts'
+      fullPath: '/tenant/accounts/debts'
+      preLoaderRoute: typeof TenantAccountsDebtsIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/accounts/analysis/': {
+      id: '/tenant/accounts/analysis/'
+      path: '/accounts/analysis'
+      fullPath: '/tenant/accounts/analysis'
+      preLoaderRoute: typeof TenantAccountsAnalysisIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
+    }
+    '/tenant/accounts/Invoices/': {
+      id: '/tenant/accounts/Invoices/'
+      path: '/accounts/Invoices'
+      fullPath: '/tenant/accounts/Invoices'
+      preLoaderRoute: typeof TenantAccountsInvoicesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
     '/staff/settings/theme/': {
       id: '/staff/settings/theme/'
@@ -1733,88 +2194,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffSettingsNotificationsIndexRouteImport
       parentRoute: typeof StaffSettingsRouteRoute
     }
-    '/staff/products/service/': {
-      id: '/staff/products/service/'
-      path: '/products/service'
-      fullPath: '/staff/products/service'
-      preLoaderRoute: typeof StaffProductsServiceIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/products/categories/': {
-      id: '/staff/products/categories/'
-      path: '/products/categories'
-      fullPath: '/staff/products/categories'
-      preLoaderRoute: typeof StaffProductsCategoriesIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/products/add/': {
-      id: '/staff/products/add/'
-      path: '/products/add'
-      fullPath: '/staff/products/add'
-      preLoaderRoute: typeof StaffProductsAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/orders/add/': {
-      id: '/staff/orders/add/'
-      path: '/orders/add'
-      fullPath: '/staff/orders/add'
-      preLoaderRoute: typeof StaffOrdersAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/contacts/customers/': {
-      id: '/staff/contacts/customers/'
-      path: '/contacts/customers'
-      fullPath: '/staff/contacts/customers'
-      preLoaderRoute: typeof StaffContactsCustomersIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/contacts/companies/': {
-      id: '/staff/contacts/companies/'
-      path: '/contacts/companies'
-      fullPath: '/staff/contacts/companies'
-      preLoaderRoute: typeof StaffContactsCompaniesIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/accounts/transactions/': {
-      id: '/staff/accounts/transactions/'
-      path: '/accounts/transactions'
-      fullPath: '/staff/accounts/transactions'
-      preLoaderRoute: typeof StaffAccountsTransactionsIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/accounts/quotes/': {
-      id: '/staff/accounts/quotes/'
-      path: '/accounts/quotes'
-      fullPath: '/staff/accounts/quotes'
-      preLoaderRoute: typeof StaffAccountsQuotesIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/accounts/income-expenses/': {
-      id: '/staff/accounts/income-expenses/'
-      path: '/accounts/income-expenses'
-      fullPath: '/staff/accounts/income-expenses'
-      preLoaderRoute: typeof StaffAccountsIncomeExpensesIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/accounts/debts/': {
-      id: '/staff/accounts/debts/'
-      path: '/accounts/debts'
-      fullPath: '/staff/accounts/debts'
-      preLoaderRoute: typeof StaffAccountsDebtsIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/accounts/analysis/': {
-      id: '/staff/accounts/analysis/'
-      path: '/accounts/analysis'
-      fullPath: '/staff/accounts/analysis'
-      preLoaderRoute: typeof StaffAccountsAnalysisIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
-    }
-    '/staff/accounts/Invoices/': {
-      id: '/staff/accounts/Invoices/'
-      path: '/accounts/Invoices'
-      fullPath: '/staff/accounts/Invoices'
-      preLoaderRoute: typeof StaffAccountsInvoicesIndexRouteImport
+    '/staff/self-service/$payslip/': {
+      id: '/staff/self-service/$payslip/'
+      path: '/self-service/$payslip'
+      fullPath: '/staff/self-service/$payslip'
+      preLoaderRoute: typeof StaffSelfServicePayslipIndexRouteImport
       parentRoute: typeof StaffRouteRoute
     }
     '/hr/settings/theme/': {
@@ -1887,75 +2271,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsProfileIndexRouteImport
       parentRoute: typeof AdminSettingsRouteRoute
     }
-    '/staff/orders/$id/edit': {
-      id: '/staff/orders/$id/edit'
+    '/tenant/orders/$id/edit': {
+      id: '/tenant/orders/$id/edit'
       path: '/orders/$id/edit'
-      fullPath: '/staff/orders/$id/edit'
-      preLoaderRoute: typeof StaffOrdersIdEditRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/orders/$id/edit'
+      preLoaderRoute: typeof TenantOrdersIdEditRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/users/details/$id/': {
-      id: '/staff/users/details/$id/'
+    '/tenant/users/details/$id/': {
+      id: '/tenant/users/details/$id/'
       path: '/users/details/$id'
-      fullPath: '/staff/users/details/$id'
-      preLoaderRoute: typeof StaffUsersDetailsIdIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/users/details/$id'
+      preLoaderRoute: typeof TenantUsersDetailsIdIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/products/service/categories/': {
-      id: '/staff/products/service/categories/'
+    '/tenant/products/service/categories/': {
+      id: '/tenant/products/service/categories/'
       path: '/products/service/categories'
-      fullPath: '/staff/products/service/categories'
-      preLoaderRoute: typeof StaffProductsServiceCategoriesIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/products/service/categories'
+      preLoaderRoute: typeof TenantProductsServiceCategoriesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/products/service/add/': {
-      id: '/staff/products/service/add/'
+    '/tenant/products/service/add/': {
+      id: '/tenant/products/service/add/'
       path: '/products/service/add'
-      fullPath: '/staff/products/service/add'
-      preLoaderRoute: typeof StaffProductsServiceAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/products/service/add'
+      preLoaderRoute: typeof TenantProductsServiceAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/contacts/customers/add/': {
-      id: '/staff/contacts/customers/add/'
+    '/tenant/contacts/customers/add/': {
+      id: '/tenant/contacts/customers/add/'
       path: '/contacts/customers/add'
-      fullPath: '/staff/contacts/customers/add'
-      preLoaderRoute: typeof StaffContactsCustomersAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/contacts/customers/add'
+      preLoaderRoute: typeof TenantContactsCustomersAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/contacts/companies/add/': {
-      id: '/staff/contacts/companies/add/'
+    '/tenant/contacts/companies/add/': {
+      id: '/tenant/contacts/companies/add/'
       path: '/contacts/companies/add'
-      fullPath: '/staff/contacts/companies/add'
-      preLoaderRoute: typeof StaffContactsCompaniesAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/contacts/companies/add'
+      preLoaderRoute: typeof TenantContactsCompaniesAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/accounts/quotes/add/': {
-      id: '/staff/accounts/quotes/add/'
+    '/tenant/accounts/quotes/add/': {
+      id: '/tenant/accounts/quotes/add/'
       path: '/accounts/quotes/add'
-      fullPath: '/staff/accounts/quotes/add'
-      preLoaderRoute: typeof StaffAccountsQuotesAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/accounts/quotes/add'
+      preLoaderRoute: typeof TenantAccountsQuotesAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/accounts/income-expenses/categories/': {
-      id: '/staff/accounts/income-expenses/categories/'
+    '/tenant/accounts/income-expenses/categories/': {
+      id: '/tenant/accounts/income-expenses/categories/'
       path: '/accounts/income-expenses/categories'
-      fullPath: '/staff/accounts/income-expenses/categories'
-      preLoaderRoute: typeof StaffAccountsIncomeExpensesCategoriesIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/accounts/income-expenses/categories'
+      preLoaderRoute: typeof TenantAccountsIncomeExpensesCategoriesIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/accounts/Invoices/add/': {
-      id: '/staff/accounts/Invoices/add/'
+    '/tenant/accounts/Invoices/add/': {
+      id: '/tenant/accounts/Invoices/add/'
       path: '/accounts/Invoices/add'
-      fullPath: '/staff/accounts/Invoices/add'
-      preLoaderRoute: typeof StaffAccountsInvoicesAddIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/accounts/Invoices/add'
+      preLoaderRoute: typeof TenantAccountsInvoicesAddIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/accounts/Invoices/$id/': {
-      id: '/staff/accounts/Invoices/$id/'
+    '/tenant/accounts/Invoices/$id/': {
+      id: '/tenant/accounts/Invoices/$id/'
       path: '/accounts/Invoices/$id'
-      fullPath: '/staff/accounts/Invoices/$id'
-      preLoaderRoute: typeof StaffAccountsInvoicesIdIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/accounts/Invoices/$id'
+      preLoaderRoute: typeof TenantAccountsInvoicesIdIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
     '/admin/users/details/$id/': {
       id: '/admin/users/details/$id/'
@@ -1964,40 +2348,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersDetailsIdIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-    '/staff/accounts/Invoices/$id/edit': {
-      id: '/staff/accounts/Invoices/$id/edit'
+    '/tenant/accounts/Invoices/$id/edit': {
+      id: '/tenant/accounts/Invoices/$id/edit'
       path: '/accounts/Invoices/$id/edit'
-      fullPath: '/staff/accounts/Invoices/$id/edit'
-      preLoaderRoute: typeof StaffAccountsInvoicesIdEditRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/accounts/Invoices/$id/edit'
+      preLoaderRoute: typeof TenantAccountsInvoicesIdEditRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/contacts/customers/details/$id/': {
-      id: '/staff/contacts/customers/details/$id/'
+    '/tenant/contacts/customers/details/$id/': {
+      id: '/tenant/contacts/customers/details/$id/'
       path: '/contacts/customers/details/$id'
-      fullPath: '/staff/contacts/customers/details/$id'
-      preLoaderRoute: typeof StaffContactsCustomersDetailsIdIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/contacts/customers/details/$id'
+      preLoaderRoute: typeof TenantContactsCustomersDetailsIdIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/contacts/companies/details/$id/': {
-      id: '/staff/contacts/companies/details/$id/'
+    '/tenant/contacts/companies/details/$id/': {
+      id: '/tenant/contacts/companies/details/$id/'
       path: '/contacts/companies/details/$id'
-      fullPath: '/staff/contacts/companies/details/$id'
-      preLoaderRoute: typeof StaffContactsCompaniesDetailsIdIndexRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/contacts/companies/details/$id'
+      preLoaderRoute: typeof TenantContactsCompaniesDetailsIdIndexRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/contacts/customers/details/$id/edit': {
-      id: '/staff/contacts/customers/details/$id/edit'
+    '/tenant/contacts/customers/details/$id/edit': {
+      id: '/tenant/contacts/customers/details/$id/edit'
       path: '/contacts/customers/details/$id/edit'
-      fullPath: '/staff/contacts/customers/details/$id/edit'
-      preLoaderRoute: typeof StaffContactsCustomersDetailsIdEditRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/contacts/customers/details/$id/edit'
+      preLoaderRoute: typeof TenantContactsCustomersDetailsIdEditRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
-    '/staff/contacts/companies/details/$id/edit': {
-      id: '/staff/contacts/companies/details/$id/edit'
+    '/tenant/contacts/companies/details/$id/edit': {
+      id: '/tenant/contacts/companies/details/$id/edit'
       path: '/contacts/companies/details/$id/edit'
-      fullPath: '/staff/contacts/companies/details/$id/edit'
-      preLoaderRoute: typeof StaffContactsCompaniesDetailsIdEditRouteImport
-      parentRoute: typeof StaffRouteRoute
+      fullPath: '/tenant/contacts/companies/details/$id/edit'
+      preLoaderRoute: typeof TenantContactsCompaniesDetailsIdEditRouteImport
+      parentRoute: typeof TenantRouteRoute
     }
   }
 }
@@ -2140,103 +2524,161 @@ const StaffSettingsRouteRouteWithChildren =
 interface StaffRouteRouteChildren {
   StaffSettingsRouteRoute: typeof StaffSettingsRouteRouteWithChildren
   StaffIndexRoute: typeof StaffIndexRoute
+  StaffStaffsIdRoute: typeof StaffStaffsIdRoute
+  StaffTrainingIdRoute: typeof StaffTrainingIdRoute
   StaffAttendanceIndexRoute: typeof StaffAttendanceIndexRoute
-  StaffDealsIndexRoute: typeof StaffDealsIndexRoute
-  StaffLeadsIndexRoute: typeof StaffLeadsIndexRoute
-  StaffNotificationsIndexRoute: typeof StaffNotificationsIndexRoute
-  StaffOrdersIndexRoute: typeof StaffOrdersIndexRoute
-  StaffPipelinesIndexRoute: typeof StaffPipelinesIndexRoute
-  StaffProductsIndexRoute: typeof StaffProductsIndexRoute
-  StaffReportsIndexRoute: typeof StaffReportsIndexRoute
-  StaffSupportIndexRoute: typeof StaffSupportIndexRoute
-  StaffUsersIndexRoute: typeof StaffUsersIndexRoute
-  StaffOrdersIdEditRoute: typeof StaffOrdersIdEditRoute
-  StaffAccountsInvoicesIndexRoute: typeof StaffAccountsInvoicesIndexRoute
-  StaffAccountsAnalysisIndexRoute: typeof StaffAccountsAnalysisIndexRoute
-  StaffAccountsDebtsIndexRoute: typeof StaffAccountsDebtsIndexRoute
-  StaffAccountsIncomeExpensesIndexRoute: typeof StaffAccountsIncomeExpensesIndexRoute
-  StaffAccountsQuotesIndexRoute: typeof StaffAccountsQuotesIndexRoute
-  StaffAccountsTransactionsIndexRoute: typeof StaffAccountsTransactionsIndexRoute
-  StaffContactsCompaniesIndexRoute: typeof StaffContactsCompaniesIndexRoute
-  StaffContactsCustomersIndexRoute: typeof StaffContactsCustomersIndexRoute
-  StaffOrdersAddIndexRoute: typeof StaffOrdersAddIndexRoute
-  StaffProductsAddIndexRoute: typeof StaffProductsAddIndexRoute
-  StaffProductsCategoriesIndexRoute: typeof StaffProductsCategoriesIndexRoute
-  StaffProductsServiceIndexRoute: typeof StaffProductsServiceIndexRoute
-  StaffSubscriptionCallbackIndexRoute: typeof StaffSubscriptionCallbackIndexRoute
-  StaffSupportIdIndexRoute: typeof StaffSupportIdIndexRoute
-  StaffUsersAddIndexRoute: typeof StaffUsersAddIndexRoute
-  StaffUsersRolesIndexRoute: typeof StaffUsersRolesIndexRoute
-  StaffAccountsInvoicesIdEditRoute: typeof StaffAccountsInvoicesIdEditRoute
-  StaffAccountsInvoicesIdIndexRoute: typeof StaffAccountsInvoicesIdIndexRoute
-  StaffAccountsInvoicesAddIndexRoute: typeof StaffAccountsInvoicesAddIndexRoute
-  StaffAccountsIncomeExpensesCategoriesIndexRoute: typeof StaffAccountsIncomeExpensesCategoriesIndexRoute
-  StaffAccountsQuotesAddIndexRoute: typeof StaffAccountsQuotesAddIndexRoute
-  StaffContactsCompaniesAddIndexRoute: typeof StaffContactsCompaniesAddIndexRoute
-  StaffContactsCustomersAddIndexRoute: typeof StaffContactsCustomersAddIndexRoute
-  StaffProductsServiceAddIndexRoute: typeof StaffProductsServiceAddIndexRoute
-  StaffProductsServiceCategoriesIndexRoute: typeof StaffProductsServiceCategoriesIndexRoute
-  StaffUsersDetailsIdIndexRoute: typeof StaffUsersDetailsIdIndexRoute
-  StaffContactsCompaniesDetailsIdEditRoute: typeof StaffContactsCompaniesDetailsIdEditRoute
-  StaffContactsCustomersDetailsIdEditRoute: typeof StaffContactsCustomersDetailsIdEditRoute
-  StaffContactsCompaniesDetailsIdIndexRoute: typeof StaffContactsCompaniesDetailsIdIndexRoute
-  StaffContactsCustomersDetailsIdIndexRoute: typeof StaffContactsCustomersDetailsIdIndexRoute
+  StaffDisciplinaryIndexRoute: typeof StaffDisciplinaryIndexRoute
+  StaffLeaveIndexRoute: typeof StaffLeaveIndexRoute
+  StaffOrganizationIndexRoute: typeof StaffOrganizationIndexRoute
+  StaffPerformanceIndexRoute: typeof StaffPerformanceIndexRoute
+  StaffSelfServiceIndexRoute: typeof StaffSelfServiceIndexRoute
+  StaffStaffsIndexRoute: typeof StaffStaffsIndexRoute
+  StaffTasksIndexRoute: typeof StaffTasksIndexRoute
+  StaffTrainingIndexRoute: typeof StaffTrainingIndexRoute
+  StaffSelfServicePayslipIndexRoute: typeof StaffSelfServicePayslipIndexRoute
 }
 
 const StaffRouteRouteChildren: StaffRouteRouteChildren = {
   StaffSettingsRouteRoute: StaffSettingsRouteRouteWithChildren,
   StaffIndexRoute: StaffIndexRoute,
+  StaffStaffsIdRoute: StaffStaffsIdRoute,
+  StaffTrainingIdRoute: StaffTrainingIdRoute,
   StaffAttendanceIndexRoute: StaffAttendanceIndexRoute,
-  StaffDealsIndexRoute: StaffDealsIndexRoute,
-  StaffLeadsIndexRoute: StaffLeadsIndexRoute,
-  StaffNotificationsIndexRoute: StaffNotificationsIndexRoute,
-  StaffOrdersIndexRoute: StaffOrdersIndexRoute,
-  StaffPipelinesIndexRoute: StaffPipelinesIndexRoute,
-  StaffProductsIndexRoute: StaffProductsIndexRoute,
-  StaffReportsIndexRoute: StaffReportsIndexRoute,
-  StaffSupportIndexRoute: StaffSupportIndexRoute,
-  StaffUsersIndexRoute: StaffUsersIndexRoute,
-  StaffOrdersIdEditRoute: StaffOrdersIdEditRoute,
-  StaffAccountsInvoicesIndexRoute: StaffAccountsInvoicesIndexRoute,
-  StaffAccountsAnalysisIndexRoute: StaffAccountsAnalysisIndexRoute,
-  StaffAccountsDebtsIndexRoute: StaffAccountsDebtsIndexRoute,
-  StaffAccountsIncomeExpensesIndexRoute: StaffAccountsIncomeExpensesIndexRoute,
-  StaffAccountsQuotesIndexRoute: StaffAccountsQuotesIndexRoute,
-  StaffAccountsTransactionsIndexRoute: StaffAccountsTransactionsIndexRoute,
-  StaffContactsCompaniesIndexRoute: StaffContactsCompaniesIndexRoute,
-  StaffContactsCustomersIndexRoute: StaffContactsCustomersIndexRoute,
-  StaffOrdersAddIndexRoute: StaffOrdersAddIndexRoute,
-  StaffProductsAddIndexRoute: StaffProductsAddIndexRoute,
-  StaffProductsCategoriesIndexRoute: StaffProductsCategoriesIndexRoute,
-  StaffProductsServiceIndexRoute: StaffProductsServiceIndexRoute,
-  StaffSubscriptionCallbackIndexRoute: StaffSubscriptionCallbackIndexRoute,
-  StaffSupportIdIndexRoute: StaffSupportIdIndexRoute,
-  StaffUsersAddIndexRoute: StaffUsersAddIndexRoute,
-  StaffUsersRolesIndexRoute: StaffUsersRolesIndexRoute,
-  StaffAccountsInvoicesIdEditRoute: StaffAccountsInvoicesIdEditRoute,
-  StaffAccountsInvoicesIdIndexRoute: StaffAccountsInvoicesIdIndexRoute,
-  StaffAccountsInvoicesAddIndexRoute: StaffAccountsInvoicesAddIndexRoute,
-  StaffAccountsIncomeExpensesCategoriesIndexRoute:
-    StaffAccountsIncomeExpensesCategoriesIndexRoute,
-  StaffAccountsQuotesAddIndexRoute: StaffAccountsQuotesAddIndexRoute,
-  StaffContactsCompaniesAddIndexRoute: StaffContactsCompaniesAddIndexRoute,
-  StaffContactsCustomersAddIndexRoute: StaffContactsCustomersAddIndexRoute,
-  StaffProductsServiceAddIndexRoute: StaffProductsServiceAddIndexRoute,
-  StaffProductsServiceCategoriesIndexRoute:
-    StaffProductsServiceCategoriesIndexRoute,
-  StaffUsersDetailsIdIndexRoute: StaffUsersDetailsIdIndexRoute,
-  StaffContactsCompaniesDetailsIdEditRoute:
-    StaffContactsCompaniesDetailsIdEditRoute,
-  StaffContactsCustomersDetailsIdEditRoute:
-    StaffContactsCustomersDetailsIdEditRoute,
-  StaffContactsCompaniesDetailsIdIndexRoute:
-    StaffContactsCompaniesDetailsIdIndexRoute,
-  StaffContactsCustomersDetailsIdIndexRoute:
-    StaffContactsCustomersDetailsIdIndexRoute,
+  StaffDisciplinaryIndexRoute: StaffDisciplinaryIndexRoute,
+  StaffLeaveIndexRoute: StaffLeaveIndexRoute,
+  StaffOrganizationIndexRoute: StaffOrganizationIndexRoute,
+  StaffPerformanceIndexRoute: StaffPerformanceIndexRoute,
+  StaffSelfServiceIndexRoute: StaffSelfServiceIndexRoute,
+  StaffStaffsIndexRoute: StaffStaffsIndexRoute,
+  StaffTasksIndexRoute: StaffTasksIndexRoute,
+  StaffTrainingIndexRoute: StaffTrainingIndexRoute,
+  StaffSelfServicePayslipIndexRoute: StaffSelfServicePayslipIndexRoute,
 }
 
 const StaffRouteRouteWithChildren = StaffRouteRoute._addFileChildren(
   StaffRouteRouteChildren,
+)
+
+interface TenantSettingsRouteRouteChildren {
+  TenantSettingsIndexRoute: typeof TenantSettingsIndexRoute
+  TenantSettingsNotificationsIndexRoute: typeof TenantSettingsNotificationsIndexRoute
+  TenantSettingsProfileIndexRoute: typeof TenantSettingsProfileIndexRoute
+  TenantSettingsSecurityIndexRoute: typeof TenantSettingsSecurityIndexRoute
+  TenantSettingsThemeIndexRoute: typeof TenantSettingsThemeIndexRoute
+}
+
+const TenantSettingsRouteRouteChildren: TenantSettingsRouteRouteChildren = {
+  TenantSettingsIndexRoute: TenantSettingsIndexRoute,
+  TenantSettingsNotificationsIndexRoute: TenantSettingsNotificationsIndexRoute,
+  TenantSettingsProfileIndexRoute: TenantSettingsProfileIndexRoute,
+  TenantSettingsSecurityIndexRoute: TenantSettingsSecurityIndexRoute,
+  TenantSettingsThemeIndexRoute: TenantSettingsThemeIndexRoute,
+}
+
+const TenantSettingsRouteRouteWithChildren =
+  TenantSettingsRouteRoute._addFileChildren(TenantSettingsRouteRouteChildren)
+
+interface TenantRouteRouteChildren {
+  TenantSettingsRouteRoute: typeof TenantSettingsRouteRouteWithChildren
+  TenantIndexRoute: typeof TenantIndexRoute
+  TenantAttendanceIndexRoute: typeof TenantAttendanceIndexRoute
+  TenantDealsIndexRoute: typeof TenantDealsIndexRoute
+  TenantLeadsIndexRoute: typeof TenantLeadsIndexRoute
+  TenantNotificationsIndexRoute: typeof TenantNotificationsIndexRoute
+  TenantOrdersIndexRoute: typeof TenantOrdersIndexRoute
+  TenantPipelinesIndexRoute: typeof TenantPipelinesIndexRoute
+  TenantProductsIndexRoute: typeof TenantProductsIndexRoute
+  TenantReportsIndexRoute: typeof TenantReportsIndexRoute
+  TenantSupportIndexRoute: typeof TenantSupportIndexRoute
+  TenantUsersIndexRoute: typeof TenantUsersIndexRoute
+  TenantOrdersIdEditRoute: typeof TenantOrdersIdEditRoute
+  TenantAccountsInvoicesIndexRoute: typeof TenantAccountsInvoicesIndexRoute
+  TenantAccountsAnalysisIndexRoute: typeof TenantAccountsAnalysisIndexRoute
+  TenantAccountsDebtsIndexRoute: typeof TenantAccountsDebtsIndexRoute
+  TenantAccountsIncomeExpensesIndexRoute: typeof TenantAccountsIncomeExpensesIndexRoute
+  TenantAccountsQuotesIndexRoute: typeof TenantAccountsQuotesIndexRoute
+  TenantAccountsTransactionsIndexRoute: typeof TenantAccountsTransactionsIndexRoute
+  TenantContactsCompaniesIndexRoute: typeof TenantContactsCompaniesIndexRoute
+  TenantContactsCustomersIndexRoute: typeof TenantContactsCustomersIndexRoute
+  TenantOrdersAddIndexRoute: typeof TenantOrdersAddIndexRoute
+  TenantProductsAddIndexRoute: typeof TenantProductsAddIndexRoute
+  TenantProductsCategoriesIndexRoute: typeof TenantProductsCategoriesIndexRoute
+  TenantProductsServiceIndexRoute: typeof TenantProductsServiceIndexRoute
+  TenantSubscriptionCallbackIndexRoute: typeof TenantSubscriptionCallbackIndexRoute
+  TenantSupportIdIndexRoute: typeof TenantSupportIdIndexRoute
+  TenantUsersAddIndexRoute: typeof TenantUsersAddIndexRoute
+  TenantUsersRolesIndexRoute: typeof TenantUsersRolesIndexRoute
+  TenantAccountsInvoicesIdEditRoute: typeof TenantAccountsInvoicesIdEditRoute
+  TenantAccountsInvoicesIdIndexRoute: typeof TenantAccountsInvoicesIdIndexRoute
+  TenantAccountsInvoicesAddIndexRoute: typeof TenantAccountsInvoicesAddIndexRoute
+  TenantAccountsIncomeExpensesCategoriesIndexRoute: typeof TenantAccountsIncomeExpensesCategoriesIndexRoute
+  TenantAccountsQuotesAddIndexRoute: typeof TenantAccountsQuotesAddIndexRoute
+  TenantContactsCompaniesAddIndexRoute: typeof TenantContactsCompaniesAddIndexRoute
+  TenantContactsCustomersAddIndexRoute: typeof TenantContactsCustomersAddIndexRoute
+  TenantProductsServiceAddIndexRoute: typeof TenantProductsServiceAddIndexRoute
+  TenantProductsServiceCategoriesIndexRoute: typeof TenantProductsServiceCategoriesIndexRoute
+  TenantUsersDetailsIdIndexRoute: typeof TenantUsersDetailsIdIndexRoute
+  TenantContactsCompaniesDetailsIdEditRoute: typeof TenantContactsCompaniesDetailsIdEditRoute
+  TenantContactsCustomersDetailsIdEditRoute: typeof TenantContactsCustomersDetailsIdEditRoute
+  TenantContactsCompaniesDetailsIdIndexRoute: typeof TenantContactsCompaniesDetailsIdIndexRoute
+  TenantContactsCustomersDetailsIdIndexRoute: typeof TenantContactsCustomersDetailsIdIndexRoute
+}
+
+const TenantRouteRouteChildren: TenantRouteRouteChildren = {
+  TenantSettingsRouteRoute: TenantSettingsRouteRouteWithChildren,
+  TenantIndexRoute: TenantIndexRoute,
+  TenantAttendanceIndexRoute: TenantAttendanceIndexRoute,
+  TenantDealsIndexRoute: TenantDealsIndexRoute,
+  TenantLeadsIndexRoute: TenantLeadsIndexRoute,
+  TenantNotificationsIndexRoute: TenantNotificationsIndexRoute,
+  TenantOrdersIndexRoute: TenantOrdersIndexRoute,
+  TenantPipelinesIndexRoute: TenantPipelinesIndexRoute,
+  TenantProductsIndexRoute: TenantProductsIndexRoute,
+  TenantReportsIndexRoute: TenantReportsIndexRoute,
+  TenantSupportIndexRoute: TenantSupportIndexRoute,
+  TenantUsersIndexRoute: TenantUsersIndexRoute,
+  TenantOrdersIdEditRoute: TenantOrdersIdEditRoute,
+  TenantAccountsInvoicesIndexRoute: TenantAccountsInvoicesIndexRoute,
+  TenantAccountsAnalysisIndexRoute: TenantAccountsAnalysisIndexRoute,
+  TenantAccountsDebtsIndexRoute: TenantAccountsDebtsIndexRoute,
+  TenantAccountsIncomeExpensesIndexRoute:
+    TenantAccountsIncomeExpensesIndexRoute,
+  TenantAccountsQuotesIndexRoute: TenantAccountsQuotesIndexRoute,
+  TenantAccountsTransactionsIndexRoute: TenantAccountsTransactionsIndexRoute,
+  TenantContactsCompaniesIndexRoute: TenantContactsCompaniesIndexRoute,
+  TenantContactsCustomersIndexRoute: TenantContactsCustomersIndexRoute,
+  TenantOrdersAddIndexRoute: TenantOrdersAddIndexRoute,
+  TenantProductsAddIndexRoute: TenantProductsAddIndexRoute,
+  TenantProductsCategoriesIndexRoute: TenantProductsCategoriesIndexRoute,
+  TenantProductsServiceIndexRoute: TenantProductsServiceIndexRoute,
+  TenantSubscriptionCallbackIndexRoute: TenantSubscriptionCallbackIndexRoute,
+  TenantSupportIdIndexRoute: TenantSupportIdIndexRoute,
+  TenantUsersAddIndexRoute: TenantUsersAddIndexRoute,
+  TenantUsersRolesIndexRoute: TenantUsersRolesIndexRoute,
+  TenantAccountsInvoicesIdEditRoute: TenantAccountsInvoicesIdEditRoute,
+  TenantAccountsInvoicesIdIndexRoute: TenantAccountsInvoicesIdIndexRoute,
+  TenantAccountsInvoicesAddIndexRoute: TenantAccountsInvoicesAddIndexRoute,
+  TenantAccountsIncomeExpensesCategoriesIndexRoute:
+    TenantAccountsIncomeExpensesCategoriesIndexRoute,
+  TenantAccountsQuotesAddIndexRoute: TenantAccountsQuotesAddIndexRoute,
+  TenantContactsCompaniesAddIndexRoute: TenantContactsCompaniesAddIndexRoute,
+  TenantContactsCustomersAddIndexRoute: TenantContactsCustomersAddIndexRoute,
+  TenantProductsServiceAddIndexRoute: TenantProductsServiceAddIndexRoute,
+  TenantProductsServiceCategoriesIndexRoute:
+    TenantProductsServiceCategoriesIndexRoute,
+  TenantUsersDetailsIdIndexRoute: TenantUsersDetailsIdIndexRoute,
+  TenantContactsCompaniesDetailsIdEditRoute:
+    TenantContactsCompaniesDetailsIdEditRoute,
+  TenantContactsCustomersDetailsIdEditRoute:
+    TenantContactsCustomersDetailsIdEditRoute,
+  TenantContactsCompaniesDetailsIdIndexRoute:
+    TenantContactsCompaniesDetailsIdIndexRoute,
+  TenantContactsCustomersDetailsIdIndexRoute:
+    TenantContactsCustomersDetailsIdIndexRoute,
+}
+
+const TenantRouteRouteWithChildren = TenantRouteRoute._addFileChildren(
+  TenantRouteRouteChildren,
 )
 
 interface AuthRegisterRouteRouteChildren {
@@ -2269,6 +2711,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRouteRoute: AdminRouteRouteWithChildren,
   HrRouteRoute: HrRouteRouteWithChildren,
   StaffRouteRoute: StaffRouteRouteWithChildren,
+  TenantRouteRoute: TenantRouteRouteWithChildren,
   AuthRegisterRouteRoute: AuthRegisterRouteRouteWithChildren,
   AuthVerifyRouteRoute: AuthVerifyRouteRouteWithChildren,
   HomeIndexRoute: HomeIndexRoute,
