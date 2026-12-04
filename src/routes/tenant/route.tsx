@@ -19,6 +19,7 @@ import {
   TrendingUp,
   Bell,
   CalendarCheck2,
+  Hourglass,
 } from "lucide-react";
 import AdminHeader from "./-components/AdminHeader";
 import { Link } from "@tanstack/react-router";
@@ -87,6 +88,13 @@ const nav_links = [
         path: "/tenant/attendance",
         label: "Attendance",
         icon: <CalendarCheck2 size={ICON_SIZE} />,
+        type: "menu",
+        children: null,
+      },
+      {
+        path: "/hr",
+        label: "Human Resource",
+        icon: <Hourglass size={ICON_SIZE} />,
         type: "menu",
         children: null,
       },
